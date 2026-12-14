@@ -3,10 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Week 8 - Thu Hoạch Nông Trại Nhanh | OANH FARM</title>
+    <title>Week 8 - Đấu Thu Hoạch Nông Trại (Tối Đa 3 Người) | OANH FARM</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
     <style>
         * {
             margin: 0;
@@ -34,17 +35,17 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            padding: 24px 16px;
+            padding: 20px 14px;
             color: var(--wood-dark);
         }
 
         .game-shell {
             width: 100%;
-            max-width: 640px;
+            max-width: 680px;
             background: var(--wood-cream);
             border: 6px solid var(--wood-dark);
             border-radius: 30px;
-            padding: 24px;
+            padding: 22px;
             box-shadow: 0 12px 0 var(--wood-dark), 0 20px 35px rgba(0, 0, 0, 0.25);
         }
 
@@ -52,8 +53,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
+            gap: 10px;
+            margin-bottom: 16px;
             flex-wrap: wrap;
         }
 
@@ -67,36 +68,127 @@
             border-radius: 14px;
             border: 3px solid var(--wood-dark);
             box-shadow: 0 4px 0 var(--wood-dark);
-            transition: transform 0.15s ease;
-        }
-
-        .back-btn:hover {
-            transform: translateY(-2px);
-        }
-
-        .back-btn:active {
-            transform: translateY(2px);
-            box-shadow: 0 2px 0 var(--wood-dark);
         }
 
         .game-title {
-            font-size: 1.55rem;
+            font-size: 1.45rem;
             font-weight: 700;
             text-shadow: 2px 2px 0 #fff;
         }
 
-        .hud {
+        .room-panel {
+            background: #fff;
+            border: 4px solid var(--wood-dark);
+            border-radius: 22px;
+            padding: 14px;
+            margin-bottom: 16px;
+            box-shadow: 0 5px 0 var(--wood-dark);
+        }
+
+        .room-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .input-group {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        input[type="text"] {
+            flex: 1;
+            min-width: 120px;
+            padding: 9px 12px;
+            border-radius: 12px;
+            border: 3px solid var(--wood-dark);
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--wood-dark);
+            background: #fdf6e2;
+        }
+
+        .btn {
+            background: #ffde59;
+            color: var(--wood-dark);
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 9px 14px;
+            border-radius: 14px;
+            border: 3px solid var(--wood-dark);
+            box-shadow: 0 4px 0 var(--wood-dark);
+            cursor: pointer;
+            transition: transform 0.12s ease;
+        }
+
+        .btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+        }
+
+        .btn:active:not(:disabled) {
+            transform: translateY(2px);
+            box-shadow: 0 2px 0 var(--wood-dark);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-start {
+            background: linear-gradient(145deg, #70e000, #38b000);
+            color: #fff;
+            font-size: 1.1rem;
+            padding: 12px 28px;
+            text-shadow: 1px 2px 0 var(--wood-dark);
+        }
+
+        .room-status {
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: #2b6cb0;
+            margin-bottom: 8px;
+        }
+
+        .players-board {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .player-slot {
+            background: #fdf6e2;
+            border: 3px solid var(--wood-dark);
+            border-radius: 14px;
+            padding: 8px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+
+        .player-slot.empty-slot {
+            opacity: 0.55;
+            border-style: dashed;
+        }
+
+        .player-slot.leader {
+            background: #fff3b0;
+        }
+
+        .hud {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 12px;
         }
 
         .hud-box {
             background: #fff;
             border: 4px solid var(--wood-dark);
             border-radius: 18px;
-            padding: 10px 8px;
+            padding: 8px;
             text-align: center;
             box-shadow: 0 5px 0 var(--wood-dark);
         }
@@ -105,29 +197,27 @@
             font-size: 0.75rem;
             font-weight: 700;
             opacity: 0.75;
-            text-transform: uppercase;
         }
 
         .hud-value {
-            font-size: 1.45rem;
+            font-size: 1.4rem;
             font-weight: 700;
-            margin-top: 2px;
         }
 
         .combo-banner {
-            min-height: 28px;
+            min-height: 24px;
             text-align: center;
             font-weight: 700;
-            font-size: 1rem;
+            font-size: 0.95rem;
             color: #d62828;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .garden-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 14px;
-            margin-bottom: 22px;
+            gap: 12px;
+            margin-bottom: 18px;
         }
 
         .patch {
@@ -139,7 +229,7 @@
             display: flex;
             justify-content: center;
             align-items: center;
-            font-size: 2.8rem;
+            font-size: 2.6rem;
             cursor: pointer;
             position: relative;
             transition: transform 0.1s ease, background 0.2s ease;
@@ -162,8 +252,8 @@
         .pop-text {
             position: absolute;
             top: 8px;
-            right: 10px;
-            font-size: 0.9rem;
+            right: 8px;
+            font-size: 0.85rem;
             font-weight: 700;
             padding: 2px 7px;
             border-radius: 10px;
@@ -173,17 +263,12 @@
             animation: floatUp 0.55s ease forwards;
         }
 
-        .pop-text.good {
-            color: #2b9348;
-        }
-
-        .pop-text.bad {
-            color: var(--danger);
-        }
+        .pop-text.good { color: #2b9348; }
+        .pop-text.bad { color: var(--danger); }
 
         @keyframes floatUp {
             0% { opacity: 1; transform: translateY(0) scale(0.9); }
-            100% { opacity: 0; transform: translateY(-22px) scale(1.1); }
+            100% { opacity: 0; transform: translateY(-20px) scale(1.1); }
         }
 
         .shake {
@@ -196,45 +281,16 @@
             75% { transform: translateX(7px); }
         }
 
-        .controls {
+        .footer-area {
+            text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 12px;
-            text-align: center;
+            gap: 10px;
         }
 
-        .start-btn {
-            background: linear-gradient(145deg, #70e000, #38b000);
-            color: #fff;
-            font-size: 1.2rem;
-            font-weight: 700;
-            padding: 13px 34px;
-            border-radius: 20px;
-            border: 4px solid var(--wood-dark);
-            box-shadow: 0 7px 0 var(--wood-dark);
-            cursor: pointer;
-            text-shadow: 1px 2px 0 var(--wood-dark);
-            transition: transform 0.12s ease;
-        }
-
-        .start-btn:hover {
-            transform: translateY(-3px);
-        }
-
-        .start-btn:active {
-            transform: translateY(3px);
-            box-shadow: 0 3px 0 var(--wood-dark);
-        }
-
-        .hint {
-            font-size: 0.9rem;
-            font-weight: 600;
-            line-height: 1.45;
-        }
-
-        .result-modal {
-            margin-top: 14px;
+        .result-box {
+            width: 100%;
             background: #fff3b0;
             border: 4px solid var(--wood-dark);
             border-radius: 20px;
@@ -243,8 +299,20 @@
             display: none;
         }
 
-        .result-modal.show {
+        .result-box.show {
             display: block;
+        }
+
+        @media (max-width: 600px) {
+            .room-controls {
+                grid-template-columns: 1fr;
+            }
+            .players-board {
+                grid-template-columns: 1fr;
+            }
+            .patch {
+                font-size: 2.1rem;
+            }
         }
     </style>
 </head>
@@ -252,21 +320,33 @@
     <div class="game-shell" id="gameShell">
         <div class="top-bar">
             <a href="../index.html" class="back-btn">⬅️ Trang chủ</a>
-            <h1 class="game-title">🌾 Thu Hoạch Nhanh (W8)</h1>
+            <h1 class="game-title">🌾 Đấu Thu Hoạch (Max 3 Người)</h1>
         </div>
+
+        <section class="room-panel">
+            <div class="input-group" style="margin-bottom: 10px;">
+                <input type="text" id="nameInput" maxlength="14" placeholder="Tên hiển thị của bạn (VD: Oanh)">
+                <input type="text" id="roomCodeInput" maxlength="12" placeholder="Mã phòng (VD: FARM88)">
+            </div>
+
+            <div class="room-controls">
+                <button class="btn" id="createRoomBtn" type="button">🏠 Tạo phòng (Chủ phòng)</button>
+                <button class="btn" id="joinRoomBtn" type="button">🚪 Vào phòng bằng mã</button>
+            </div>
+
+            <div class="room-status" id="roomStatusEl">Chưa vào phòng — Tạo phòng để làm Chủ phòng hoặc nhập mã phòng để đấu (tối đa 3 người).</div>
+
+            <div class="players-board" id="playersBoardEl"></div>
+        </section>
 
         <div class="hud">
             <div class="hud-box">
-                <div class="hud-label">Điểm số</div>
-                <div class="hud-value" id="scoreEl">0</div>
+                <div class="hud-label">Điểm của bạn</div>
+                <div class="hud-value" id="myScoreEl">0</div>
             </div>
             <div class="hud-box">
                 <div class="hud-label">Thời gian</div>
                 <div class="hud-value" id="timeEl">30s</div>
-            </div>
-            <div class="hud-box">
-                <div class="hud-label">Kỷ lục</div>
-                <div class="hud-value" id="bestEl">0</div>
             </div>
         </div>
 
@@ -274,12 +354,9 @@
 
         <div class="garden-grid" id="gridEl"></div>
 
-        <div class="controls">
-            <button class="start-btn" id="startBtn" type="button">Bắt đầu thu hoạch!</button>
-            <p class="hint">
-                Bấm nhanh vào nông sản (🌽 🍓 🎃 🥕 🍉) để ghi điểm! Tránh bấm trúng bom (💣) bị trừ 5 điểm.
-            </p>
-            <div class="result-modal" id="resultEl"></div>
+        <div class="footer-area">
+            <button class="btn btn-start" id="startBtn" type="button" disabled>Bắt đầu ván đấu (Chủ phòng)</button>
+            <div class="result-box" id="resultEl"></div>
         </div>
     </div>
 
@@ -292,26 +369,49 @@
             { icon: '🍉', pts: 15 }
         ];
         const BOMB = { icon: '💣', pts: -5 };
-        const STORAGE_KEY = 'oanh_farm_w8_best';
+        const MAX_PLAYERS = 3;
+        const ROUND_SECONDS = 30;
 
-        const gridEl = document.getElementById('gridEl');
-        const scoreEl = document.getElementById('scoreEl');
-        const timeEl = document.getElementById('timeEl');
-        const bestEl = document.getElementById('bestEl');
-        const comboEl = document.getElementById('comboEl');
+        const nameInput = document.getElementById('nameInput');
+        const roomCodeInput = document.getElementById('roomCodeInput');
+        const createRoomBtn = document.getElementById('createRoomBtn');
+        const joinRoomBtn = document.getElementById('joinRoomBtn');
         const startBtn = document.getElementById('startBtn');
+        const roomStatusEl = document.getElementById('roomStatusEl');
+        const playersBoardEl = document.getElementById('playersBoardEl');
+        const myScoreEl = document.getElementById('myScoreEl');
+        const timeEl = document.getElementById('timeEl');
+        const comboEl = document.getElementById('comboEl');
+        const gridEl = document.getElementById('gridEl');
         const resultEl = document.getElementById('resultEl');
         const gameShell = document.getElementById('gameShell');
 
         let patches = [];
-        let score = 0;
-        let timeLeft = 30;
+        let peer = null;
+        let role = null; // 'host' | 'guest'
+        let myId = '';
+        let myName = 'Người chơi';
+        let myScore = 0;
         let combo = 0;
+        let timeLeft = ROUND_SECONDS;
         let isPlaying = false;
         let countdownId = null;
         let spawnId = null;
-        let bestScore = Number(localStorage.getItem(STORAGE_KEY) || 0);
-        bestEl.textContent = bestScore;
+
+        // Host quản lý danh sách tối đa 3 người: [{ id, name, score, isHost, conn }]
+        let roomPlayers = [];
+        // Guest lưu danh sách công khai nhận từ Host
+        let syncedPlayers = [];
+        let hostConn = null;
+
+        function cleanCode(raw) {
+            return raw.trim().toUpperCase().replace(/[^A-Z0-9_-]/g, '');
+        }
+
+        function getPlayerName() {
+            const val = nameInput.value.trim();
+            return val ? val.slice(0, 14) : (role === 'host' ? 'Chủ phòng' : 'Bạn chơi');
+        }
 
         function createGrid() {
             gridEl.innerHTML = '';
@@ -320,6 +420,7 @@
                 const cell = document.createElement('button');
                 cell.type = 'button';
                 cell.className = 'patch';
+                cell.dataset.index = String(i);
                 cell.dataset.state = 'empty';
                 cell.dataset.pts = '0';
                 cell.addEventListener('click', () => handleTap(cell));
@@ -335,12 +436,86 @@
             cell.classList.remove('active', 'bomb-active');
         }
 
+        function applySpawn(index, itemType, cropIndex) {
+            const cell = patches[index];
+            if (!cell || !isPlaying) return;
+            clearPatch(cell);
+
+            if (itemType === 'bomb') {
+                cell.textContent = BOMB.icon;
+                cell.dataset.state = 'bomb';
+                cell.dataset.pts = String(BOMB.pts);
+                cell.classList.add('bomb-active');
+            } else {
+                const crop = CROPS[cropIndex % CROPS.length];
+                cell.textContent = crop.icon;
+                cell.dataset.state = 'crop';
+                cell.dataset.pts = String(crop.pts);
+                cell.classList.add('active');
+            }
+
+            const stayDuration = Math.max(680, 1250 - (ROUND_SECONDS - timeLeft) * 18);
+            setTimeout(() => {
+                if (cell.dataset.state !== 'empty') {
+                    clearPatch(cell);
+                }
+            }, stayDuration);
+        }
+
         function showPop(cell, text, isGood) {
             const tag = document.createElement('span');
             tag.className = `pop-text ${isGood ? 'good' : 'bad'}`;
             tag.textContent = text;
             cell.appendChild(tag);
             setTimeout(() => tag.remove(), 550);
+        }
+
+        function renderPlayersBoard(list) {
+            const sorted = [...list].sort((a, b) => b.score - a.score);
+            playersBoardEl.innerHTML = '';
+
+            for (let i = 0; i < MAX_PLAYERS; i++) {
+                const p = sorted[i];
+                const div = document.createElement('div');
+                if (p) {
+                    div.className = `player-slot ${p.isHost ? 'leader' : ''}`;
+                    const crown = p.isHost ? '👑 ' : '';
+                    const meTag = p.id === myId ? ' (Bạn)' : '';
+                    div.textContent = `#${i + 1} ${crown}${p.name}${meTag}: ${p.score}đ`;
+                } else {
+                    div.className = 'player-slot empty-slot';
+                    div.textContent = `Ghế ${i + 1}: Trống (Tối đa 3)`;
+                }
+                playersBoardEl.appendChild(div);
+            }
+        }
+
+        function broadcastToGuests(payload) {
+            roomPlayers.forEach(p => {
+                if (!p.isHost && p.conn && p.conn.open) {
+                    p.conn.send(payload);
+                }
+            });
+        }
+
+        function syncRoomState() {
+            const publicList = roomPlayers.map(({ id, name, score, isHost }) => ({
+                id, name, score, isHost
+            }));
+            renderPlayersBoard(publicList);
+            broadcastToGuests({ type: 'room_state', players: publicList });
+        }
+
+        function updateScoreValue(playerId, newScore) {
+            if (role === 'host') {
+                const target = roomPlayers.find(p => p.id === playerId);
+                if (target) {
+                    target.score = newScore;
+                    syncRoomState();
+                }
+            } else if (role === 'guest' && hostConn && hostConn.open) {
+                hostConn.send({ type: 'score_update', id: myId, score: newScore });
+            }
         }
 
         function handleTap(cell) {
@@ -351,8 +526,7 @@
 
             if (state === 'bomb') {
                 combo = 0;
-                score = Math.max(0, score + basePts);
-                scoreEl.textContent = score;
+                myScore = Math.max(0, myScore + basePts);
                 comboEl.textContent = '💥 Trúng bom! Mất chuỗi combo';
                 showPop(cell, `${basePts}`, false);
                 gameShell.classList.remove('shake');
@@ -362,93 +536,224 @@
                 combo += 1;
                 const bonus = combo >= 3 ? Math.floor(combo / 3) * 5 : 0;
                 const gained = basePts + bonus;
-                score += gained;
-                scoreEl.textContent = score;
+                myScore += gained;
                 comboEl.textContent = combo >= 2 ? `🔥 Combo x${combo} (+${bonus} thưởng)` : '';
                 showPop(cell, `+${gained}`, true);
             }
 
+            myScoreEl.textContent = myScore;
+            updateScoreValue(myId, myScore);
             clearPatch(cell);
         }
 
-        function spawnItem() {
-            if (!isPlaying) return;
-            const emptyCells = patches.filter(p => p.dataset.state === 'empty');
-            if (emptyCells.length === 0) return;
+        function startRoundForAll() {
+            myScore = 0;
+            combo = 0;
+            timeLeft = ROUND_SECONDS;
+            isPlaying = true;
+            myScoreEl.textContent = '0';
+            timeEl.textContent = `${ROUND_SECONDS}s`;
+            comboEl.textContent = '🌱 Ván đấu bắt đầu!';
+            resultEl.classList.remove('show');
+            patches.forEach(clearPatch);
 
-            const cell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-            const isBomb = Math.random() < 0.22;
+            if (role === 'host') {
+                roomPlayers.forEach(p => { p.score = 0; });
+                syncRoomState();
+                startBtn.disabled = true;
+                startBtn.textContent = 'Đang thi đấu...';
 
-            if (isBomb) {
-                cell.textContent = BOMB.icon;
-                cell.dataset.state = 'bomb';
-                cell.dataset.pts = String(BOMB.pts);
-                cell.classList.add('bomb-active');
-            } else {
-                const crop = CROPS[Math.floor(Math.random() * CROPS.length)];
-                cell.textContent = crop.icon;
-                cell.dataset.state = 'crop';
-                cell.dataset.pts = String(crop.pts);
-                cell.classList.add('active');
+                broadcastToGuests({ type: 'round_start', duration: ROUND_SECONDS });
+
+                const tickSpawn = () => {
+                    if (!isPlaying) return;
+                    const index = Math.floor(Math.random() * 9);
+                    const isBomb = Math.random() < 0.22;
+                    const itemType = isBomb ? 'bomb' : 'crop';
+                    const cropIndex = Math.floor(Math.random() * CROPS.length);
+                    applySpawn(index, itemType, cropIndex);
+                    broadcastToGuests({ type: 'spawn', index, itemType, cropIndex });
+                };
+
+                tickSpawn();
+                spawnId = setInterval(tickSpawn, 600);
+
+                countdownId = setInterval(() => {
+                    timeLeft -= 1;
+                    timeEl.textContent = `${timeLeft}s`;
+                    broadcastToGuests({ type: 'tick', timeLeft });
+                    if (timeLeft <= 0) {
+                        finishRoundHost();
+                    }
+                }, 1000);
             }
-
-            const stayDuration = Math.max(650, 1250 - (30 - timeLeft) * 18);
-            setTimeout(() => {
-                if (cell.dataset.state !== 'empty') {
-                    clearPatch(cell);
-                }
-            }, stayDuration);
         }
 
-        function endGame() {
+        function showFinalRanking(list) {
             isPlaying = false;
-            clearInterval(countdownId);
-            clearInterval(spawnId);
             patches.forEach(clearPatch);
-            startBtn.disabled = false;
-            startBtn.textContent = 'Chơi lại ngay!';
-
-            let isNewRecord = false;
-            if (score > bestScore) {
-                bestScore = score;
-                localStorage.setItem(STORAGE_KEY, String(bestScore));
-                bestEl.textContent = bestScore;
-                isNewRecord = true;
-            }
-
-            resultEl.innerHTML = isNewRecord
-                ? `🏆 Kỷ lục mới! Bạn thu hoạch được <strong>${score}</strong> điểm!`
-                : `🎉 Hết giờ! Tổng điểm của bạn là <strong>${score}</strong> điểm. Thử phá kỷ lục ${bestScore} nhé!`;
+            const sorted = [...list].sort((a, b) => b.score - a.score);
+            const lines = sorted.map((p, idx) => {
+                const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : '🥉';
+                return `${medal} ${p.name}: <strong>${p.score}</strong> điểm`;
+            });
+            resultEl.innerHTML = `🎉 Hết giờ! Bảng xếp hạng:<br>${lines.join(' • ')}`;
             resultEl.classList.add('show');
         }
 
-        function startGame() {
-            score = 0;
-            timeLeft = 30;
-            combo = 0;
-            isPlaying = true;
-            scoreEl.textContent = '0';
-            timeEl.textContent = '30s';
-            comboEl.textContent = '🌱 Bắt đầu nào!';
-            resultEl.classList.remove('show');
-            startBtn.disabled = true;
-            startBtn.textContent = 'Đang thu hoạch...';
+        function finishRoundHost() {
+            clearInterval(countdownId);
+            clearInterval(spawnId);
+            const finalList = roomPlayers.map(({ id, name, score, isHost }) => ({
+                id, name, score, isHost
+            }));
+            broadcastToGuests({ type: 'round_end', players: finalList });
+            showFinalRanking(finalList);
+            startBtn.disabled = false;
+            startBtn.textContent = 'Đấu lại ván mới (Chủ phòng)';
+        }
 
-            patches.forEach(clearPatch);
-            spawnItem();
+        function createRoomAsHost() {
+            const code = cleanCode(roomCodeInput.value) || ('FARM' + Math.floor(100 + Math.random() * 900));
+            roomCodeInput.value = code;
+            myName = getPlayerName();
+            role = 'host';
+            myId = 'host_' + code;
 
-            spawnId = setInterval(spawnItem, 580);
-            countdownId = setInterval(() => {
-                timeLeft -= 1;
-                timeEl.textContent = `${timeLeft}s`;
-                if (timeLeft <= 0) {
-                    endGame();
-                }
-            }, 1000);
+            if (peer) peer.destroy();
+            peer = new Peer('OANH_FARM_W8_' + code);
+
+            createRoomBtn.disabled = true;
+            joinRoomBtn.disabled = true;
+            roomStatusEl.textContent = `⏳ Đang mở phòng ${code}...`;
+
+            peer.on('open', () => {
+                roomPlayers = [{ id: myId, name: myName, score: 0, isHost: true, conn: null }];
+                roomStatusEl.textContent = `✅ Bạn là CHỦ PHÒNG — Mã phòng: ${code} (1/${MAX_PLAYERS} người). Gửi mã này cho tối đa 2 bạn vào đấu!`;
+                startBtn.disabled = false;
+                syncRoomState();
+            });
+
+            peer.on('connection', (conn) => {
+                conn.on('open', () => {
+                    if (roomPlayers.length >= MAX_PLAYERS) {
+                        conn.send({ type: 'room_full' });
+                        setTimeout(() => conn.close(), 300);
+                        return;
+                    }
+
+                    conn.on('data', (data) => {
+                        if (!data || typeof data !== 'object') return;
+
+                        if (data.type === 'join') {
+                            const guestId = conn.peer;
+                            const guestName = (data.name || 'Bạn chơi').trim().slice(0, 14);
+                            if (!roomPlayers.some(p => p.id === guestId)) {
+                                roomPlayers.push({
+                                    id: guestId,
+                                    name: guestName,
+                                    score: 0,
+                                    isHost: false,
+                                    conn
+                                });
+                            }
+                            roomStatusEl.textContent = `✅ Phòng ${code} đang có ${roomPlayers.length}/${MAX_PLAYERS} người chơi.`;
+                            syncRoomState();
+                        } else if (data.type === 'score_update') {
+                            const target = roomPlayers.find(p => p.id === conn.peer);
+                            if (target) {
+                                target.score = Number(data.score) || 0;
+                                syncRoomState();
+                            }
+                        }
+                    });
+
+                    conn.on('close', () => {
+                        roomPlayers = roomPlayers.filter(p => p.conn !== conn);
+                        roomStatusEl.textContent = `ℹ️ Một người chơi đã rời phòng ${code} (${roomPlayers.length}/${MAX_PLAYERS} người).`;
+                        syncRoomState();
+                    });
+                });
+            });
+
+            peer.on('error', (err) => {
+                roomStatusEl.textContent = `❌ Không tạo được phòng (${err.type}). Thử mã phòng khác nhé!`;
+                createRoomBtn.disabled = false;
+                joinRoomBtn.disabled = false;
+            });
+        }
+
+        function joinRoomAsGuest() {
+            const code = cleanCode(roomCodeInput.value);
+            if (!code) {
+                roomStatusEl.textContent = '⚠️ Vui lòng nhập mã phòng do Chủ phòng cung cấp!';
+                return;
+            }
+
+            myName = getPlayerName();
+            role = 'guest';
+
+            if (peer) peer.destroy();
+            peer = new Peer();
+
+            createRoomBtn.disabled = true;
+            joinRoomBtn.disabled = true;
+            roomStatusEl.textContent = `⏳ Đang kết nối tới phòng ${code}...`;
+
+            peer.on('open', (id) => {
+                myId = id;
+                const conn = peer.connect('OANH_FARM_W8_' + code);
+                hostConn = conn;
+
+                conn.on('open', () => {
+                    conn.send({ type: 'join', name: myName });
+                    roomStatusEl.textContent = `✅ Đã vào phòng ${code}! Chờ Chủ phòng bấm Bắt đầu.`;
+                });
+
+                conn.on('data', (data) => {
+                    if (!data || typeof data !== 'object') return;
+
+                    if (data.type === 'room_full') {
+                        roomStatusEl.textContent = '🚫 Phòng đã đủ tối đa 3 người chơi!';
+                        createRoomBtn.disabled = false;
+                        joinRoomBtn.disabled = false;
+                    } else if (data.type === 'room_state') {
+                        syncedPlayers = data.players || [];
+                        renderPlayersBoard(syncedPlayers);
+                        roomStatusEl.textContent = `✅ Phòng ${code} (${syncedPlayers.length}/${MAX_PLAYERS} người) — Chờ Chủ phòng bắt đầu.`;
+                    } else if (data.type === 'round_start') {
+                        startRoundForAll();
+                    } else if (data.type === 'spawn') {
+                        applySpawn(data.index, data.itemType, data.cropIndex);
+                    } else if (data.type === 'tick') {
+                        timeLeft = data.timeLeft;
+                        timeEl.textContent = `${timeLeft}s`;
+                    } else if (data.type === 'round_end') {
+                        showFinalRanking(data.players || syncedPlayers);
+                    }
+                });
+
+                conn.on('close', () => {
+                    isPlaying = false;
+                    patches.forEach(clearPatch);
+                    roomStatusEl.textContent = '⚠️ Kết nối tới Chủ phòng đã đóng.';
+                });
+            });
+
+            peer.on('error', () => {
+                roomStatusEl.textContent = `❌ Không tìm thấy phòng ${code}. Kiểm tra lại mã hoặc thử lại.`;
+                createRoomBtn.disabled = false;
+                joinRoomBtn.disabled = false;
+            });
         }
 
         createGrid();
-        startBtn.addEventListener('click', startGame);
+        renderPlayersBoard([]);
+        createRoomBtn.addEventListener('click', createRoomAsHost);
+        joinRoomBtn.addEventListener('click', joinRoomAsGuest);
+        startBtn.addEventListener('click', () => {
+            if (role === 'host') startRoundForAll();
+        });
     </script>
 </body>
 </html>
