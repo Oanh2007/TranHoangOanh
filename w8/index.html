@@ -3,2255 +3,1370 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>IDOL STAGE SHOW — Sân Khấu Biểu Diễn K-Pop</title>
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts supporting Vietnamese & Traditional Chinese -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Montserrat:wght@700;800;900&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet" />
-  <!-- Font Awesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
-
+  <title>Kéo Co Đèn Lồng &amp; Trống Hội — Game Dân Gian Việt Nam</title>
   <style>
     :root {
-      --neon-pink: #ff2a85;
-      --neon-purple: #9b51e0;
-      --neon-cyan: #00f0ff;
-      --neon-gold: #ffd700;
-      --stage-bg: #080414;
+      --bg-top: #1c1026;
+      --bg-mid: #3a1829;
+      --gold: #ffd166;
+      --gold-deep: #c98a1c;
+      --bamboo: #2ecc71;
+      --bamboo-dark: #167c46;
+      --lotus: #ff5d8f;
+      --lotus-dark: #b5245a;
+      --crimson: #e63946;
+      --panel: rgba(24, 12, 24, 0.76);
+      --border: rgba(255, 209, 102, 0.35);
     }
 
     * {
       box-sizing: border-box;
+      user-select: none;
+      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
       margin: 0;
       padding: 0;
-      font-family: 'Be Vietnam Pro', 'Noto Sans TC', sans-serif;
-      background-color: var(--stage-bg);
-      color: #ffffff;
+      width: 100%;
       min-height: 100vh;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #5b2333 0%, var(--bg-mid) 45%, var(--bg-top) 100%);
+      color: #fff8eb;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       overflow-x: hidden;
-      background-image:
-        radial-gradient(circle at 20% 0%, rgba(255, 42, 133, 0.25) 0%, transparent 45%),
-        radial-gradient(circle at 80% 0%, rgba(0, 240, 255, 0.2) 0%, transparent 45%),
-        radial-gradient(circle at 50% 60%, rgba(155, 81, 224, 0.2) 0%, transparent 55%),
-        linear-gradient(180deg, #070312 0%, #12062a 60%, #090418 100%);
     }
 
-    .font-display {
-      font-family: 'Montserrat', 'Be Vietnam Pro', 'Noto Sans TC', sans-serif;
+    .app-shell {
+      width: 100%;
+      max-width: 1060px;
+      padding: 12px 14px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    /* Animated Stage Spotlights */
-    .stage-spotlights {
+    /* Header & Scoreboard */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 10px 16px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e63946, #ffd166);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      box-shadow: 0 0 16px rgba(255, 209, 102, 0.45);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: clamp(15px, 2.2vw, 20px);
+      letter-spacing: 0.4px;
+      color: var(--gold);
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      color: #f4d9b0;
+      opacity: 0.9;
+    }
+
+    .scoreboard {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .team-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 13px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .team-pill.left {
+      background: linear-gradient(135deg, rgba(46, 204, 113, 0.28), rgba(22, 124, 70, 0.45));
+      border-color: rgba(110, 255, 177, 0.45);
+    }
+
+    .team-pill.right {
+      background: linear-gradient(135deg, rgba(255, 93, 143, 0.28), rgba(181, 36, 90, 0.45));
+      border-color: rgba(255, 165, 196, 0.45);
+    }
+
+    .score-num {
+      background: rgba(0, 0, 0, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      color: var(--gold);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .round-tag {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 209, 102, 0.16);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .btn-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button.ui-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(34, 16, 30, 0.85);
+      color: #fff6e5;
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button.ui-btn:hover {
+      background: rgba(66, 28, 46, 0.95);
+      border-color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    button.ui-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Stage Canvas */
+    .stage-wrap {
+      position: relative;
+      width: 100%;
+      border-radius: 22px;
+      overflow: hidden;
+      border: 2px solid var(--border);
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
+      background: #140914;
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      aspect-ratio: 16 / 9;
+    }
+
+    /* Touch / Action Controls under Stage */
+    .controls-row {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .pad-btn {
+      border: none;
+      border-radius: 18px;
+      padding: 16px 18px;
+      color: #fff;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      font-size: clamp(15px, 2.3vw, 20px);
+      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35), 0 14px 26px rgba(0, 0, 0, 0.35);
+      transition: transform 0.06s ease, filter 0.12s ease;
+      touch-action: manipulation;
+    }
+
+    .pad-btn.left {
+      background: linear-gradient(180deg, #34d97a 0%, var(--bamboo-dark) 100%);
+      border: 2px solid rgba(185, 255, 215, 0.45);
+    }
+
+    .pad-btn.right {
+      background: linear-gradient(180deg, #ff739e 0%, var(--lotus-dark) 100%);
+      border: 2px solid rgba(255, 205, 222, 0.45);
+    }
+
+    .pad-btn.is-pressed,
+    .pad-btn:active {
+      transform: translateY(5px);
+      filter: brightness(1.14);
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.35);
+    }
+
+    .key-cap {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      font-size: 16px;
+    }
+
+    .center-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 14px;
+      border-radius: 16px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      text-align: center;
+      font-size: 12px;
+      color: #f6dfc0;
+      min-width: 145px;
+    }
+
+    .center-hint strong {
+      color: var(--gold);
+      font-size: 13px;
+    }
+
+    /* Rename Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      overflow: hidden;
-    }
-    .spotlight {
-      position: absolute;
-      top: -15%;
-      width: 38vw;
-      height: 130vh;
-      transform-origin: top center;
-      filter: blur(28px);
-      opacity: 0.28;
-      mix-blend-mode: screen;
-    }
-    .spotlight-pink {
-      left: 8%;
-      background: linear-gradient(180deg, rgba(255, 42, 133, 0.9) 0%, rgba(255, 42, 133, 0) 80%);
-      animation: sweepLeft 9s ease-in-out infinite alternate;
-    }
-    .spotlight-cyan {
-      right: 8%;
-      background: linear-gradient(180deg, rgba(0, 240, 255, 0.9) 0%, rgba(0, 240, 255, 0) 80%);
-      animation: sweepRight 11s ease-in-out infinite alternate;
-    }
-    .spotlight-gold {
-      left: 31%;
-      background: linear-gradient(180deg, rgba(255, 215, 0, 0.55) 0%, rgba(255, 215, 0, 0) 75%);
-      animation: sweepCenter 13s ease-in-out infinite alternate;
+      background: rgba(8, 4, 12, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 40;
     }
 
-    @keyframes sweepLeft {
-      0% { transform: rotate(-22deg); }
-      100% { transform: rotate(16deg); }
-    }
-    @keyframes sweepRight {
-      0% { transform: rotate(22deg); }
-      100% { transform: rotate(-16deg); }
-    }
-    @keyframes sweepCenter {
-      0% { transform: rotate(-10deg) scaleX(0.9); }
-      100% { transform: rotate(10deg) scaleX(1.1); }
+    .modal-backdrop.open {
+      display: flex;
     }
 
-    /* Perspective LED Stage Floor Grid */
-    .stage-floor {
-      position: fixed;
-      bottom: 0;
-      left: -20%;
-      width: 140%;
-      height: 36vh;
-      background-image:
-        linear-gradient(rgba(255, 42, 133, 0.22) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(0, 240, 255, 0.22) 1px, transparent 1px);
-      background-size: 46px 46px;
-      transform: perspective(420px) rotateX(68deg);
-      transform-origin: bottom center;
-      pointer-events: none;
-      z-index: 0;
-      mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 10%, transparent 95%);
-      -webkit-mask-image: linear-gradient(to top, rgba(0,0,0,0.85) 10%, transparent 95%);
+    .modal-card {
+      width: 100%;
+      max-width: 400px;
+      background: #231122;
+      border: 1px solid var(--gold);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
     }
 
-    /* Glassmorphism Cards & Neon Borders */
-    .glass-card {
-      background: rgba(20, 10, 42, 0.68);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    .modal-card h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      color: var(--gold);
     }
 
-    .neon-border-pink {
-      border: 1px solid rgba(255, 42, 133, 0.55);
-      box-shadow: 0 0 24px rgba(255, 42, 133, 0.25), inset 0 0 16px rgba(255, 42, 133, 0.08);
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
     }
 
-    .neon-border-cyan {
-      border: 1px solid rgba(0, 240, 255, 0.55);
-      box-shadow: 0 0 24px rgba(0, 240, 255, 0.22), inset 0 0 16px rgba(0, 240, 255, 0.08);
+    .field label {
+      font-size: 13px;
+      color: #f5dfb8;
     }
 
-    .neon-text-gradient {
-      background: linear-gradient(90deg, #ff5ea8 0%, #c084fc 45%, #00f0ff 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
+    .field input {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(255, 209, 102, 0.4);
+      background: rgba(0, 0, 0, 0.35);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
     }
 
-    .btn-neon-pink {
-      background: linear-gradient(135deg, #ff2a85 0%, #9b51e0 100%);
-      box-shadow: 0 6px 24px rgba(255, 42, 133, 0.45);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn-neon-pink:hover:not(:disabled) {
-      filter: brightness(1.12);
-      box-shadow: 0 8px 30px rgba(255, 42, 133, 0.65);
-      transform: translateY(-1px);
-    }
-    .btn-neon-pink:active:not(:disabled) {
-      transform: scale(0.97);
+    .field input:focus {
+      border-color: var(--gold);
     }
 
-    .btn-neon-cyan {
-      background: linear-gradient(135deg, #00c6ff 0%, #7b2ff7 100%);
-      box-shadow: 0 6px 24px rgba(0, 240, 255, 0.35);
-      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-    }
-    .btn-neon-cyan:hover:not(:disabled) {
-      filter: brightness(1.12);
-      box-shadow: 0 8px 30px rgba(0, 240, 255, 0.55);
-      transform: translateY(-1px);
-    }
-    .btn-neon-cyan:active:not(:disabled) {
-      transform: scale(0.97);
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 14px;
     }
 
-    .idol-spotlight-active {
-      border: 2px solid #ffd700 !important;
-      box-shadow: 0 0 38px rgba(255, 215, 0, 0.65), inset 0 0 24px rgba(255, 215, 0, 0.2) !important;
-      transform: scale(1.03);
-    }
-
-    .idol-speaking-glow {
-      box-shadow: 0 0 28px rgba(52, 211, 153, 0.8), 0 0 12px rgba(0, 240, 255, 0.6) !important;
-    }
-
-    /* Standing Idol Action Animations */
-    .pose-idle {
-      animation: idolBreathe 2.6s ease-in-out infinite;
-    }
-    @keyframes idolBreathe {
-      0%, 100% { transform: translateY(0px) scale(1); }
-      50% { transform: translateY(-5px) scale(1.015); }
-    }
-
-    .pose-dance {
-      animation: idolDance 0.68s ease-in-out infinite alternate;
-    }
-    @keyframes idolDance {
-      0% { transform: translateY(0px) rotate(-4deg) scaleX(1.02); }
-      50% { transform: translateY(-10px) rotate(0deg) scale(1.04); }
-      100% { transform: translateY(0px) rotate(4deg) scaleX(0.98); }
-    }
-
-    .pose-heart {
-      animation: idolHeart 1.1s ease-in-out infinite;
-    }
-    @keyframes idolHeart {
-      0%, 100% { transform: scale(1); filter: drop-shadow(0 0 10px rgba(255, 42, 133, 0.5)); }
-      50% { transform: scale(1.06); filter: drop-shadow(0 0 24px rgba(255, 42, 133, 0.95)); }
-    }
-
-    .pose-rap {
-      animation: idolRap 0.42s steps(2, end) infinite;
-    }
-    @keyframes idolRap {
-      0% { transform: translateX(-3px) rotate(-2deg); }
-      50% { transform: translateX(3px) rotate(2deg); }
-      100% { transform: translateX(-3px) rotate(-2deg); }
-    }
-
-    .pose-fairy {
-      animation: idolFairy 2.2s ease-in-out infinite;
-      filter: drop-shadow(0 0 18px rgba(255, 215, 0, 0.75));
-    }
-    @keyframes idolFairy {
-      0%, 100% { transform: translateY(0) scale(1.03); }
-      50% { transform: translateY(-7px) scale(1.07); }
-    }
-
-    .pose-buzz {
-      animation: idolBuzz 0.3s ease-in-out 3;
-    }
-    @keyframes idolBuzz {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-12px) scale(1.08); }
-    }
-
-    .pose-lightstick {
-      animation: idolLightstick 0.52s ease-in-out infinite alternate;
-    }
-    @keyframes idolLightstick {
-      0% { transform: rotate(-6deg) translateY(0); }
-      100% { transform: rotate(6deg) translateY(-8px); }
-    }
-
-    .float-slow {
-      animation: floatSlow 3.5s ease-in-out infinite;
-    }
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-
-    .pulse-ring {
-      animation: pulseRing 1.8s infinite;
-    }
-    @keyframes pulseRing {
-      0% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0.7); }
-      70% { box-shadow: 0 0 0 18px rgba(255, 42, 133, 0); }
-      100% { box-shadow: 0 0 0 0 rgba(255, 42, 133, 0); }
-    }
-
-    .rhythm-target {
-      transform: translate(-50%, -50%);
-      animation: popIn 0.18s ease-out;
-    }
-    @keyframes popIn {
-      0% { transform: translate(-50%, -50%) scale(0.5); opacity: 0; }
-      100% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+    @media (max-width: 700px) {
+      .controls-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .center-hint {
+        grid-column: 1 / -1;
+        flex-direction: row;
+        gap: 8px;
+      }
     }
   </style>
 </head>
-<body class="flex flex-col min-h-screen relative">
-  <!-- Background Spotlights & LED Floor -->
-  <div class="stage-spotlights">
-    <div class="spotlight spotlight-pink"></div>
-    <div class="spotlight spotlight-cyan"></div>
-    <div class="spotlight spotlight-gold"></div>
-  </div>
-  <div class="stage-floor"></div>
-
-  <!-- Confetti & Hearts FX Canvas -->
-  <canvas id="fx-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-50"></canvas>
-
-  <!-- Toast Notification Container -->
-  <div id="toast-container" class="fixed top-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 w-[92%] max-w-md pointer-events-none"></div>
-
-  <!-- Top Header -->
-  <header class="relative z-20 w-full px-4 py-3 flex items-center justify-between border-b border-white/10 bg-black/25 backdrop-blur-md">
-    <div class="flex items-center gap-2.5 cursor-pointer" onclick="window.confirmLeaveIfActive()">
-      <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pink-500 via-purple-500 to-cyan-400 flex items-center justify-center shadow-lg">
-        <i class="fa-solid fa-crown text-white text-sm"></i>
+<body>
+  <div class="app-shell">
+    <!-- Top Header & Scoreboard -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">🏮</div>
+        <div>
+          <h1>Kéo Co Đèn Lồng &amp; Trống Hội</h1>
+          <small>Lễ Hội Dân Gian Việt Nam • Best of 3 (Phím A &amp; L)</small>
+        </div>
       </div>
-      <div>
-        <div class="font-display font-black text-sm sm:text-base tracking-wider neon-text-gradient leading-none">
-          IDOL STAGE SHOW
+
+      <div class="scoreboard">
+        <div class="team-pill left">
+          <span id="hud-name-left">Đội Tre Xanh</span>
+          <span id="hud-score-left" class="score-num">0</span>
         </div>
-        <div id="header-subtitle" class="text-[10px] sm:text-xs text-pink-200/80 tracking-wide">
-          Sân Khấu Biểu Diễn K-Pop Trực Tiếp / K-Pop 現場偶像表演舞台
+        <div id="hud-round" class="round-tag">Hiệp 1 / 3</div>
+        <div class="team-pill right">
+          <span id="hud-score-right" class="score-num">0</span>
+          <span id="hud-name-right">Đội Sen Hồng</span>
         </div>
+      </div>
+    </header>
+
+    <!-- Action Toolbar -->
+    <div class="toolbar">
+      <div class="btn-group">
+        <button id="btn-restart" class="ui-btn" type="button">🔄 Chơi lại (R / Space)</button>
+        <button id="btn-rename" class="ui-btn" type="button">✏️ Đổi tên 2 đội</button>
+      </div>
+      <div class="btn-group">
+        <button id="btn-sound" class="ui-btn" type="button">🔊 Âm thanh: BẬT</button>
       </div>
     </div>
 
-    <div class="flex items-center gap-2">
-      <!-- Language Switcher -->
-      <button id="lang-btn" onclick="window.cycleLanguage()" class="px-2.5 py-1.5 rounded-xl glass-card neon-border-cyan text-[11px] font-bold text-cyan-200 hover:text-white transition flex items-center gap-1.5" title="Đổi ngôn ngữ / 切換語言">
-        <i class="fa-solid fa-globe text-xs"></i>
-        <span id="lang-label">VN/中</span>
-      </button>
-      <!-- Connection Status Badge -->
-      <div id="conn-badge" class="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/5 border border-white/10 text-[11px] text-emerald-300">
-        <span id="conn-dot" class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-        <span id="conn-label">Sẵn sàng / 就緒</span>
-      </div>
-      <!-- Mute Button -->
-      <button id="mute-btn" onclick="window.toggleMute()" class="w-9 h-9 rounded-xl glass-card flex items-center justify-center text-white/80 hover:text-white transition" title="Bật/Tắt âm thanh / 開關音效">
-        <i id="mute-icon" class="fa-solid fa-volume-high text-sm"></i>
-      </button>
+    <!-- Main Village Stage Canvas -->
+    <div class="stage-wrap">
+      <canvas id="stage" width="1280" height="720"></canvas>
     </div>
-  </header>
 
-  <!-- Main App Root -->
-  <main id="app-root" class="relative z-10 flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6 flex flex-col">
-    <!-- Rendered immediately by JS without blocking on Firebase -->
-  </main>
+    <!-- Touch / Click Controls -->
+    <div class="controls-row">
+      <button id="btn-left" class="pad-btn left" type="button">
+        <span class="key-cap">A</span>
+        <span id="pad-name-left">Đội Tre Xanh</span>
+      </button>
 
-  <!-- Custom Confirm Modal (No native alert/confirm) -->
-  <div id="custom-modal" class="fixed inset-0 z-[70] hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <div class="glass-card neon-border-pink rounded-3xl p-6 w-full max-w-sm text-center">
-      <h3 id="modal-title" class="font-display font-bold text-lg text-white mb-2">Xác nhận</h3>
-      <p id="modal-desc" class="text-sm text-purple-100/80 mb-5"></p>
-      <div class="flex gap-3 justify-center">
-        <button id="modal-cancel" class="flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-semibold transition">Hủy</button>
-        <button id="modal-confirm" class="flex-1 py-2.5 px-4 rounded-xl btn-neon-pink text-sm font-bold text-white transition">Đồng ý</button>
+      <div class="center-hint">
+        <strong>Giữ nhịp đều!</strong>
+        <span>Combo tăng lực kéo</span>
       </div>
+
+      <button id="btn-right" class="pad-btn right" type="button">
+        <span id="pad-name-right">Đội Sen Hồng</span>
+        <span class="key-cap">L</span>
+      </button>
     </div>
   </div>
 
-  <!-- Firebase + Game Application Script -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      onSnapshot
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <!-- Rename Teams Modal -->
+  <div id="rename-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rename-title">
+    <div class="modal-card">
+      <h2 id="rename-title">Đổi tên 2 đội kéo co</h2>
+      <div class="field">
+        <label for="input-name-left">Người chơi 1 (Bên trái — Phím A)</label>
+        <input id="input-name-left" type="text" maxlength="18" placeholder="Đội Tre Xanh" />
+      </div>
+      <div class="field">
+        <label for="input-name-right">Người chơi 2 (Bên phải — Phím L)</label>
+        <input id="input-name-right" type="text" maxlength="18" placeholder="Đội Sen Hồng" />
+      </div>
+      <div class="modal-actions">
+        <button id="btn-cancel-rename" class="ui-btn" type="button">Hủy</button>
+        <button id="btn-save-rename" class="ui-btn" type="button" style="background:#c98a1c;color:#1b0d14;">Lưu tên</button>
+      </div>
+    </div>
+  </div>
 
-    // =========================================================================
-    // 1. I18N (Bilingual: Vietnamese, Traditional Chinese, Both)
-    // =========================================================================
-    let currentLang = 'both';
-    try {
-      currentLang = localStorage.getItem('idol_lang') || 'both';
-    } catch (e) {
-      currentLang = 'both';
-    }
-
-    const I18N = {
-      headerSubtitle: { vi: 'Sân Khấu Biểu Diễn K-Pop Trực Tiếp', zh: 'K-Pop 現場偶像表演舞台' },
-      ready: { vi: 'Sẵn sàng', zh: '就緒' },
-      onlineMode: { vi: 'Trực tuyến', zh: '線上同步' },
-      heroBadge: { vi: 'Dành cho 3 – 5 Thí sinh Idol + 1 Chủ phòng (PD)', zh: '適合 3 – 5 位偶像參賽者 + 1 位房主 (PD)' },
-      heroDesc: {
-        vi: 'Nhân vật Idol đứng biểu diễn thật trên sân khấu, đổi hành động trực tiếp & bật Mic để Chủ phòng nghe giọng chấm điểm!',
-        zh: '偶像角色站立登台即時動作演出，並可開啟麥克風讓房主聽聲評分！'
-      },
-      btnCreateHost: { vi: 'TẠO PHÒNG (CHỦ PHÒNG)', zh: '建立房間 (房主/PD)' },
-      btnCreateSub: { vi: 'Theo dõi, nghe mic & chấm điểm', zh: '監看、聽麥克風與評分' },
-      btnJoinPlayer: { vi: 'THAM GIA (THÍ SINH)', zh: '加入房間 (參賽者)' },
-      btnJoinSub: { vi: 'Nhân vật đứng diễn + bật Mic', zh: '站立演出 + 開啟麥克風' },
-      back: { vi: 'Quay lại', zh: '返回' },
-      createTitle: { vi: 'Tạo Phòng (Chủ Phòng)', zh: '建立房間 (房主/PD)' },
-      createSub: { vi: 'Bạn làm MC/PD theo dõi, nghe mic & chấm điểm', zh: '您擔任 MC/PD 進行監看、聽麥克風與評分' },
-      roomNameLabel: { vi: 'Tên sân khấu / Show', zh: '舞台 / 節目名稱' },
-      pwdLabel: { vi: 'Đặt Mật khẩu phòng *', zh: '設定房間密碼 *' },
-      pwdHint: { vi: 'Thí sinh dùng mật khẩu này để vào phòng trên điện thoại.', zh: '參賽者將使用此密碼於手機加入房間。' },
-      openStageBtn: { vi: 'MỞ SÂN KHẤU NGAY', zh: '立即開啟舞台' },
-      creatingBtn: { vi: 'ĐANG TẠO PHÒNG...', zh: '正在建立房間...' },
-      joinTitle: { vi: 'Tham Gia Phòng (Idol)', zh: '加入房間 (偶像)' },
-      joinSub: { vi: 'Nhập mật khẩu của Chủ phòng để lên sân khấu', zh: '輸入房主提供的密碼登上舞台' },
-      joinPwdLabel: { vi: 'Mật khẩu phòng *', zh: '房間密碼 *' },
-      stageNameLabel: { vi: 'Nghệ danh Idol *', zh: '偶像藝名 *' },
-      pickAvatarLabel: { vi: 'Chọn hình tượng Idol của bạn', zh: '選擇你的偶像形象' },
-      enterStageBtn: { vi: 'LÊN SÂN KHẤU BIỂU DIỄN', zh: '登上表演舞台' },
-      checkingBtn: { vi: 'ĐANG KIỂM TRA PHÒNG...', zh: '正在驗證房間...' },
-      hostBadge: { vi: 'Chế độ Chủ Phòng / PD', zh: '房主 / PD 模式' },
-      playersCount: { vi: 'Thí sinh', zh: '位參賽者' },
-      roomCodeLabel: { vi: 'Mã phòng', zh: '房號' },
-      passwordText: { vi: 'Mật khẩu', zh: '密碼' },
-      copy: { vi: 'Copy', zh: '複製' },
-      copiedPwd: { vi: 'Đã sao chép mật khẩu phòng!', zh: '已複製房間密碼！' },
-      addBot: { vi: '+Bot thử nghiệm', zh: '+新增測試機器人' },
-      startShow: { vi: 'BẮT ĐẦU SHOW', zh: '開始表演' },
-      finaleBtn: { vi: 'TRAO CÚP', zh: '頒獎典禮' },
-      round1: { vi: 'Vòng 1: Đố vui', zh: '第1回合：問答' },
-      round2: { vi: 'Vòng 2: Biểu cảm', zh: '第2回合：表情姿勢' },
-      round3: { vi: 'Vòng 3: Bấm nhịp', zh: '第3回合：應援棒節奏' },
-      fxConfetti: { vi: '🎉 Pháo giấy', zh: '🎉 紙花特效' },
-      fxHearts: { vi: '💖 Mưa tim', zh: '💖 愛心雨' },
-      answerHint: { vi: 'Đáp án gợi ý (chỉ PD thấy)', zh: '參考答案 (僅 PD 可見)' },
-      newQuizBtn: { vi: 'Phát câu hỏi mới', zh: '出新題目' },
-      newMissionBtn: { vi: 'Giao thử thách mới', zh: '派發新挑戰' },
-      startRhythm: { vi: 'Bắt đầu 20s', zh: '開始 20 秒' },
-      stopRhythm: { vi: 'Dừng lượt bấm', zh: '停止回合' },
-      buzzOrder: { vi: 'Thứ tự bấm chuông', zh: '搶答順序' },
-      waitingPlayers: { vi: 'Sân khấu đang chờ thí sinh...', zh: '舞台正在等待參賽者...' },
-      scoreLabel: { vi: 'Điểm Thần Thái', zh: '魅力分數' },
-      yourScore: { vi: 'Điểm của bạn', zh: '你的分數' },
-      endingFairyBtn: { vi: '+ Trao Ending Fairy ✨ (+5đ)', zh: '+ 頒發結尾妖精 ✨ (+5分)' },
-      readyToPerform: { vi: 'Sẵn sàng diễn!', zh: '準備好表演！' },
-      lightstickEnergy: { vi: 'Năng lượng Lightstick', zh: '應援棒能量' },
-      lobbyWaitTitle: { vi: 'Hậu Trường Chờ Lên Sân Khấu', zh: '後台等待登台' },
-      lobbyWaitDesc: { vi: 'Đợi Chủ phòng (PD) bấm BẮT ĐẦU SHOW nhé!', zh: '請等待房主 (PD) 點擊「開始表演」！' },
-      buzzBtn: { vi: 'BẤM CHUÔNG!', zh: '搶答！' },
-      buzzHint: { vi: 'Bấm thật nhanh khi câu hỏi xuất hiện!', zh: '題目出現時請立刻搶答！' },
-      buzzDoneHint: { vi: 'Bạn đã bấm chuông! Hãy bật Mic trả lời cho Chủ phòng chấm điểm.', zh: '已搶答！請開啟麥克風回答讓房主評分。' },
-      readyBtn: { vi: 'SẴN SÀNG BIỂU DIỄN', zh: '準備好表演' },
-      readyDoneBtn: { vi: 'ĐÃ SẴN SÀNG BIỂU DIỄN!', zh: '已準備好表演！' },
-      rhythmWait: { vi: 'Chờ Chủ phòng bấm bắt đầu lượt bấm nhịp Lightstick!', zh: '等待房主開始應援棒點擊挑戰！' },
-      energyLabel: { vi: 'Năng lượng', zh: '能量' },
-      finaleBadge: { vi: 'KẾT QUẢ CHUNG CUỘC • DEBUT CENTER', zh: '最終結果 • 出道 C 位' },
-      finaleTitle: { vi: 'VINH DANH QUÁN QUÂN', zh: '榮耀加冕' },
-      rank1: { vi: 'CENTER #1', zh: 'C位冠軍 #1' },
-      rank2: { vi: 'Á QUÂN #2', zh: '亞軍 #2' },
-      rank3: { vi: 'HẠNG #3', zh: '季軍 #3' },
-      newShowBtn: { vi: 'TẠO SHOW MỚI', zh: '開啟新節目' },
-      leaveBtn: { vi: 'Rời sân khấu', zh: '離開舞台' },
-      errNotFound: { vi: 'Không tìm thấy phòng! Vui lòng kiểm tra lại mật khẩu phòng.', zh: '找不到房間！請確認房間密碼是否正確。' },
-      errWrongPwd: { vi: 'Sai mật khẩu phòng! Vui lòng nhập đúng mật khẩu Chủ phòng cung cấp.', zh: '房間密碼錯誤！請輸入房主提供的正確密碼。' },
-      errFull: { vi: 'Phòng đã đủ 5/5 thí sinh Idol rồi!', zh: '房間已滿 5/5 位偶像參賽者！' },
-      errPwdShort: { vi: 'Mật khẩu phòng cần ít nhất 3 ký tự.', zh: '房間密碼至少需要 3 個字元。' },
-      leaveTitle: { vi: 'Rời khỏi sân khấu?', zh: '確定要離開舞台？' },
-      leaveHostDesc: { vi: 'Bạn là Chủ phòng (PD). Nếu rời đi bạn có thể vào lại bằng mật khẩu cũ.', zh: '您是房主 (PD)，離開後仍可使用原密碼重新進入。' },
-      leavePlayerDesc: { vi: 'Bạn có muốn rời khỏi phòng biểu diễn này không?', zh: '您確定要離開這個表演房間嗎？' },
-      cancel: { vi: 'Hủy', zh: '取消' },
-      confirm: { vi: 'Đồng ý', zh: '確定' },
-      localFallbackNotice: { vi: 'Đang chạy chế độ Demo cục bộ (có thể thêm Bot để trải nghiệm ngay).', zh: '目前為本機演示模式（可新增機器人立即體驗）。' },
-      micOn: { vi: 'Bật Mic', zh: '開啟麥克風' },
-      micOff: { vi: 'Tắt Mic', zh: '關閉麥克風' },
-      micTest: { vi: 'Test giọng', zh: '模擬試音' },
-      micLive: { vi: 'MIC LIVE', zh: '收音中' },
-      micMuted: { vi: 'Mic tắt', zh: '未開麥' },
-      actionsTitle: { vi: 'Hành động biểu diễn trên sân khấu', zh: '舞台即時動作' },
-      actIdle: { vi: 'Đứng chào', zh: '站立問候' },
-      actDance: { vi: 'Nhảy K-Pop', zh: 'K-Pop 舞蹈' },
-      actHeart: { vi: 'Bắn tim', zh: '比愛心' },
-      actRap: { vi: 'Rap / Hát', zh: 'Rap / 演唱' },
-      actFairy: { vi: 'Ending Fairy', zh: '結尾妖精' },
-      actLightstick: { vi: 'Vẫy Lightstick', zh: '揮應援棒' }
-    };
-
-    function t(key) {
-      const entry = I18N[key];
-      if (!entry) return key;
-      if (currentLang === 'vi') return entry.vi;
-      if (currentLang === 'zh') return entry.zh;
-      if (entry.vi === entry.zh) return entry.vi;
-      return `${entry.vi} / ${entry.zh}`;
-    }
-
-    function updateHeaderLangUI() {
-      const sub = document.getElementById('header-subtitle');
-      const lbl = document.getElementById('lang-label');
-      const conn = document.getElementById('conn-label');
-      const dot = document.getElementById('conn-dot');
-      if (sub) sub.textContent = t('headerSubtitle');
-      if (lbl) lbl.textContent = currentLang === 'vi' ? 'VN' : currentLang === 'zh' ? '中文' : 'VN/中';
-      if (conn) conn.textContent = firebaseReady ? t('onlineMode') : t('ready');
-      if (dot) dot.className = firebaseReady
-        ? 'w-2 h-2 rounded-full bg-emerald-400 animate-pulse'
-        : 'w-2 h-2 rounded-full bg-yellow-400 animate-pulse';
-    }
-
-    window.cycleLanguage = () => {
-      currentLang = currentLang === 'both' ? 'vi' : currentLang === 'vi' ? 'zh' : 'both';
-      try { localStorage.setItem('idol_lang', currentLang); } catch (e) {}
-      updateHeaderLangUI();
-      renderApp();
-    };
-
-    window.setLanguage = (lang) => {
-      currentLang = lang;
-      try { localStorage.setItem('idol_lang', lang); } catch (e) {}
-      updateHeaderLangUI();
-      renderApp();
-    };
-
-    // =========================================================================
-    // 2. CONSTANTS: 5 STANDING SVG IDOL CHARACTERS, ACTIONS, TRIVIA & MISSIONS
-    // =========================================================================
-    const IDOL_ROLES = [
-      {
-        id: 'vocal',
-        role: 'Main Vocal',
-        label: 'Giọng Ca Chính',
-        labelZh: '主唱',
-        defaultName: 'LUNA',
-        color: '#ff2a85',
-        glow: 'rgba(255,42,133,0.45)',
-        lightstick: 'Hồng Neon',
-        lightstickZh: '霓虹粉',
-        hair: '#ff70b8',
-        outfit: '#be185d',
-        accent: '#fbcfe8'
-      },
-      {
-        id: 'dancer',
-        role: 'Main Dancer',
-        label: 'Vũ Đạo Chính',
-        labelZh: '領舞',
-        defaultName: 'KAI',
-        color: '#00f0ff',
-        glow: 'rgba(0,240,255,0.45)',
-        lightstick: 'Xanh Băng',
-        lightstickZh: '冰藍色',
-        hair: '#38bdf8',
-        outfit: '#0369a1',
-        accent: '#bae6fd'
-      },
-      {
-        id: 'visual',
-        role: 'Visual',
-        label: 'Gương Mặt Đại Diện',
-        labelZh: '門面',
-        defaultName: 'SERA',
-        color: '#c084fc',
-        glow: 'rgba(192,132,252,0.45)',
-        lightstick: 'Tím Ánh Sao',
-        lightstickZh: '星光紫',
-        hair: '#d8b4fe',
-        outfit: '#6b21a8',
-        accent: '#f3e8ff'
-      },
-      {
-        id: 'rapper',
-        role: 'Main Rapper',
-        label: 'Rapper Chính',
-        labelZh: '主Rap',
-        defaultName: 'REX',
-        color: '#fb923c',
-        glow: 'rgba(251,146,60,0.45)',
-        lightstick: 'Cam Rực Cháy',
-        lightstickZh: '烈焰橘',
-        hair: '#fdba74',
-        outfit: '#c2410c',
-        accent: '#ffedd5'
-      },
-      {
-        id: 'center',
-        role: 'Center',
-        label: 'Trung Tâm Sân Khấu',
-        labelZh: 'C位',
-        defaultName: 'MINA',
-        color: '#ffd700',
-        glow: 'rgba(255,215,0,0.45)',
-        lightstick: 'Vàng Hoàng Kim',
-        lightstickZh: '皇家金',
-        hair: '#fde047',
-        outfit: '#a16207',
-        accent: '#fef9c3'
-      }
-    ];
-
-    function getRoleLabel(a) {
-      if (currentLang === 'vi') return a.role;
-      if (currentLang === 'zh') return `${a.labelZh} ${a.role}`;
-      return `${a.role} • ${a.labelZh}`;
-    }
-
-    function getLightstickLabel(a) {
-      if (currentLang === 'vi') return a.lightstick;
-      if (currentLang === 'zh') return a.lightstickZh;
-      return `${a.lightstick} / ${a.lightstickZh}`;
-    }
-
-    // Compact portrait SVG for selector & podium
-    function getIdolSvg(avatarId, size = 84) {
-      const a = IDOL_ROLES.find(x => x.id === avatarId) || IDOL_ROLES[0];
-      return `
-        <svg width="${size}" height="${size}" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg" class="drop-shadow-lg">
-          <defs>
-            <radialGradient id="bg-${a.id}-${size}" cx="50%" cy="40%" r="60%">
-              <stop offset="0%" stop-color="${a.color}" stop-opacity="0.45"/>
-              <stop offset="100%" stop-color="#14092a" stop-opacity="0.95"/>
-            </radialGradient>
-            <linearGradient id="suit-${a.id}-${size}" x1="0" y1="0" x2="120" y2="120">
-              <stop offset="0%" stop-color="${a.color}"/>
-              <stop offset="100%" stop-color="${a.outfit}"/>
-            </linearGradient>
-          </defs>
-          <circle cx="60" cy="60" r="56" fill="url(#bg-${a.id}-${size})" stroke="${a.color}" stroke-width="3"/>
-          <path d="M28 56C28 29 42 18 60 18C78 18 92 29 92 56C92 74 86 84 80 86H40C34 84 28 74 28 56Z" fill="${a.hair}"/>
-          <path d="M22 106C25 84 40 76 60 76C80 76 95 84 98 106" fill="url(#suit-${a.id}-${size})" stroke="#fff" stroke-opacity="0.35" stroke-width="2"/>
-          <path d="M48 78L60 92L72 78" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="52" y="66" width="16" height="16" rx="6" fill="#FFE0C8"/>
-          <ellipse cx="60" cy="52" rx="22" ry="24" fill="#FFE8D6"/>
-          <ellipse cx="47" cy="58" rx="4.5" ry="2.5" fill="#FF7EA5" fill-opacity="0.45"/>
-          <ellipse cx="73" cy="58" rx="4.5" ry="2.5" fill="#FF7EA5" fill-opacity="0.45"/>
-          <circle cx="51" cy="51" r="3.4" fill="#1e1b4b"/>
-          <circle cx="69" cy="51" r="3.4" fill="#1e1b4b"/>
-          <circle cx="52.2" cy="49.8" r="1.2" fill="#fff"/>
-          <circle cx="70.2" cy="49.8" r="1.2" fill="#fff"/>
-          <path d="M54 61C56.5 64 63.5 64 66 61" stroke="#b91c1c" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M36 44C40 28 52 24 60 24C68 24 80 28 84 44C76 38 69 36 60 41C52 36 44 38 36 44Z" fill="${a.hair}"/>
-          <circle cx="92" cy="30" r="4" fill="${a.color}" stroke="#fff" stroke-width="1.5"/>
-        </svg>
-      `;
-    }
-
-    // Full-body standing K-pop idol character with live pose & speaking mouth
-    function getStandingIdolSvg(avatarId, action = 'idle', isSpeaking = false, height = 175) {
-      const a = IDOL_ROLES.find(x => x.id === avatarId) || IDOL_ROLES[0];
-      const poseClass = {
-        idle: 'pose-idle',
-        dance: 'pose-dance',
-        heart: 'pose-heart',
-        rap: 'pose-rap',
-        fairy: 'pose-fairy',
-        buzz: 'pose-buzz',
-        lightstick: 'pose-lightstick'
-      }[action] || 'pose-idle';
-
-      const uid = `${a.id}-${action}-${height}`;
-
-      // Arm geometry by action
-      let leftArm = `<path d="M46 92L28 122L36 128L52 102" fill="#FFE8D6" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5"/>`;
-      let rightArm = `<path d="M94 92L112 122L104 128L88 102" fill="#FFE8D6" stroke="#fff" stroke-opacity="0.3" stroke-width="1.5"/>`;
-      let propSvg = '';
-
-      if (action === 'heart') {
-        leftArm = `<path d="M46 92L64 82L68 90L52 102" fill="#FFE8D6"/>`;
-        rightArm = `<path d="M94 92L76 82L72 90L88 102" fill="#FFE8D6"/>`;
-        propSvg = `<text x="70" y="74" text-anchor="middle" font-size="24">💖</text>`;
-      } else if (action === 'dance') {
-        leftArm = `<path d="M46 92L22 66L30 60L54 88" fill="#FFE8D6"/>`;
-        rightArm = `<path d="M94 92L118 106L112 114L88 102" fill="#FFE8D6"/>`;
-        propSvg = `<text x="20" y="54" font-size="16">🎵</text><text x="108" y="56" font-size="16">✨</text>`;
-      } else if (action === 'rap') {
-        leftArm = `<path d="M46 92L32 118L40 124L54 100" fill="#FFE8D6"/>`;
-        rightArm = `<path d="M94 92L82 72L90 68L102 92" fill="#FFE8D6"/>`;
-        // Microphone in right hand
-        propSvg = `
-          <rect x="76" y="58" width="9" height="18" rx="4" transform="rotate(-18 76 58)" fill="#334155" stroke="#e2e8f0" stroke-width="1.5"/>
-          <circle cx="77" cy="56" r="7" fill="${a.color}" stroke="#fff" stroke-width="1.5"/>
-        `;
-      } else if (action === 'fairy') {
-        leftArm = `<path d="M46 92L30 74L36 68L54 88" fill="#FFE8D6"/>`;
-        rightArm = `<path d="M94 92L110 74L104 68L86 88" fill="#FFE8D6"/>`;
-        propSvg = `<text x="70" y="20" text-anchor="middle" font-size="20">👑</text><text x="18" y="80" font-size="16">✨</text><text x="114" y="80" font-size="16">✨</text>`;
-      } else if (action === 'lightstick') {
-        leftArm = `<path d="M46 92L34 118L42 122L54 100" fill="#FFE8D6"/>`;
-        rightArm = `<path d="M94 92L108 62L116 66L100 98" fill="#FFE8D6"/>`;
-        propSvg = `
-          <rect x="108" y="42" width="6" height="24" rx="3" transform="rotate(18 108 42)" fill="#e2e8f0"/>
-          <circle cx="118" cy="36" r="10" fill="${a.color}" stroke="#fff" stroke-width="2"/>
-          <circle cx="118" cy="36" r="15" fill="none" stroke="${a.color}" stroke-opacity="0.55" stroke-width="2"/>
-        `;
-      } else if (action === 'buzz') {
-        leftArm = `<path d="M46 92L24 62L32 58L54 88" fill="#FFE8D6"/>`;
-        rightArm = `<path d="M94 92L116 62L108 58L86 88" fill="#FFE8D6"/>`;
-        propSvg = `<text x="70" y="22" text-anchor="middle" font-size="20">🔔</text>`;
-      }
-
-      const mouthSvg = isSpeaking
-        ? `<ellipse cx="70" cy="64" rx="5.5" ry="6.5" fill="#9f1239" stroke="#fff" stroke-width="1"/>`
-        : action === 'heart' || action === 'fairy'
-        ? `<path d="M64 62C67 66 73 66 76 62" stroke="#be123c" stroke-width="2.4" stroke-linecap="round"/>`
-        : `<path d="M65 63H75" stroke="#be123c" stroke-width="2.2" stroke-linecap="round"/>`;
-
-      return `
-        <div class="relative flex flex-col items-center justify-end select-none" style="height:${height}px;">
-          <svg width="${Math.round(height * 0.78)}" height="${height}" viewBox="0 0 140 210" fill="none" xmlns="http://www.w3.org/2000/svg" class="${poseClass} overflow-visible">
-            <defs>
-              <linearGradient id="stage-body-${uid}" x1="40" y1="84" x2="100" y2="150">
-                <stop offset="0%" stop-color="${a.color}"/>
-                <stop offset="100%" stop-color="${a.outfit}"/>
-              </linearGradient>
-              <radialGradient id="stage-aura-${uid}" cx="50%" cy="85%" r="55%">
-                <stop offset="0%" stop-color="${isSpeaking ? '#34d399' : a.color}" stop-opacity="0.55"/>
-                <stop offset="100%" stop-color="${a.color}" stop-opacity="0"/>
-              </radialGradient>
-            </defs>
-
-            <!-- Stage Floor Glow Ring -->
-            <ellipse cx="70" cy="198" rx="48" ry="10" fill="url(#stage-aura-${uid})"/>
-            <ellipse cx="70" cy="198" rx="38" ry="5" fill="none" stroke="${isSpeaking ? '#34d399' : a.color}" stroke-opacity="0.7" stroke-width="2"/>
-
-            <!-- Back Hair -->
-            <path d="M40 52C40 24 54 14 70 14C86 14 100 24 100 52C100 78 96 96 92 104H48C44 96 40 78 40 52Z" fill="${a.hair}"/>
-
-            <!-- Legs & Boots -->
-            <path d="M56 136L52 186H64L66 136Z" fill="#1e1b4b" stroke="#fff" stroke-opacity="0.2"/>
-            <path d="M74 136L76 186H88L84 136Z" fill="#1e1b4b" stroke="#fff" stroke-opacity="0.2"/>
-            <rect x="49" y="182" width="17" height="14" rx="5" fill="${a.color}" stroke="#fff" stroke-width="1.5"/>
-            <rect x="74" y="182" width="17" height="14" rx="5" fill="${a.color}" stroke="#fff" stroke-width="1.5"/>
-
-            <!-- Arms -->
-            ${leftArm}
-            ${rightArm}
-
-            <!-- Stage Jacket / Crop Top & Skirt -->
-            <path d="M45 86H95L99 124H41L45 86Z" fill="url(#stage-body-${uid})" stroke="#fff" stroke-opacity="0.35" stroke-width="1.5"/>
-            <path d="M43 122H97L105 144H35L43 122Z" fill="${a.outfit}" stroke="${a.accent}" stroke-width="1.5"/>
-            <path d="M58 88L70 105L82 88" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
-
-            <!-- Neck -->
-            <rect x="63" y="72" width="14" height="16" rx="5" fill="#FFE8D6"/>
-
-            <!-- Head -->
-            <ellipse cx="70" cy="52" rx="22" ry="24" fill="#FFE8D6"/>
-            <ellipse cx="55" cy="59" rx="4.5" ry="2.4" fill="#ff6b9d" fill-opacity="0.5"/>
-            <ellipse cx="85" cy="59" rx="4.5" ry="2.4" fill="#ff6b9d" fill-opacity="0.5"/>
-            <circle cx="60" cy="51" r="3.4" fill="#1e1b4b"/>
-            <circle cx="80" cy="51" r="3.4" fill="#1e1b4b"/>
-            <circle cx="61.2" cy="49.8" r="1.2" fill="#fff"/>
-            <circle cx="81.2" cy="49.8" r="1.2" fill="#fff"/>
-            ${mouthSvg}
-
-            <!-- Front Bangs & Headset -->
-            <path d="M47 45C51 28 61 24 70 24C79 24 89 28 93 45C84 38 77 37 70 42C63 37 56 38 47 45Z" fill="${a.hair}"/>
-            <path d="M47 52C47 63 55 67 64 65" stroke="#e2e8f0" stroke-width="2.2" stroke-linecap="round"/>
-            <circle cx="65" cy="65" r="2.2" fill="#00f0ff"/>
-
-            <!-- Action Prop (Mic / Lightstick / Crown / Heart) -->
-            ${propSvg}
-          </svg>
-        </div>
-      `;
-    }
-
-    const KPOP_TRIVIA = [
-      { q: "Nhóm nhạc nào được mệnh danh là 'Nhóm nhạc toàn cầu' với hit 'Dynamite' & 'Butter'?", qZh: "以〈Dynamite〉和〈Butter〉聞名、被稱為「全球天團」的是哪一個團體？", a: "BTS", aZh: "BTS (防彈少年團)" },
-      { q: "Tên fandom chính thức của nhóm BLACKPINK là gì?", qZh: "BLACKPINK 的官方粉絲名稱是什麼？", a: "BLINK", aZh: "BLINK" },
-      { q: "Trong K-pop, cụm từ 'Ending Fairy' dùng để chỉ khoảnh khắc nào?", qZh: "在 K-pop 中，「Ending Fairy (結尾妖精)」是指哪一個經典時刻？", a: "Tạo dáng cuối bài trước ống kính", aZh: "表演結束時面對鏡頭定格擺姿勢" },
-      { q: "Thuật ngữ 'Aegyo' trong văn hóa K-pop có nghĩa là gì?", qZh: "K-pop 文化中的「Aegyo (撒嬌)」是什麼意思？", a: "Hành động/biểu cảm đáng yêu", aZh: "可愛的動作與表情" },
-      { q: "Nhóm nhạc nữ nào nổi tiếng với bài hát 'Love Dive' và 'I AM'?", qZh: "以〈Love Dive〉和〈I AM〉紅遍全球的是哪一個女團？", a: "IVE", aZh: "IVE" },
-      { q: "Lightstick chính thức của TWICE có tên gọi là gì?", qZh: "TWICE 的官方應援棒叫什麼名字？", a: "Candy Bong", aZh: "Candy Bong (糖果棒)" },
-      { q: "Trong một nhóm K-pop, thành viên nhỏ tuổi nhất được gọi là gì?", qZh: "在 K-pop 團體中，年紀最小的成員被稱為什麼？", a: "Maknae", aZh: "Maknae (忙內)" },
-      { q: "Điệp khúc gây nghiện của bài hát K-pop 'Super Shy' thuộc về nhóm nhạc nào?", qZh: "洗腦神曲〈Super Shy〉是哪一個女團的歌曲？", a: "NewJeans", aZh: "NewJeans" },
-      { q: "Khái niệm 'Fanchant' tại concert K-pop là gì?", qZh: "K-pop 演唱會上的「Fanchant (應援口號)」是指什麼？", a: "Fan đồng thanh hô cổ vũ theo nhịp bài hát", aZh: "粉絲隨著歌曲節奏齊聲喊應援口號" },
-      { q: "Sân khấu biểu diễn trở lại đầu tiên sau khi phát hành album mới gọi là gì?", qZh: "發行新專輯後的第一次回歸舞台叫什麼？", a: "Comeback Stage", aZh: "Comeback Stage (回歸舞台)" }
-    ];
-
-    const KPOP_MISSIONS = [
-      { vi: "Ending Fairy thần thái lạnh lùng trong 5 giây!", zh: "冷酷氣場「結尾妖精 Ending Fairy」定格 5 秒！" },
-      { vi: "Aegyo bắn tim & nháy mắt thật đáng yêu!", zh: "超可愛撒嬌 (Aegyo) 比心加上眨眼！" },
-      { vi: "Rap freestyle 15 giây về không khí phòng hôm nay!", zh: "即興 Rap 15 秒形容今天的房間氣氛！" },
-      { vi: "Tạo dáng mở đầu như đang ở trung tâm sân khấu (Center)!", zh: "擺出站上舞台 C 位 (Center) 的霸氣開場姿勢！" },
-      { vi: "Hát nhép (lip-sync) một câu điệp khúc K-pop thật sâu lắng!", zh: "深情對嘴演唱一句 K-pop 經典副歌！" },
-      { vi: "Thả dáng chụp ảnh bìa tạp chí thời trang ngay lập tức!", zh: "立刻擺出時尚雜誌封面大片姿勢！" },
-      { vi: "Nhảy động tác tay (Point Dance) bất kỳ trong 10 giây!", zh: "跳一段 K-pop 重點手勢舞 (Point Dance) 10 秒！" }
-    ];
-
-    // =========================================================================
-    // 3. SOUND ENGINE (Web Audio API - No external audio files)
-    // =========================================================================
-    let isMuted = false;
-    let audioCtx = null;
-
-    function ensureAudio() {
-      if (!audioCtx) {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        if (AC) audioCtx = new AC();
-      }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume().catch(() => {});
-      }
-    }
-
-    function playTone(freq = 520, duration = 0.14, type = 'sine', gainVal = 0.12) {
-      if (isMuted) return;
-      try {
-        ensureAudio();
-        if (!audioCtx) return;
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + duration);
-      } catch (e) {}
-    }
-
-    function playSfx(kind) {
-      if (isMuted) return;
-      if (kind === 'buzz') {
-        playTone(660, 0.12, 'triangle', 0.16);
-        setTimeout(() => playTone(880, 0.18, 'triangle', 0.14), 70);
-      } else if (kind === 'score') {
-        playTone(523, 0.1, 'sine', 0.12);
-        setTimeout(() => playTone(659, 0.1, 'sine', 0.12), 80);
-        setTimeout(() => playTone(784, 0.2, 'sine', 0.14), 160);
-      } else if (kind === 'tap') {
-        playTone(720 + Math.random() * 240, 0.08, 'sine', 0.1);
-      } else if (kind === 'fanfare') {
-        const notes = [523, 659, 784, 1046];
-        notes.forEach((n, i) => setTimeout(() => playTone(n, 0.28, 'triangle', 0.15), i * 110));
-      } else if (kind === 'fx') {
-        playTone(880, 0.14, 'sine', 0.1);
-        setTimeout(() => playTone(1174, 0.22, 'sine', 0.1), 90);
-      }
-    }
-
-    window.toggleMute = () => {
-      isMuted = !isMuted;
-      const icon = document.getElementById('mute-icon');
-      if (icon) icon.className = isMuted ? 'fa-solid fa-volume-xmark text-sm text-pink-400' : 'fa-solid fa-volume-high text-sm';
-    };
-
-    // =========================================================================
-    // 4. CONFETTI & HEARTS CANVAS FX
-    // =========================================================================
-    const fxCanvas = document.getElementById('fx-canvas');
-    const fxCtx = fxCanvas.getContext('2d');
-    let particles = [];
-
-    function resizeFx() {
-      fxCanvas.width = window.innerWidth;
-      fxCanvas.height = window.innerHeight;
-    }
-    window.addEventListener('resize', resizeFx);
-    resizeFx();
-
-    function spawnParticles(type = 'confetti', count = 75) {
-      const colors = ['#ff2a85', '#00f0ff', '#ffd700', '#c084fc', '#ffffff', '#fb923c'];
-      for (let i = 0; i < count; i++) {
-        particles.push({
-          type,
-          x: Math.random() * fxCanvas.width,
-          y: type === 'hearts' ? fxCanvas.height + 20 : -20 - Math.random() * 120,
-          vx: (Math.random() - 0.5) * 4,
-          vy: type === 'hearts' ? -(3 + Math.random() * 4.5) : (3 + Math.random() * 5),
-          size: type === 'hearts' ? (16 + Math.random() * 14) : (6 + Math.random() * 7),
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * Math.PI * 2,
-          vrot: (Math.random() - 0.5) * 0.2,
-          life: 160 + Math.random() * 90
-        });
-      }
-    }
-
-    function animateFx() {
-      fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
-      particles = particles.filter(p => p.life > 0);
-      for (const p of particles) {
-        p.x += p.vx;
-        p.y += p.vy;
-        p.rot += p.vrot;
-        p.life--;
-        fxCtx.save();
-        fxCtx.translate(p.x, p.y);
-        fxCtx.rotate(p.rot);
-        fxCtx.globalAlpha = Math.min(1, p.life / 40);
-        if (p.type === 'hearts') {
-          fxCtx.font = `${p.size}px sans-serif`;
-          fxCtx.fillText('💖', -p.size / 2, p.size / 2);
-        } else {
-          fxCtx.fillStyle = p.color;
-          fxCtx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.65);
+  <script>
+    (() => {
+      // =====================================================================
+      // 1. WEB AUDIO API SYNTHESIZER (Trống cái, pháo hoa, kèn hội, thắng)
+      // =====================================================================
+      class FestivalAudio {
+        constructor() {
+          this.ctx = null;
+          this.enabled = true;
         }
-        fxCtx.restore();
+
+        ensure() {
+          if (!this.enabled) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') {
+            this.ctx.resume().catch(() => {});
+          }
+          return this.ctx;
+        }
+
+        toggle() {
+          this.enabled = !this.enabled;
+          return this.enabled;
+        }
+
+        // Tiếng trống cái trầm vang khi kéo hoặc đếm ngược
+        drum(pitch = 115, volume = 0.28, decay = 0.26) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(pitch * 1.45, now);
+          osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + decay);
+
+          gain.gain.setValueAtTime(volume, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + decay);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + decay);
+        }
+
+        // Tiếng gõ tang trống nhỏ khi đạt combo cao
+        woodblock(combo = 1) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          const freq = 340 + Math.min(combo, 12) * 35;
+          osc.frequency.setValueAtTime(freq, now);
+          osc.frequency.exponentialRampToValueAtTime(freq * 0.7, now + 0.07);
+
+          gain.gain.setValueAtTime(0.11, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        }
+
+        // Tiếng pháo hoa nổ lách tách bằng noise buffer
+        firework() {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const duration = 0.45;
+          const bufferSize = Math.floor(ctx.sampleRate * duration);
+          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+          const data = buffer.getChannelData(0);
+          for (let i = 0; i < bufferSize; i++) {
+            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.8);
+          }
+
+          const noise = ctx.createBufferSource();
+          noise.buffer = buffer;
+
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(900 + Math.random() * 1400, now);
+          filter.Q.value = 0.8;
+
+          const gain = ctx.createGain();
+          gain.gain.setValueAtTime(0.24, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+
+          noise.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+          noise.start(now);
+        }
+
+        // Nhạc hiệu chiến thắng hiệp / trận (ngũ cung tươi vui)
+        fanfare(finalWin = false) {
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const notes = finalWin
+            ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
+            : [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const now = ctx.currentTime + idx * 0.11;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.14, now);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.36);
+          });
+        }
       }
-      requestAnimationFrame(animateFx);
-    }
-    window.addEventListener('load', () => animateFx());
 
-    // =========================================================================
-    // 5. UI HELPERS (Toast, Modal, Copy)
-    // =========================================================================
-    function showToast(msg, type = 'info') {
-      const container = document.getElementById('toast-container');
-      if (!container) return;
-      const el = document.createElement('div');
-      const bg = type === 'error'
-        ? 'bg-red-500/90 border-red-300/60'
-        : type === 'success'
-        ? 'bg-emerald-500/90 border-emerald-300/60'
-        : 'bg-purple-600/90 border-pink-300/60';
-      el.className = `${bg} border text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-2xl shadow-xl backdrop-blur-md text-center transition-all duration-300 pointer-events-auto`;
-      el.textContent = msg;
-      container.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-10px)';
-        setTimeout(() => el.remove(), 300);
-      }, 2800);
-    }
+      const audio = new FestivalAudio();
 
-    function openConfirm(title, desc, onYes) {
-      const modal = document.getElementById('custom-modal');
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-desc').textContent = desc;
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      const btnYes = document.getElementById('modal-confirm');
-      const btnNo = document.getElementById('modal-cancel');
-      btnYes.textContent = t('confirm');
-      btnNo.textContent = t('cancel');
-      const cleanup = () => {
-        modal.classList.add('hidden');
-        modal.classList.remove('flex');
+      // =====================================================================
+      // 2. GAME STATE & CONFIGURATION
+      // =====================================================================
+      const W = 1280;
+      const H = 720;
+      const WIN_THRESHOLD = 100; // |ropePos| >= 100 thắng hiệp
+
+      const state = {
+        teams: {
+          left: { name: 'Đội Tre Xanh', score: 0, combo: 0, lastTap: 0, recoil: 0, pullAnim: 0 },
+          right: { name: 'Đội Sen Hồng', score: 0, combo: 0, lastTap: 0, recoil: 0, pullAnim: 0 }
+        },
+        round: 1,
+        maxRounds: 3,
+        phase: 'countdown', // 'countdown' | 'playing' | 'round_over' | 'match_over'
+        countdownTimer: 3.3, // 3 - 2 - 1 - KÉO!
+        lastCountdownInt: 4,
+        roundBannerTimer: 0,
+        lastRoundWinner: null, // 'left' | 'right' | null
+        matchWinner: null, // 'left' | 'right' | null
+        ropePos: 0, // -100 (trái thắng) .. +100 (phải thắng)
+        ropeVel: 0,
+        lastSide: 0, // -1 trái, 0 giữa, +1 phải
+        shake: 0,
+        flashTimer: 0,
+        time: 0,
+        dust: [],
+        sparks: [],
+        fireworks: []
       };
-      btnYes.onclick = () => { cleanup(); onYes(); };
-      btnNo.onclick = cleanup;
-    }
 
-    window.copyText = (text) => {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.left = '-9999px';
-      document.body.appendChild(ta);
-      ta.select();
-      try {
-        document.execCommand('copy');
-        showToast(t('copiedPwd'), 'success');
-      } catch (e) {
-        showToast('Không thể sao chép tự động. / 無法自動複製。', 'error');
+      // DOM refs
+      const canvas = document.getElementById('stage');
+      const ctx = canvas.getContext('2d');
+      const hudLeftName = document.getElementById('hud-name-left');
+      const hudRightName = document.getElementById('hud-name-right');
+      const hudLeftScore = document.getElementById('hud-score-left');
+      const hudRightScore = document.getElementById('hud-score-right');
+      const hudRound = document.getElementById('hud-round');
+      const padLeftName = document.getElementById('pad-name-left');
+      const padRightName = document.getElementById('pad-name-right');
+      const btnLeft = document.getElementById('btn-left');
+      const btnRight = document.getElementById('btn-right');
+      const btnSound = document.getElementById('btn-sound');
+      const modal = document.getElementById('rename-modal');
+      const inputLeft = document.getElementById('input-name-left');
+      const inputRight = document.getElementById('input-name-right');
+
+      function syncHUD() {
+        hudLeftName.textContent = state.teams.left.name;
+        hudRightName.textContent = state.teams.right.name;
+        padLeftName.textContent = state.teams.left.name;
+        padRightName.textContent = state.teams.right.name;
+        hudLeftScore.textContent = state.teams.left.score;
+        hudRightScore.textContent = state.teams.right.score;
+        hudRound.textContent = state.phase === 'match_over'
+          ? 'Kết thúc'
+          : `Hiệp ${state.round} / ${state.maxRounds}`;
       }
-      document.body.removeChild(ta);
-    };
 
-    // =========================================================================
-    // 6. STATE & NON-BLOCKING FIREBASE INIT (WITH GRACEFUL LOCAL FALLBACK)
-    // =========================================================================
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'default-app-id';
-    let db = null;
-    let auth = null;
-    let currentUser = { uid: 'local_' + Math.random().toString(36).slice(2, 10) };
-    let firebaseReady = false;
-    let useLocalMode = false;
+      function startCountdown(resetMatch = false) {
+        if (resetMatch) {
+          state.teams.left.score = 0;
+          state.teams.right.score = 0;
+          state.round = 1;
+          state.matchWinner = null;
+          state.fireworks = [];
+        }
+        state.teams.left.combo = 0;
+        state.teams.right.combo = 0;
+        state.teams.left.recoil = 0;
+        state.teams.right.recoil = 0;
+        state.ropePos = 0;
+        state.ropeVel = 0;
+        state.lastSide = 0;
+        state.lastRoundWinner = null;
+        state.phase = 'countdown';
+        state.countdownTimer = 3.35;
+        state.lastCountdownInt = 4;
+        syncHUD();
+      }
 
-    let role = null; // 'host' | 'player'
-    let roomId = null;
-    let roomData = null;
-    let roomUnsub = null;
-    let lastFxTimestamp = 0;
+      // =====================================================================
+      // 3. INPUT HANDLING (Phím A, L, R, Space + Cảm ứng/Chuột)
+      // =====================================================================
+      const heldKeys = new Set();
 
-    // Local UI state for landing / forms
-    let landingMode = 'home'; // 'home' | 'create' | 'join'
-    let selectedAvatarId = 'vocal';
+      function spawnDust(x, y, dir, count = 7) {
+        for (let i = 0; i < count; i++) {
+          state.dust.push({
+            x: x + (Math.random() - 0.5) * 34,
+            y: y + (Math.random() - 0.5) * 10,
+            vx: -dir * (45 + Math.random() * 130) + (Math.random() - 0.5) * 40,
+            vy: -(25 + Math.random() * 75),
+            r: 6 + Math.random() * 12,
+            alpha: 0.75,
+            life: 0.45 + Math.random() * 0.35
+          });
+        }
+      }
 
-    // Rhythm mini-game local state
-    let rhythmActiveLocal = false;
-    let rhythmLocalCombo = 0;
-    let rhythmLocalHits = 0;
-    let rhythmTimeLeft = 20;
-    let rhythmTimer = null;
-    let rhythmInterval = null;
+      function spawnSparks(x, y, color, count = 18) {
+        for (let i = 0; i < count; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = 90 + Math.random() * 260;
+          state.sparks.push({
+            x,
+            y,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 60,
+            color,
+            size: 3 + Math.random() * 4,
+            life: 0.5 + Math.random() * 0.35
+          });
+        }
+      }
 
-    // Microphone voice meter state
-    let micStream = null;
-    let micAudioCtx = null;
-    let micAnalyser = null;
-    let micRafId = null;
-    let micActive = false;
-    let micSimInterval = null;
-    let lastMicSyncTs = 0;
+      function launchFirework(x = null, y = null) {
+        const cx = x ?? (160 + Math.random() * (W - 320));
+        const cy = y ?? (95 + Math.random() * 190);
+        const palette = ['#ffd166', '#ff5d8f', '#2ecc71', '#4cc9f0', '#ff7b00', '#ffffff'];
+        const color = palette[Math.floor(Math.random() * palette.length)];
+        const count = 42;
+        for (let i = 0; i < count; i++) {
+          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+          const spd = 90 + Math.random() * 240;
+          state.fireworks.push({
+            x: cx,
+            y: cy,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd,
+            color,
+            life: 1.05 + Math.random() * 0.45,
+            maxLife: 1.5
+          });
+        }
+        audio.firework();
+      }
 
-    const localRooms = {};
+      function pullTeam(side) {
+        if (state.phase !== 'playing') return;
+        const isLeft = side === 'left';
+        const team = state.teams[side];
+        const now = performance.now();
+        const dtTap = now - team.lastTap;
 
-    async function initFirebaseBackground() {
-      try {
-        if (typeof __firebase_config === 'undefined' || !__firebase_config) {
-          useLocalMode = true;
-          updateHeaderLangUI();
+        // Giữ nhịp đều (105ms - 340ms) tăng Combo / Hào Khí
+        if (team.lastTap > 0 && dtTap >= 95 && dtTap <= 360) {
+          team.combo = Math.min(15, team.combo + 1);
+        } else if (dtTap > 520) {
+          team.combo = Math.max(0, team.combo - 1);
+        }
+        team.lastTap = now;
+
+        const comboBonus = 1 + team.combo * 0.055;
+        const dir = isLeft ? -1 : 1;
+        const impulse = 5.4 * comboBonus;
+
+        state.ropeVel += dir * impulse;
+        team.recoil = 1;
+        team.pullAnim = 1;
+
+        // Bụi đất dưới chân đội kéo
+        const footX = isLeft ? 430 + state.ropePos * 2.1 : 850 + state.ropePos * 2.1;
+        spawnDust(footX, 558, dir, 5 + Math.floor(team.combo / 4));
+
+        // Âm thanh trống hội
+        audio.drum(isLeft ? 108 : 126, 0.2, 0.18);
+        if (team.combo >= 5 && team.combo % 2 === 0) {
+          audio.woodblock(team.combo);
+        }
+      }
+
+      window.addEventListener('keydown', (e) => {
+        if (modal.classList.contains('open')) {
+          if (e.key === 'Escape') closeRenameModal();
           return;
         }
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
+        const k = e.key.toLowerCase();
+        if (k === 'r' || e.code === 'Space') {
+          e.preventDefault();
+          startCountdown(true);
+          return;
         }
+        if (heldKeys.has(k)) return;
+        heldKeys.add(k);
 
-        if (auth.currentUser) {
-          currentUser = auth.currentUser;
-          firebaseReady = true;
-          useLocalMode = false;
-          updateHeaderLangUI();
+        if (k === 'a') {
+          btnLeft.classList.add('is-pressed');
+          pullTeam('left');
+        } else if (k === 'l') {
+          btnRight.classList.add('is-pressed');
+          pullTeam('right');
         }
-      } catch (err) {
-        console.warn('Firebase unavailable, using local demo mode:', err);
-        useLocalMode = true;
-        firebaseReady = false;
-        updateHeaderLangUI();
-      }
-    }
+      });
 
-    function sanitizeRoomId(pwd) {
-      return 'room_' + pwd.trim().toLowerCase().replace(/[^a-z0-9_-]/g, '');
-    }
+      window.addEventListener('keyup', (e) => {
+        const k = e.key.toLowerCase();
+        heldKeys.delete(k);
+        if (k === 'a') btnLeft.classList.remove('is-pressed');
+        if (k === 'l') btnRight.classList.remove('is-pressed');
+      });
 
-    function applyLocalUpdate(updater) {
-      if (!roomData) return;
-      updater(roomData);
-      if (roomId) localRooms[roomId] = roomData;
-      renderApp();
-    }
-
-    function subscribeToRoom(id) {
-      if (roomUnsub) {
-        roomUnsub();
-        roomUnsub = null;
-      }
-      if (!firebaseReady || !db || useLocalMode) return;
-
-      try {
-        const ref = doc(db, 'artifacts', appId, 'public', 'data', 'kpop_rooms', id);
-        roomUnsub = onSnapshot(ref, (snap) => {
-          if (!snap.exists()) {
-            showToast('Phòng đã bị đóng hoặc không tồn tại. / 房間已關閉或不存在。', 'error');
-            leaveRoom();
-            return;
-          }
-          const data = snap.data();
-          const prevRound = roomData?.roundType;
-          const prevActive = roomData?.roundActive;
-          roomData = data;
-
-          if (data.fx && data.fx.ts && data.fx.ts > lastFxTimestamp) {
-            lastFxTimestamp = data.fx.ts;
-            if (data.fx.type === 'confetti') {
-              spawnParticles('confetti', 90);
-              playSfx('fx');
-            } else if (data.fx.type === 'hearts') {
-              spawnParticles('hearts', 45);
-              playSfx('fx');
-            }
-          }
-
-          if (role === 'player' && data.phase === 'playing' && data.roundType === 'rhythm' && data.roundActive) {
-            if (!rhythmActiveLocal && (!prevActive || prevRound !== 'rhythm')) {
-              setTimeout(() => startPlayerRhythmGame(), 100);
-            }
-          } else if (rhythmActiveLocal && (!data.roundActive || data.roundType !== 'rhythm' || data.phase !== 'playing')) {
-            stopPlayerRhythmGame();
-          }
-
-          renderApp();
-        }, (err) => {
-          console.warn('Snapshot error, staying on local state:', err);
-        });
-      } catch (e) {
-        console.warn('Subscribe failed:', e);
-      }
-    }
-
-    function leaveRoom() {
-      if (roomUnsub) {
-        roomUnsub();
-        roomUnsub = null;
-      }
-      stopPlayerRhythmGame();
-      stopMic(true);
-      role = null;
-      roomId = null;
-      roomData = null;
-      landingMode = 'home';
-      renderApp();
-    }
-
-    window.confirmLeaveIfActive = () => {
-      if (!roomId) return;
-      openConfirm(
-        t('leaveTitle'),
-        role === 'host' ? t('leaveHostDesc') : t('leavePlayerDesc'),
-        () => leaveRoom()
-      );
-    };
-
-    // =========================================================================
-    // 7. MICROPHONE VOICE METER & LIVE SYNC (getUserMedia + AnalyserNode)
-    // =========================================================================
-    function updateMicVisuals(levelPct, dbText) {
-      const clamped = Math.max(0, Math.min(100, Math.round(levelPct)));
-      const bar = document.getElementById('mic-level-bar');
-      const dbEl = document.getElementById('mic-db-label');
-      const stageWrap = document.getElementById('player-stage-wrap');
-      if (bar) bar.style.width = `${clamped}%`;
-      if (dbEl) dbEl.textContent = dbText || `${clamped}%`;
-      if (stageWrap) {
-        if (clamped > 14) stageWrap.classList.add('idol-speaking-glow');
-        else stageWrap.classList.remove('idol-speaking-glow');
-      }
-    }
-
-    async function syncMicLevelToRoom(level, speaking) {
-      if (!roomData || role !== 'player') return;
-      const now = Date.now();
-      if (now - lastMicSyncTs < 260) return;
-      lastMicSyncTs = now;
-      await patchRoom(
-        {
-          [`players.${currentUser.uid}.micOn`]: true,
-          [`players.${currentUser.uid}.micLevel`]: level,
-          [`players.${currentUser.uid}.speaking`]: speaking
-        },
-        (d) => {
-          if (d.players[currentUser.uid]) {
-            d.players[currentUser.uid].micOn = true;
-            d.players[currentUser.uid].micLevel = level;
-            d.players[currentUser.uid].speaking = speaking;
-          }
-        },
-        true
-      );
-    }
-
-    window.togglePlayerMic = async () => {
-      if (micActive) {
-        stopMic(false);
-        return;
-      }
-      try {
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-          throw new Error('No getUserMedia');
-        }
-        micStream = await navigator.mediaDevices.getUserMedia({ audio: true, video: false });
-        const AC = window.AudioContext || window.webkitAudioContext;
-        micAudioCtx = new AC();
-        const src = micAudioCtx.createMediaStreamSource(micStream);
-        micAnalyser = micAudioCtx.createAnalyser();
-        micAnalyser.fftSize = 256;
-        src.connect(micAnalyser);
-
-        micActive = true;
-        playSfx('buzz');
-        showToast('Đã bật Mic! Hãy hát hoặc trả lời cho Chủ phòng nghe. / 麥克風已開啟！', 'success');
-        renderApp();
-
-        const dataArray = new Uint8Array(micAnalyser.frequencyBinCount);
-        const tick = () => {
-          if (!micActive || !micAnalyser) return;
-          micAnalyser.getByteFrequencyData(dataArray);
-          let sum = 0;
-          for (let i = 0; i < dataArray.length; i++) sum += dataArray[i];
-          const avg = sum / dataArray.length;
-          const level = Math.min(100, Math.round((avg / 128) * 100));
-          const speaking = level > 14;
-          const db = level > 2 ? `-${Math.max(2, Math.round(45 - level * 0.42))} dB` : '-∞ dB';
-          updateMicVisuals(level, db);
-          syncMicLevelToRoom(level, speaking);
-          micRafId = requestAnimationFrame(tick);
+      // Nút cảm ứng / chuột
+      function bindPad(btn, side) {
+        const onDown = (ev) => {
+          ev.preventDefault();
+          btn.classList.add('is-pressed');
+          pullTeam(side);
         };
-        micRafId = requestAnimationFrame(tick);
-      } catch (err) {
-        showToast('Không thể truy cập Mic thật (dùng "Test giọng" để thử). / 無法存取麥克風，可改用模擬試音。', 'error');
+        const onUp = () => btn.classList.remove('is-pressed');
+        btn.addEventListener('pointerdown', onDown);
+        btn.addEventListener('pointerup', onUp);
+        btn.addEventListener('pointerleave', onUp);
+        btn.addEventListener('pointercancel', onUp);
       }
-    };
+      bindPad(btnLeft, 'left');
+      bindPad(btnRight, 'right');
 
-    window.simulateVoiceTest = () => {
-      if (micSimInterval) {
-        stopMic(false);
-        return;
+      // Toolbar buttons
+      document.getElementById('btn-restart').addEventListener('click', () => startCountdown(true));
+      btnSound.addEventListener('click', () => {
+        const on = audio.toggle();
+        btnSound.textContent = on ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
+      });
+
+      // Rename modal
+      function openRenameModal() {
+        inputLeft.value = state.teams.left.name;
+        inputRight.value = state.teams.right.name;
+        modal.classList.add('open');
+        inputLeft.focus();
       }
-      stopMic(true);
-      micActive = true;
-      playSfx('score');
-      showToast('Đang mô phỏng giọng hát/rap 5 giây... / 正在模擬試音 5 秒...', 'info');
-      renderApp();
+      function closeRenameModal() {
+        modal.classList.remove('open');
+      }
+      document.getElementById('btn-rename').addEventListener('click', openRenameModal);
+      document.getElementById('btn-cancel-rename').addEventListener('click', closeRenameModal);
+      document.getElementById('btn-save-rename').addEventListener('click', () => {
+        const l = inputLeft.value.trim() || 'Đội Tre Xanh';
+        const r = inputRight.value.trim() || 'Đội Sen Hồng';
+        state.teams.left.name = l;
+        state.teams.right.name = r;
+        syncHUD();
+        closeRenameModal();
+      });
 
-      let steps = 0;
-      micSimInterval = setInterval(() => {
-        steps++;
-        const level = 35 + Math.round(Math.random() * 62);
-        updateMicVisuals(level, `-${Math.round(25 - level * 0.2)} dB`);
-        syncMicLevelToRoom(level, true);
-        if (steps >= 22) {
-          stopMic(false);
+      // =====================================================================
+      // 4. PHYSICS & ROUND LOOP
+      // =====================================================================
+      function finishRound(winnerSide) {
+        state.lastRoundWinner = winnerSide;
+        state.teams[winnerSide].score += 1;
+        state.phase = 'round_over';
+        state.roundBannerTimer = 2.2;
+        state.shake = 18;
+        state.flashTimer = 0.35;
+
+        const knotX = W / 2 + state.ropePos * 3.1;
+        spawnSparks(knotX, 466, winnerSide === 'left' ? '#2ecc71' : '#ff5d8f', 42);
+        launchFirework(winnerSide === 'left' ? 280 : 1000, 175);
+        launchFirework(W / 2, 135);
+
+        const needed = Math.ceil(state.maxRounds / 2);
+        if (state.teams[winnerSide].score >= needed) {
+          state.matchWinner = winnerSide;
+          state.phase = 'match_over';
+          audio.fanfare(true);
+          launchFirework(340, 160);
+          launchFirework(940, 160);
+        } else {
+          audio.fanfare(false);
         }
-      }, 220);
-    };
-
-    function stopMic(silent) {
-      micActive = false;
-      if (micRafId) cancelAnimationFrame(micRafId);
-      micRafId = null;
-      if (micSimInterval) clearInterval(micSimInterval);
-      micSimInterval = null;
-      if (micStream) {
-        micStream.getTracks().forEach(tr => tr.stop());
-        micStream = null;
-      }
-      if (micAudioCtx) {
-        micAudioCtx.close().catch(() => {});
-        micAudioCtx = null;
-      }
-      micAnalyser = null;
-      updateMicVisuals(0, '-∞ dB');
-
-      if (roomData && role === 'player' && roomData.players?.[currentUser.uid]) {
-        patchRoom(
-          {
-            [`players.${currentUser.uid}.micOn`]: false,
-            [`players.${currentUser.uid}.micLevel`]: 0,
-            [`players.${currentUser.uid}.speaking`]: false
-          },
-          (d) => {
-            if (d.players[currentUser.uid]) {
-              d.players[currentUser.uid].micOn = false;
-              d.players[currentUser.uid].micLevel = 0;
-              d.players[currentUser.uid].speaking = false;
-            }
-          },
-          true
-        );
-      }
-      if (!silent) renderApp();
-    }
-
-    // =========================================================================
-    // 8. HOST & PLAYER ACTIONS (Firebase with Local Fallback)
-    // =========================================================================
-    window.setLandingMode = (m) => {
-      landingMode = m;
-      renderApp();
-    };
-
-    window.pickAvatar = (id) => {
-      selectedAvatarId = id;
-      renderApp();
-    };
-
-    window.handleCreateRoom = async (e) => {
-      e.preventDefault();
-      const pwdInput = document.getElementById('host-password');
-      const nameInput = document.getElementById('host-roomname');
-      const submitBtn = e.target.querySelector('button[type="submit"]');
-      const pwd = (pwdInput.value || '').trim().toLowerCase();
-      const name = (nameInput.value || '').trim() || 'IDOL STAGE SHOW';
-      if (pwd.length < 3) return showToast(t('errPwdShort'), 'error');
-
-      const id = sanitizeRoomId(pwd);
-      if (id.length < 6) return showToast('Vui lòng dùng chữ cái hoặc số. / 請使用英文字母或數字。', 'error');
-
-      const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> ${t('creatingBtn')}`;
+        syncHUD();
       }
 
-      const newRoom = {
-        roomName: name,
-        roomCode: id,
-        password: pwd,
-        hostId: currentUser.uid,
-        phase: 'lobby',
-        roundType: 'quiz',
-        roundActive: false,
-        roundTitle: 'Vòng 1: Đố vui K-Pop / 第1回合：K-Pop 問答',
-        currentPrompt: '',
-        currentAnswer: '',
-        players: {},
-        buzzOrder: [],
-        fx: { type: '', ts: Date.now() },
-        spotlightId: '',
-        createdAt: Date.now()
-      };
+      function update(dt) {
+        state.time += dt;
 
-      if (firebaseReady && db && !useLocalMode) {
-        try {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'kpop_rooms', id);
-          await setDoc(ref, newRoom);
-          role = 'host';
-          roomId = id;
-          roomData = newRoom;
-          lastFxTimestamp = newRoom.fx.ts;
-          playSfx('score');
-          showToast('Đã tạo phòng sân khấu thành công! / 舞台房間建立成功！', 'success');
-          subscribeToRoom(id);
-          renderApp();
-          return;
-        } catch (err) {
-          console.warn('Firestore create failed, switching to local mode:', err);
-          useLocalMode = true;
-          updateHeaderLangUI();
-        }
-      }
+        // Giảm dần rung lắc & hiệu ứng nhấn
+        state.shake = Math.max(0, state.shake - dt * 42);
+        state.flashTimer = Math.max(0, state.flashTimer - dt);
+        state.teams.left.recoil = Math.max(0, state.teams.left.recoil - dt * 5.5);
+        state.teams.right.recoil = Math.max(0, state.teams.right.recoil - dt * 5.5);
+        state.teams.left.pullAnim = Math.max(0, state.teams.left.pullAnim - dt * 3.8);
+        state.teams.right.pullAnim = Math.max(0, state.teams.right.pullAnim - dt * 3.8);
 
-      localRooms[id] = newRoom;
-      role = 'host';
-      roomId = id;
-      roomData = newRoom;
-      lastFxTimestamp = newRoom.fx.ts;
-      playSfx('score');
-      showToast(t('localFallbackNotice'), 'info');
-      renderApp();
-    };
+        // Hào khí tự nguội nếu ngừng bấm lâu
+        const now = performance.now();
+        if (now - state.teams.left.lastTap > 950) state.teams.left.combo = Math.max(0, state.teams.left.combo - dt * 4);
+        if (now - state.teams.right.lastTap > 950) state.teams.right.combo = Math.max(0, state.teams.right.combo - dt * 4);
 
-    window.handleJoinRoom = async (e) => {
-      e.preventDefault();
-      const pwdInput = document.getElementById('join-password');
-      const stageNameInput = document.getElementById('join-stagename');
-      const submitBtn = e.target.querySelector('button[type="submit"]');
-      const pwd = (pwdInput.value || '').trim().toLowerCase();
-      const stageName = (stageNameInput.value || '').trim().toUpperCase();
-      if (!pwd) return showToast(t('errPwdShort'), 'error');
-      if (!stageName) return showToast('Vui lòng nhập nghệ danh Idol! / 請輸入偶像藝名！', 'error');
+        // Đếm ngược 3 - 2 - 1 - KÉO!
+        if (state.phase === 'countdown') {
+          state.countdownTimer -= dt;
+          const ceilVal = Math.ceil(state.countdownTimer);
+          if (ceilVal >= 1 && ceilVal <= 3 && ceilVal < state.lastCountdownInt) {
+            state.lastCountdownInt = ceilVal;
+            audio.drum(130, 0.28, 0.25);
+          }
+          if (state.countdownTimer <= 0) {
+            state.phase = 'playing';
+            audio.drum(185, 0.36, 0.35);
+            spawnSparks(W / 2, 466, '#ffd166', 28);
+          }
+        } else if (state.phase === 'playing') {
+          // Vật lý dây thừng (ma sát nhẹ + lò xo hồi tâm cực yếu để trận đấu căng thẳng)
+          state.ropePos += state.ropeVel * dt * 7.5;
+          state.ropeVel *= Math.pow(0.06, dt);
 
-      const id = sanitizeRoomId(pwd);
-      if (id.length < 6) return showToast('Mật khẩu không hợp lệ. / 密碼格式不正確。', 'error');
+          // Tia sáng & rung khi đổi phe
+          const side = state.ropePos < -6 ? -1 : state.ropePos > 6 ? 1 : 0;
+          if (side !== 0 && state.lastSide !== 0 && side !== state.lastSide) {
+            state.shake = Math.max(state.shake, 11);
+            state.flashTimer = 0.16;
+            spawnSparks(W / 2 + state.ropePos * 3.1, 466, '#ffd166', 22);
+            audio.drum(160, 0.22, 0.16);
+          }
+          state.lastSide = side;
 
-      const origBtnHtml = submitBtn ? submitBtn.innerHTML : '';
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin mr-2"></i> ${t('checkingBtn')}`;
-      }
-
-      const joinWithData = async (data, isRemote) => {
-        const storedPwd = (data.password || '').trim().toLowerCase();
-        if (storedPwd !== pwd) {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
-          showToast(t('errWrongPwd'), 'error');
-          return false;
-        }
-        const players = data.players || {};
-        const count = Object.keys(players).length;
-        if (!players[currentUser.uid] && count >= 5) {
-          if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
-          showToast(t('errFull'), 'error');
-          return false;
+          if (state.ropePos <= -WIN_THRESHOLD) {
+            state.ropePos = -WIN_THRESHOLD;
+            finishRound('left');
+          } else if (state.ropePos >= WIN_THRESHOLD) {
+            state.ropePos = WIN_THRESHOLD;
+            finishRound('right');
+          }
+        } else if (state.phase === 'round_over') {
+          state.roundBannerTimer -= dt;
+          if (state.roundBannerTimer <= 0) {
+            state.round += 1;
+            startCountdown(false);
+          }
+        } else if (state.phase === 'match_over') {
+          if (Math.random() < dt * 2.4) {
+            launchFirework();
+          }
         }
 
-        const takenAvatars = Object.entries(players)
-          .filter(([uid]) => uid !== currentUser.uid)
-          .map(([, p]) => p.avatarId);
-        let finalAvatar = selectedAvatarId;
-        if (takenAvatars.includes(finalAvatar)) {
-          const free = IDOL_ROLES.find(a => !takenAvatars.includes(a.id));
-          if (free) finalAvatar = free.id;
+        // Cập nhật bụi đất
+        for (let i = state.dust.length - 1; i >= 0; i--) {
+          const p = state.dust[i];
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 120 * dt;
+          p.r += 16 * dt;
+          p.life -= dt;
+          if (p.life <= 0) state.dust.splice(i, 1);
         }
 
-        const existing = players[currentUser.uid];
-        const playerObj = {
-          id: currentUser.uid,
-          name: stageName,
-          avatarId: finalAvatar,
-          action: existing?.action || 'idle',
-          micOn: false,
-          micLevel: 0,
-          speaking: false,
-          score: existing ? existing.score : 0,
-          energy: 0,
-          combo: 0,
-          ready: false,
-          badges: existing?.badges || [],
-          isBot: false,
-          joinedAt: Date.now()
+        // Cập nhật tia sáng
+        for (let i = state.sparks.length - 1; i >= 0; i--) {
+          const s = state.sparks[i];
+          s.x += s.vx * dt;
+          s.y += s.vy * dt;
+          s.vy += 520 * dt;
+          s.life -= dt;
+          if (s.life <= 0) state.sparks.splice(i, 1);
+        }
+
+        // Cập nhật pháo hoa
+        for (let i = state.fireworks.length - 1; i >= 0; i--) {
+          const f = state.fireworks[i];
+          f.x += f.vx * dt;
+          f.y += f.vy * dt;
+          f.vx *= Math.pow(0.45, dt);
+          f.vy = f.vy * Math.pow(0.45, dt) + 110 * dt;
+          f.life -= dt;
+          if (f.life <= 0) state.fireworks.splice(i, 1);
+        }
+      }
+
+      // =====================================================================
+      // 5. CANVAS RENDERING (Mái đình, Cây đa, Đèn lồng, Khán giả, Dây kéo)
+      // =====================================================================
+      function drawBackground() {
+        // Bầu trời lễ hội
+        const sky = ctx.createLinearGradient(0, 0, 0, 440);
+        sky.addColorStop(0, '#180c24');
+        sky.addColorStop(0.55, '#471a33');
+        sky.addColorStop(1, '#8c3438');
+        ctx.fillStyle = sky;
+        ctx.fillRect(0, 0, W, 440);
+
+        // Trăng rằm vàng ấm
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 224, 145, 0.16)';
+        ctx.beginPath();
+        ctx.arc(W / 2, 130, 96, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#ffe6a7';
+        ctx.beginPath();
+        ctx.arc(W / 2, 130, 56, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+
+        // Mái đình cong ở trung tâm nền
+        ctx.save();
+        ctx.fillStyle = '#2d121c';
+        ctx.beginPath();
+        ctx.moveTo(290, 265);
+        ctx.quadraticCurveTo(W / 2, 165, 990, 265);
+        ctx.lineTo(940, 290);
+        ctx.quadraticCurveTo(W / 2, 205, 340, 290);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#ffd166';
+        ctx.lineWidth = 4;
+        ctx.stroke();
+
+        // Thân đình & cột đỏ
+        ctx.fillStyle = '#3b1824';
+        ctx.fillRect(380, 275, 520, 125);
+        ctx.fillStyle = '#b8292f';
+        [410, 525, 755, 870].forEach(cx => ctx.fillRect(cx - 9, 275, 18, 125));
+        ctx.restore();
+
+        // Cây đa cổ thụ 2 bên
+        drawBanyanTree(115, 395, 1);
+        drawBanyanTree(W - 115, 395, -1);
+
+        // Dây cờ hội tam giác
+        const flags = ['#e63946', '#ffd166', '#2ecc71', '#4cc9f0', '#ff5d8f'];
+        for (let row = 0; row < 2; row++) {
+          const yBase = 52 + row * 38;
+          ctx.strokeStyle = 'rgba(255, 226, 175, 0.55)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(0, yBase);
+          ctx.quadraticCurveTo(W / 2, yBase + 46, W, yBase);
+          ctx.stroke();
+
+          const count = 24;
+          for (let i = 1; i < count; i++) {
+            const t = i / count;
+            const x = t * W;
+            const y = (1 - t) * (1 - t) * yBase + 2 * (1 - t) * t * (yBase + 46) + t * t * yBase;
+            const sway = Math.sin(state.time * 2.5 + i * 0.7) * 4;
+            ctx.fillStyle = flags[(i + row) % flags.length];
+            ctx.beginPath();
+            ctx.moveTo(x - 10, y);
+            ctx.lineTo(x + 10, y);
+            ctx.lineTo(x + sway, y + 24);
+            ctx.closePath();
+            ctx.fill();
+          }
+        }
+
+        // Đèn lồng đỏ đung đưa
+        const lanternX = [175, 320, 470, 810, 960, 1105];
+        lanternX.forEach((lx, idx) => {
+          const sway = Math.sin(state.time * 2.1 + idx * 0.9) * 9;
+          const ly = 132 + (idx % 2) * 20;
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(lx, 78);
+          ctx.lineTo(lx + sway, ly - 22);
+          ctx.stroke();
+
+          const grad = ctx.createRadialGradient(lx + sway, ly, 4, lx + sway, ly, 34);
+          grad.addColorStop(0, '#fff2b2');
+          grad.addColorStop(0.45, '#ff3b3f');
+          grad.addColorStop(1, 'rgba(255, 59, 63, 0)');
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(lx + sway, ly, 34, 0, Math.PI * 2);
+          ctx.fill();
+
+          ctx.fillStyle = '#e62e2d';
+          ctx.beginPath();
+          ctx.ellipse(lx + sway, ly, 22, 26, 0, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = '#ffd166';
+          ctx.lineWidth = 2.5;
+          ctx.stroke();
+
+          // Tua rua đèn lồng
+          ctx.beginPath();
+          ctx.moveTo(lx + sway, ly + 26);
+          ctx.lineTo(lx + sway, ly + 44);
+          ctx.stroke();
+        });
+
+        // Khán giả cổ vũ nhún nhảy
+        for (let i = 0; i < 34; i++) {
+          const gx = 40 + i * 36;
+          const bounce = Math.abs(Math.sin(state.time * 5.2 + i * 0.8)) * 8;
+          const gy = 392 - bounce;
+          ctx.fillStyle = i % 2 === 0 ? '#2a1829' : '#3a1d32';
+          ctx.beginPath();
+          ctx.arc(gx, gy - 11, 8, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.fillRect(gx - 10, gy - 3, 20, 22);
+        }
+
+        // Sân đất đình
+        const ground = ctx.createLinearGradient(0, 410, 0, H);
+        ground.addColorStop(0, '#6e3d28');
+        ground.addColorStop(0.35, '#542c1c');
+        ground.addColorStop(1, '#2b140d');
+        ctx.fillStyle = ground;
+        ctx.fillRect(0, 410, W, H - 410);
+
+        // Vạch ranh giới giữa sân & 2 vạch thắng
+        ctx.save();
+        ctx.setLineDash([10, 10]);
+        ctx.strokeStyle = 'rgba(255, 225, 150, 0.55)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(W / 2, 415);
+        ctx.lineTo(W / 2, 650);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const winLeftX = W / 2 - WIN_THRESHOLD * 3.1;
+        const winRightX = W / 2 + WIN_THRESHOLD * 3.1;
+        ctx.strokeStyle = 'rgba(46, 204, 113, 0.65)';
+        ctx.beginPath(); ctx.moveTo(winLeftX, 435); ctx.lineTo(winLeftX, 620); ctx.stroke();
+        ctx.strokeStyle = 'rgba(255, 93, 143, 0.65)';
+        ctx.beginPath(); ctx.moveTo(winRightX, 435); ctx.lineTo(winRightX, 620); ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawBanyanTree(x, y, dir) {
+        ctx.save();
+        ctx.fillStyle = '#2d1814';
+        ctx.beginPath();
+        ctx.moveTo(x - 28, y + 25);
+        ctx.quadraticCurveTo(x, y - 90, x + dir * 32, y - 160);
+        ctx.lineTo(x + dir * 58, y - 150);
+        ctx.quadraticCurveTo(x + 20, y - 40, x + 36, y + 25);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = '#184e37';
+        ctx.beginPath();
+        ctx.arc(x + dir * 20, y - 175, 86, 0, Math.PI * 2);
+        ctx.arc(x - 45, y - 145, 62, 0, Math.PI * 2);
+        ctx.arc(x + 70, y - 135, 58, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawPuller(x, y, side, team, index) {
+        const isLeft = side === 'left';
+        const dir = isLeft ? 1 : -1;
+        const lean = (isLeft ? -1 : 1) * (0.14 + team.pullAnim * 0.22);
+        const bob = Math.sin(state.time * 12 + index) * (team.pullAnim * 4);
+
+        ctx.save();
+        ctx.translate(x, y + bob);
+        ctx.rotate(lean);
+
+        // Áo lễ hội (Xanh Tre / Hồng Sen) + Khăn rằn/đai vàng
+        const mainColor = isLeft ? '#2ecc71' : '#ff5d8f';
+        const trimColor = '#ffd166';
+
+        // Chân trụ
+        ctx.strokeStyle = '#241411';
+        ctx.lineWidth = 12;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(-6, 48);
+        ctx.lineTo(-dir * 34, 96);
+        ctx.moveTo(6, 48);
+        ctx.lineTo(dir * 18, 96);
+        ctx.stroke();
+
+        // Thân áo
+        ctx.fillStyle = mainColor;
+        ctx.beginPath();
+        ctx.roundRect(-22, -6, 44, 58, 12);
+        ctx.fill();
+        ctx.strokeStyle = trimColor;
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        // Tay nắm dây
+        ctx.strokeStyle = '#f4c297';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.moveTo(dir * 14, 14);
+        ctx.lineTo(dir * 46, 2);
+        ctx.stroke();
+
+        // Đầu & khăn đóng / nón lá cách điệu
+        ctx.fillStyle = '#f7cfa8';
+        ctx.beginPath();
+        ctx.arc(0, -26, 18, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Nón lá vàng lễ hội
+        ctx.fillStyle = '#f2c14e';
+        ctx.beginPath();
+        ctx.moveTo(-34, -33);
+        ctx.quadraticCurveTo(0, -60, 34, -33);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = '#8d5524';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      function drawRopeAndTeams() {
+        const offsetPx = state.ropePos * 3.1;
+        const knotX = W / 2 + offsetPx;
+        const ropeY = 472;
+
+        // Dây thừng chính
+        ctx.save();
+        ctx.strokeStyle = '#d9a05b';
+        ctx.lineWidth = 15;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(110, ropeY);
+        ctx.quadraticCurveTo(W / 2, ropeY + Math.sin(state.time * 18) * state.shake * 0.25, W - 110, ropeY);
+        ctx.stroke();
+
+        // Vân xoắn dây thừng
+        ctx.setLineDash([12, 12]);
+        ctx.strokeStyle = '#7c4a1d';
+        ctx.lineWidth = 5;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // 3 vận động viên mỗi đội
+        const leftOffsets = [-350, -245, -145];
+        const rightOffsets = [145, 245, 350];
+        leftOffsets.forEach((dx, i) => drawPuller(knotX + dx, 475, 'left', state.teams.left, i));
+        rightOffsets.forEach((dx, i) => drawPuller(knotX + dx, 475, 'right', state.teams.right, i));
+
+        // Nút đỏ ở giữa dây
+        ctx.fillStyle = '#ff2a3c';
+        ctx.beginPath();
+        ctx.arc(knotX, ropeY, 19, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#ffd166';
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      function drawComboBars() {
+        const drawBar = (x, y, label, team, alignRight = false) => {
+          const width = 260;
+          const height = 16;
+          const ratio = Math.min(1, team.combo / 15);
+          ctx.save();
+          ctx.fillStyle = 'rgba(16, 8, 18, 0.72)';
+          ctx.beginPath();
+          ctx.roundRect(x, y, width, height, 9);
+          ctx.fill();
+
+          const fillW = width * ratio;
+          ctx.fillStyle = alignRight ? '#ff5d8f' : '#2ecc71';
+          const fillX = alignRight ? x + (width - fillW) : x;
+          ctx.beginPath();
+          ctx.roundRect(fillX, y, fillW, height, 9);
+          ctx.fill();
+
+          ctx.fillStyle = '#fff5df';
+          ctx.font = '700 13px system-ui, sans-serif';
+          ctx.textAlign = alignRight ? 'right' : 'left';
+          ctx.fillText(`${label} • Hào khí x${team.combo.toFixed(0)}`, alignRight ? x + width : x, y - 6);
+          ctx.restore();
         };
 
-        if (isRemote && db) {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'kpop_rooms', id);
-          await updateDoc(ref, { [`players.${currentUser.uid}`]: playerObj });
-          data.players = { ...players, [currentUser.uid]: playerObj };
-        } else {
-          data.players = { ...players, [currentUser.uid]: playerObj };
-          localRooms[id] = data;
-        }
+        drawBar(38, 678, state.teams.left.name, state.teams.left, false);
+        drawBar(W - 298, 678, state.teams.right.name, state.teams.right, true);
 
-        role = 'player';
-        roomId = id;
-        roomData = data;
-        lastFxTimestamp = data.fx?.ts || Date.now();
-        playSfx('buzz');
-        showToast(`Chào mừng Idol ${stageName}! / 歡迎偶像 ${stageName} 登台！`, 'success');
-        if (isRemote) subscribeToRoom(id);
-        renderApp();
-        return true;
-      };
+        // Thanh vị trí nút đỏ tổng quan
+        const barW = 460;
+        const barX = (W - barW) / 2;
+        const barY = 678;
+        ctx.save();
+        ctx.fillStyle = 'rgba(16, 8, 18, 0.78)';
+        ctx.beginPath();
+        ctx.roundRect(barX, barY, barW, 16, 9);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 209, 102, 0.5)';
+        ctx.stroke();
 
-      if (firebaseReady && db && !useLocalMode) {
-        try {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'kpop_rooms', id);
-          const snap = await getDoc(ref);
-          if (!snap.exists()) {
-            if (localRooms[id]) {
-              await joinWithData(localRooms[id], false);
-              return;
-            }
-            if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
-            return showToast(t('errNotFound'), 'error');
-          }
-          await joinWithData(snap.data(), true);
-          return;
-        } catch (err) {
-          console.warn('Join room firestore error:', err);
-        }
+        const markerX = barX + barW / 2 + (state.ropePos / WIN_THRESHOLD) * (barW / 2 - 12);
+        ctx.fillStyle = '#ffd166';
+        ctx.beginPath();
+        ctx.arc(markerX, barY + 8, 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
       }
 
-      if (localRooms[id]) {
-        await joinWithData(localRooms[id], false);
-      } else {
-        if (submitBtn) { submitBtn.disabled = false; submitBtn.innerHTML = origBtnHtml; }
-        showToast(t('errNotFound'), 'error');
-      }
-    };
-
-    async function patchRoom(updates, localFn, silentRender = false) {
-      if (firebaseReady && db && !useLocalMode && roomId) {
-        try {
-          const ref = doc(db, 'artifacts', appId, 'public', 'data', 'kpop_rooms', roomId);
-          await updateDoc(ref, updates);
-          return;
-        } catch (e) {
-          console.warn('Remote update failed, applying locally:', e);
-        }
-      }
-      if (!roomData) return;
-      localFn(roomData);
-      if (roomId) localRooms[roomId] = roomData;
-      if (!silentRender) renderApp();
-    }
-
-    // Host: Add Demo Bot
-    window.addDemoBot = async () => {
-      if (!roomData || role !== 'host') return;
-      const players = roomData.players || {};
-      const count = Object.keys(players).length;
-      if (count >= 5) return showToast('Đã đủ 5 thí sinh! / 已滿 5 位參賽者！', 'info');
-      const taken = Object.values(players).map(p => p.avatarId);
-      const next = IDOL_ROLES.find(a => !taken.includes(a.id)) || IDOL_ROLES[count];
-      const botId = 'bot_' + next.id + '_' + Date.now().toString().slice(-4);
-      const actions = ['dance', 'heart', 'rap', 'lightstick'];
-      const botObj = {
-        id: botId,
-        name: next.defaultName + ' (BOT)',
-        avatarId: next.id,
-        action: actions[count % actions.length],
-        micOn: count % 2 === 0,
-        micLevel: count % 2 === 0 ? 58 : 0,
-        speaking: count % 2 === 0,
-        score: 0,
-        energy: 0,
-        combo: 0,
-        ready: true,
-        badges: [],
-        isBot: true,
-        joinedAt: Date.now()
-      };
-      await patchRoom(
-        { [`players.${botId}`]: botObj },
-        (d) => { d.players[botId] = botObj; }
-      );
-      playSfx('tap');
-      showToast(`Đã thêm ${next.defaultName} (BOT)!`, 'success');
-    };
-
-    // Host: Start Show
-    window.hostStartShow = async () => {
-      if (!roomData || role !== 'host') return;
-      if (Object.keys(roomData.players || {}).length < 1) {
-        return showToast('Cần có thí sinh trên sân khấu! / 舞台至少需要 1 位參賽者！', 'error');
-      }
-      const nextTitle = t('round1');
-      const nextPrompt = currentLang === 'zh' ? '點擊「出新題目」開始挑戰！' : 'Nhấn "Phát câu hỏi mới" để bắt đầu vòng thi!';
-      await patchRoom(
-        {
-          phase: 'playing',
-          roundType: 'quiz',
-          roundTitle: nextTitle,
-          roundActive: false,
-          currentPrompt: nextPrompt,
-          currentAnswer: '',
-          buzzOrder: []
-        },
-        (d) => {
-          d.phase = 'playing';
-          d.roundType = 'quiz';
-          d.roundTitle = nextTitle;
-          d.roundActive = false;
-          d.currentPrompt = nextPrompt;
-          d.currentAnswer = '';
-          d.buzzOrder = [];
-        }
-      );
-      playSfx('fanfare');
-    };
-
-    // Host: Switch Round
-    window.hostSwitchRound = async (type) => {
-      if (!roomData || role !== 'host') return;
-      const titles = { quiz: t('round1'), mission: t('round2'), rhythm: t('round3') };
-      const updates = {
-        phase: 'playing',
-        roundType: type,
-        roundTitle: titles[type],
-        roundActive: false,
-        buzzOrder: [],
-        currentPrompt: type === 'rhythm'
-          ? (currentLang === 'zh' ? '準備快速點擊手機上的霓虹愛心！' : 'Chuẩn bị bấm thật nhanh các trái tim neon trên điện thoại!')
-          : (currentLang === 'zh' ? '點擊下方按鈕派發挑戰！' : 'Chọn thử thách bên dưới để phát lên màn hình thí sinh!'),
-        currentAnswer: ''
-      };
-      Object.keys(roomData.players || {}).forEach(uid => {
-        updates[`players.${uid}.ready`] = false;
-        if (type === 'rhythm') {
-          updates[`players.${uid}.energy`] = 0;
-          updates[`players.${uid}.combo`] = 0;
-          updates[`players.${uid}.action`] = 'lightstick';
-        }
-      });
-      await patchRoom(updates, (d) => {
-        d.phase = 'playing';
-        d.roundType = type;
-        d.roundTitle = titles[type];
-        d.roundActive = false;
-        d.buzzOrder = [];
-        d.currentPrompt = updates.currentPrompt;
-        d.currentAnswer = '';
-        Object.values(d.players).forEach(p => {
-          p.ready = false;
-          if (type === 'rhythm') { p.energy = 0; p.combo = 0; p.action = 'lightstick'; }
+      function drawParticles() {
+        // Bụi đất
+        state.dust.forEach(p => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.life * 1.4);
+          ctx.fillStyle = '#c89b72';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         });
-      });
-    };
 
-    // Host: New Trivia Question
-    window.hostNewQuestion = async () => {
-      const q = KPOP_TRIVIA[Math.floor(Math.random() * KPOP_TRIVIA.length)];
-      const promptText = currentLang === 'vi' ? q.q : currentLang === 'zh' ? q.qZh : `${q.q}\n${q.qZh}`;
-      const ansText = currentLang === 'vi' ? q.a : currentLang === 'zh' ? q.aZh : `${q.a} / ${q.aZh}`;
-      await patchRoom(
-        { roundType: 'quiz', roundActive: true, currentPrompt: promptText, currentAnswer: ansText, buzzOrder: [] },
-        (d) => { d.roundType = 'quiz'; d.roundActive = true; d.currentPrompt = promptText; d.currentAnswer = ansText; d.buzzOrder = []; }
-      );
-      playSfx('buzz');
-    };
+        // Tia sáng
+        state.sparks.forEach(s => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, s.life * 1.6);
+          ctx.fillStyle = s.color;
+          ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
+          ctx.restore();
+        });
 
-    // Host: New Mission
-    window.hostNewMission = async (customText) => {
-      const pick = KPOP_MISSIONS[Math.floor(Math.random() * KPOP_MISSIONS.length)];
-      const m = customText || (currentLang === 'vi' ? pick.vi : currentLang === 'zh' ? pick.zh : `${pick.vi}\n${pick.zh}`);
-      const updates = { roundType: 'mission', roundActive: true, currentPrompt: m, currentAnswer: '' };
-      Object.keys(roomData.players || {}).forEach(uid => { updates[`players.${uid}.ready`] = false; });
-      await patchRoom(updates, (d) => {
-        d.roundType = 'mission'; d.roundActive = true; d.currentPrompt = m; d.currentAnswer = '';
-        Object.values(d.players).forEach(p => { p.ready = false; });
-      });
-      playSfx('fx');
-    };
-
-    // Host: Toggle Rhythm Game
-    window.hostToggleRhythm = async (start) => {
-      const prompt = start
-        ? '🔥 BẤM NGAY CÁC TRÁI TIM NEON! (20s) / 立即點擊霓虹愛心！(20秒)'
-        : 'Đã kết thúc lượt bấm nhịp Lightstick! / 應援棒回合結束！';
-      const updates = { roundType: 'rhythm', roundActive: start, currentPrompt: prompt };
-      if (start) {
-        Object.keys(roomData.players || {}).forEach(uid => {
-          updates[`players.${uid}.energy`] = 0;
-          updates[`players.${uid}.combo`] = 0;
-          updates[`players.${uid}.action`] = 'lightstick';
+        // Pháo hoa
+        state.fireworks.forEach(f => {
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
+          ctx.fillStyle = f.color;
+          ctx.shadowColor = f.color;
+          ctx.shadowBlur = 12;
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
         });
       }
-      await patchRoom(updates, (d) => {
-        d.roundType = 'rhythm'; d.roundActive = start; d.currentPrompt = prompt;
-        if (start) Object.values(d.players).forEach(p => { p.energy = 0; p.combo = 0; p.action = 'lightstick'; });
-      });
-      playSfx(start ? 'fanfare' : 'tap');
-    };
 
-    // Host: Score Player
-    window.hostScorePlayer = async (uid, delta) => {
-      const p = roomData?.players?.[uid];
-      if (!p) return;
-      const newScore = Math.max(0, (p.score || 0) + delta);
-      await patchRoom(
-        { [`players.${uid}.score`]: newScore },
-        (d) => { if (d.players[uid]) d.players[uid].score = newScore; }
-      );
-      playSfx(delta > 0 ? 'score' : 'tap');
-    };
-
-    // Host: Award Ending Fairy Badge
-    window.hostAwardBadge = async (uid, badgeText) => {
-      const p = roomData?.players?.[uid];
-      if (!p) return;
-      const badges = Array.isArray(p.badges) ? [...p.badges] : [];
-      if (!badges.includes(badgeText)) badges.push(badgeText);
-      const ts = Date.now();
-      await patchRoom(
-        {
-          [`players.${uid}.badges`]: badges,
-          [`players.${uid}.action`]: 'fairy',
-          [`players.${uid}.score`]: (p.score || 0) + 5,
-          fx: { type: 'hearts', ts }
-        },
-        (d) => {
-          if (d.players[uid]) {
-            d.players[uid].badges = badges;
-            d.players[uid].action = 'fairy';
-            d.players[uid].score = (d.players[uid].score || 0) + 5;
-          }
-          d.fx = { type: 'hearts', ts };
+      function drawOverlays() {
+        if (state.flashTimer > 0) {
+          ctx.save();
+          ctx.fillStyle = `rgba(255, 224, 130, ${state.flashTimer * 0.45})`;
+          ctx.fillRect(0, 0, W, H);
+          ctx.restore();
         }
-      );
-      spawnParticles('hearts', 45);
-      playSfx('fx');
-      showToast(`Đã trao "${badgeText}" (+5đ) cho ${p.name}!`, 'success');
-    };
 
-    // Host: FX & Spotlight
-    window.hostTriggerFx = async (type) => {
-      const ts = Date.now();
-      spawnParticles(type, type === 'hearts' ? 45 : 90);
-      playSfx('fx');
-      await patchRoom({ fx: { type, ts } }, (d) => { d.fx = { type, ts }; });
-    };
-
-    window.hostToggleSpotlight = async (uid) => {
-      const next = roomData?.spotlightId === uid ? '' : uid;
-      await patchRoom({ spotlightId: next }, (d) => { d.spotlightId = next; });
-      playSfx('tap');
-    };
-
-    // Host: Finale & Reset
-    window.hostGoFinale = async () => {
-      const ts = Date.now();
-      spawnParticles('confetti', 90);
-      playSfx('fanfare');
-      await patchRoom(
-        { phase: 'finale', roundActive: false, fx: { type: 'confetti', ts } },
-        (d) => { d.phase = 'finale'; d.roundActive = false; d.fx = { type: 'confetti', ts }; }
-      );
-    };
-
-    window.hostResetShow = async () => {
-      openConfirm('Chơi lại từ đầu? / 重新開始？', 'Điểm số của các thí sinh sẽ được đặt về 0. / 所有參賽者分數將歸零。', async () => {
-        const updates = { phase: 'lobby', roundActive: false, buzzOrder: [], spotlightId: '', currentPrompt: '', currentAnswer: '' };
-        Object.keys(roomData.players || {}).forEach(uid => {
-          updates[`players.${uid}.score`] = 0;
-          updates[`players.${uid}.energy`] = 0;
-          updates[`players.${uid}.combo`] = 0;
-          updates[`players.${uid}.ready`] = false;
-          updates[`players.${uid}.action`] = 'idle';
-          updates[`players.${uid}.badges`] = [];
-        });
-        await patchRoom(updates, (d) => {
-          d.phase = 'lobby'; d.roundActive = false; d.buzzOrder = []; d.spotlightId = ''; d.currentPrompt = ''; d.currentAnswer = '';
-          Object.values(d.players).forEach(p => { p.score = 0; p.energy = 0; p.combo = 0; p.ready = false; p.action = 'idle'; p.badges = []; });
-        });
-      });
-    };
-
-    // Player Actions
-    window.playerSetAction = async (actionName) => {
-      if (!roomData || role !== 'player') return;
-      await patchRoom(
-        { [`players.${currentUser.uid}.action`]: actionName },
-        (d) => { if (d.players[currentUser.uid]) d.players[currentUser.uid].action = actionName; }
-      );
-      playSfx(actionName === 'heart' ? 'fx' : 'tap');
-      if (actionName === 'heart') spawnParticles('hearts', 18);
-    };
-
-    window.playerBuzz = async () => {
-      if (!roomData || role !== 'player') return;
-      const order = roomData.buzzOrder || [];
-      if (order.includes(currentUser.uid)) return;
-      const next = [...order, currentUser.uid];
-      await patchRoom(
-        { buzzOrder: next, [`players.${currentUser.uid}.action`]: 'buzz' },
-        (d) => { d.buzzOrder = next; if (d.players[currentUser.uid]) d.players[currentUser.uid].action = 'buzz'; }
-      );
-      playSfx('buzz');
-    };
-
-    window.playerToggleReady = async () => {
-      if (!roomData || role !== 'player') return;
-      const cur = roomData.players?.[currentUser.uid]?.ready || false;
-      const nextAction = !cur ? 'dance' : 'idle';
-      await patchRoom(
-        { [`players.${currentUser.uid}.ready`]: !cur, [`players.${currentUser.uid}.action`]: nextAction },
-        (d) => { if (d.players[currentUser.uid]) { d.players[currentUser.uid].ready = !cur; d.players[currentUser.uid].action = nextAction; } }
-      );
-      playSfx('tap');
-    };
-
-    // =========================================================================
-    // 9. PLAYER RHYTHM MINI-GAME (20-second Lightstick Tap)
-    // =========================================================================
-    function startPlayerRhythmGame() {
-      if (rhythmActiveLocal) return;
-      rhythmActiveLocal = true;
-      rhythmLocalCombo = 0;
-      rhythmLocalHits = 0;
-      rhythmTimeLeft = 20;
-
-      rhythmTimer = setInterval(() => {
-        rhythmTimeLeft--;
-        const tEl = document.getElementById('rhythm-timer');
-        if (tEl) tEl.textContent = `${rhythmTimeLeft}s`;
-        if (rhythmTimeLeft <= 0) stopPlayerRhythmGame();
-      }, 1000);
-
-      spawnRhythmTarget();
-    }
-
-    function stopPlayerRhythmGame() {
-      rhythmActiveLocal = false;
-      if (rhythmTimer) clearInterval(rhythmTimer);
-      if (rhythmInterval) clearTimeout(rhythmInterval);
-      rhythmTimer = null;
-      rhythmInterval = null;
-    }
-
-    function spawnRhythmTarget() {
-      if (!rhythmActiveLocal) return;
-      const arena = document.getElementById('rhythm-arena');
-      if (!arena) {
-        rhythmInterval = setTimeout(spawnRhythmTarget, 250);
-        return;
-      }
-      arena.innerHTML = '';
-      const btn = document.createElement('button');
-      const left = 18 + Math.random() * 64;
-      const top = 20 + Math.random() * 60;
-      const icons = ['💖', '⭐', '🎤', '✨'];
-      btn.className = 'rhythm-target absolute w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-gradient-to-br from-pink-500 via-purple-500 to-cyan-400 border-2 border-white shadow-[0_0_25px_rgba(255,42,133,0.9)] flex items-center justify-center text-3xl active:scale-90 transition';
-      btn.style.left = `${left}%`;
-      btn.style.top = `${top}%`;
-      btn.textContent = icons[Math.floor(Math.random() * icons.length)];
-      btn.onclick = () => {
-        if (!rhythmActiveLocal) return;
-        playSfx('tap');
-        rhythmLocalHits++;
-        rhythmLocalCombo++;
-        const energy = rhythmLocalHits * 10;
-        const eEl = document.getElementById('rhythm-energy');
-        if (eEl) eEl.textContent = `${energy}`;
-        const cEl = document.getElementById('rhythm-combo');
-        if (cEl) cEl.textContent = `x${rhythmLocalCombo}`;
-        spawnRhythmTarget();
-        patchRoom(
-          { [`players.${currentUser.uid}.energy`]: energy, [`players.${currentUser.uid}.combo`]: rhythmLocalCombo },
-          (d) => { if (d.players[currentUser.uid]) { d.players[currentUser.uid].energy = energy; d.players[currentUser.uid].combo = rhythmLocalCombo; } },
-          true
-        );
-      };
-      arena.appendChild(btn);
-    }
-
-    // =========================================================================
-    // 10. RENDERING VIEWS
-    // =========================================================================
-    function renderApp() {
-      const root = document.getElementById('app-root');
-      if (!root) return;
-
-      if (!roomId || !roomData) {
-        root.innerHTML = renderLanding();
-        return;
+        if (state.phase === 'countdown') {
+          const n = Math.ceil(state.countdownTimer);
+          const text = n > 0 ? String(n) : 'KÉO!';
+          ctx.save();
+          ctx.fillStyle = 'rgba(12, 6, 14, 0.42)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.font = '900 132px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'middle';
+          ctx.lineWidth = 14;
+          ctx.strokeStyle = '#3b101d';
+          ctx.strokeText(text, W / 2, H / 2 - 20);
+          ctx.fillStyle = '#ffd166';
+          ctx.fillText(text, W / 2, H / 2 - 20);
+          ctx.restore();
+        } else if (state.phase === 'round_over') {
+          const winName = state.teams[state.lastRoundWinner]?.name || '';
+          ctx.save();
+          ctx.fillStyle = 'rgba(12, 6, 14, 0.56)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.font = '900 66px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffd166';
+          ctx.fillText(`${winName} thắng Hiệp ${state.round}!`, W / 2, H / 2 - 12);
+          ctx.font = '600 24px system-ui, sans-serif';
+          ctx.fillStyle = '#fff5e0';
+          ctx.fillText('Chuẩn bị hiệp tiếp theo...', W / 2, H / 2 + 44);
+          ctx.restore();
+        } else if (state.phase === 'match_over') {
+          const winName = state.teams[state.matchWinner]?.name || '';
+          ctx.save();
+          ctx.fillStyle = 'rgba(12, 6, 14, 0.65)';
+          ctx.fillRect(0, 0, W, H);
+          ctx.font = '900 72px system-ui, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.fillStyle = '#ffd166';
+          ctx.fillText(`🏆 ${winName} VÔ ĐỊCH!`, W / 2, H / 2 - 26);
+          ctx.font = '700 28px system-ui, sans-serif';
+          ctx.fillStyle = '#fff6e5';
+          ctx.fillText(`Tỉ số: ${state.teams.left.score} - ${state.teams.right.score}`, W / 2, H / 2 + 28);
+          ctx.font = '600 20px system-ui, sans-serif';
+          ctx.fillStyle = '#ffd166';
+          ctx.fillText('Nhấn R / Space hoặc "Chơi lại" để mở hội mới', W / 2, H / 2 + 74);
+          ctx.restore();
+        }
       }
 
-      if (roomData.phase === 'finale') {
-        root.innerHTML = renderFinale();
-        return;
+      function render() {
+        ctx.save();
+        if (state.shake > 0.2) {
+          const sx = (Math.random() - 0.5) * state.shake;
+          const sy = (Math.random() - 0.5) * state.shake;
+          ctx.translate(sx, sy);
+        }
+        drawBackground();
+        drawRopeAndTeams();
+        drawParticles();
+        drawComboBars();
+        drawOverlays();
+        ctx.restore();
       }
 
-      root.innerHTML = role === 'host' ? renderHostView() : renderPlayerView();
-    }
-
-    function renderLanding() {
-      const langPills = `
-        <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-black/40 border border-white/15 mb-5">
-          <button onclick="window.setLanguage('vi')" class="px-3 py-1 rounded-xl text-[11px] font-bold transition ${currentLang === 'vi' ? 'btn-neon-pink text-white' : 'text-purple-200 hover:text-white'}">Tiếng Việt</button>
-          <button onclick="window.setLanguage('both')" class="px-3 py-1 rounded-xl text-[11px] font-bold transition ${currentLang === 'both' ? 'btn-neon-cyan text-white' : 'text-purple-200 hover:text-white'}">Song ngữ VN/中文</button>
-          <button onclick="window.setLanguage('zh')" class="px-3 py-1 rounded-xl text-[11px] font-bold transition ${currentLang === 'zh' ? 'btn-neon-pink text-white' : 'text-purple-200 hover:text-white'}">繁體中文</button>
-        </div>
-      `;
-
-      if (landingMode === 'create') {
-        return `
-          <div class="flex-1 flex items-center justify-center py-6">
-            <div class="glass-card neon-border-pink rounded-3xl p-6 sm:p-8 w-full max-w-md">
-              <button onclick="window.setLandingMode('home')" class="text-xs text-pink-200 hover:text-white mb-4 flex items-center gap-1.5">
-                <i class="fa-solid fa-arrow-left"></i> ${t('back')}
-              </button>
-              <div class="flex items-center gap-3 mb-5">
-                <div class="w-11 h-11 rounded-2xl bg-pink-500/20 border border-pink-400/50 flex items-center justify-center">
-                  <i class="fa-solid fa-tv text-pink-300 text-lg"></i>
-                </div>
-                <div>
-                  <h2 class="font-display font-black text-xl text-white">${t('createTitle')}</h2>
-                  <p class="text-xs text-pink-200/80">${t('createSub')}</p>
-                </div>
-              </div>
-              <form onsubmit="window.handleCreateRoom(event)" class="space-y-4">
-                <div>
-                  <label class="block text-xs font-semibold text-purple-200 mb-1.5">${t('roomNameLabel')}</label>
-                  <input id="host-roomname" type="text" placeholder="IDOL STAGE SHOW" value="IDOL STAGE SHOW" class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-white placeholder-white/40 focus:outline-none focus:border-pink-400 text-sm" />
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-purple-200 mb-1.5">${t('pwdLabel')}</label>
-                  <input id="host-password" type="text" required placeholder="VD: IDOL2026" class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-pink-400/50 text-white font-bold tracking-widest uppercase placeholder-white/40 focus:outline-none focus:border-pink-400 text-base" />
-                  <p class="text-[11px] text-purple-200/70 mt-1">${t('pwdHint')}</p>
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl btn-neon-pink font-display font-bold text-white text-sm tracking-wide">
-                  <i class="fa-solid fa-wand-magic-sparkles mr-2"></i> ${t('openStageBtn')}
-                </button>
-              </form>
-            </div>
-          </div>
-        `;
+      // =====================================================================
+      // 6. MAIN LOOP
+      // =====================================================================
+      let lastTime = performance.now();
+      function loop(now) {
+        const dt = Math.min(0.05, (now - lastTime) / 1000);
+        lastTime = now;
+        update(dt);
+        render();
+        requestAnimationFrame(loop);
       }
 
-      if (landingMode === 'join') {
-        return `
-          <div class="flex-1 flex items-center justify-center py-6">
-            <div class="glass-card neon-border-cyan rounded-3xl p-6 sm:p-8 w-full max-w-lg">
-              <button onclick="window.setLandingMode('home')" class="text-xs text-cyan-200 hover:text-white mb-4 flex items-center gap-1.5">
-                <i class="fa-solid fa-arrow-left"></i> ${t('back')}
-              </button>
-              <div class="flex items-center gap-3 mb-5">
-                <div class="w-11 h-11 rounded-2xl bg-cyan-500/20 border border-cyan-400/50 flex items-center justify-center">
-                  <i class="fa-solid fa-microphone-lines text-cyan-300 text-lg"></i>
-                </div>
-                <div>
-                  <h2 class="font-display font-black text-xl text-white">${t('joinTitle')}</h2>
-                  <p class="text-xs text-cyan-200/80">${t('joinSub')}</p>
-                </div>
-              </div>
-              <form onsubmit="window.handleJoinRoom(event)" class="space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  <div>
-                    <label class="block text-xs font-semibold text-cyan-200 mb-1.5">${t('joinPwdLabel')}</label>
-                    <input id="join-password" type="text" required placeholder="VD: IDOL2026" class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-cyan-400/50 text-white font-bold tracking-widest uppercase placeholder-white/40 focus:outline-none focus:border-cyan-300 text-sm" />
-                  </div>
-                  <div>
-                    <label class="block text-xs font-semibold text-cyan-200 mb-1.5">${t('stageNameLabel')}</label>
-                    <input id="join-stagename" type="text" required maxlength="14" placeholder="VD: LUNA" class="w-full px-4 py-3 rounded-2xl bg-white/10 border border-white/20 text-white font-bold uppercase placeholder-white/40 focus:outline-none focus:border-cyan-300 text-sm" />
-                  </div>
-                </div>
-                <div>
-                  <label class="block text-xs font-semibold text-cyan-200 mb-2">${t('pickAvatarLabel')}</label>
-                  <div class="grid grid-cols-3 sm:grid-cols-5 gap-2">
-                    ${IDOL_ROLES.map(a => `
-                      <button type="button" onclick="window.pickAvatar('${a.id}')" class="p-2 rounded-2xl border transition flex flex-col items-center gap-1 ${selectedAvatarId === a.id ? 'bg-white/15 border-cyan-300 shadow-[0_0_16px_rgba(0,240,255,0.45)] scale-105' : 'bg-white/5 border-white/10 hover:bg-white/10'}">
-                        ${getIdolSvg(a.id, 48)}
-                        <span class="text-[10px] font-bold text-white leading-tight text-center">${getRoleLabel(a)}</span>
-                      </button>
-                    `).join('')}
-                  </div>
-                </div>
-                <button type="submit" class="w-full py-3.5 rounded-2xl btn-neon-cyan font-display font-bold text-white text-sm tracking-wide">
-                  <i class="fa-solid fa-star mr-2"></i> ${t('enterStageBtn')}
-                </button>
-              </form>
-            </div>
-          </div>
-        `;
-      }
-
-      return `
-        <div class="flex-1 flex flex-col items-center justify-center text-center py-6 sm:py-10">
-          ${langPills}
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-pink-400/40 text-xs font-semibold text-pink-200 mb-5 float-slow">
-            <i class="fa-solid fa-sparkles text-yellow-300"></i>
-            <span>${t('heroBadge')}</span>
-          </div>
-          <h1 class="font-display font-black text-4xl sm:text-6xl tracking-tight leading-tight mb-4">
-            <span class="neon-text-gradient drop-shadow-[0_0_30px_rgba(255,42,133,0.45)]">IDOL STAGE SHOW</span>
-          </h1>
-          <p class="max-w-xl text-sm sm:text-base text-purple-100/85 mb-6 px-2">
-            ${t('heroDesc')}
-          </p>
-
-          <!-- Preview 5 Standing Idol Characters -->
-          <div class="flex items-end justify-center gap-2 sm:gap-4 mb-8 flex-wrap">
-            ${IDOL_ROLES.map((a, i) => `
-              <div class="flex flex-col items-center">
-                ${getStandingIdolSvg(a.id, i === 2 ? 'fairy' : i === 1 ? 'dance' : 'idle', false, i === 2 ? 148 : 132)}
-                <span class="text-[10px] font-bold mt-1 px-2 py-0.5 rounded-full bg-white/10 text-white/90">${getRoleLabel(a)}</span>
-              </div>
-            `).join('')}
-          </div>
-
-          <!-- Dual CTAs -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-lg px-2">
-            <button onclick="window.setLandingMode('create')" class="py-4 px-6 rounded-3xl btn-neon-pink flex flex-col items-center justify-center gap-1 text-white">
-              <i class="fa-solid fa-crown text-2xl mb-1 text-yellow-300"></i>
-              <span class="font-display font-black text-base">${t('btnCreateHost')}</span>
-              <span class="text-[11px] text-white/85">${t('btnCreateSub')}</span>
-            </button>
-            <button onclick="window.setLandingMode('join')" class="py-4 px-6 rounded-3xl btn-neon-cyan flex flex-col items-center justify-center gap-1 text-white">
-              <i class="fa-solid fa-microphone-lines text-2xl mb-1"></i>
-              <span class="font-display font-black text-base">${t('btnJoinPlayer')}</span>
-              <span class="text-[11px] text-white/85">${t('btnJoinSub')}</span>
-            </button>
-          </div>
-        </div>
-      `;
-    }
-
-    function renderHostView() {
-      const players = Object.values(roomData.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
-      const buzzOrder = roomData.buzzOrder || [];
-      const count = players.length;
-
-      return `
-        <div class="flex flex-col gap-4 pb-8">
-          <div class="glass-card neon-border-pink rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2 mb-1">
-                <span class="px-2.5 py-0.5 rounded-full bg-pink-500/25 border border-pink-400/50 text-[10px] font-bold text-pink-200 uppercase">${t('hostBadge')}</span>
-                <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-[10px] font-bold text-cyan-200">${count}/5 ${t('playersCount')}</span>
-              </div>
-              <h2 class="font-display font-black text-xl sm:text-2xl text-white">${roomData.roomName}</h2>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <div class="flex items-center gap-2 bg-black/40 border border-yellow-400/35 rounded-2xl px-3.5 py-2">
-                <div class="flex flex-col leading-tight">
-                  <span class="text-[10px] text-purple-200/80">${t('roomCodeLabel')}: <strong class="text-cyan-300 font-mono">${roomId}</strong></span>
-                  <span class="text-[11px] text-purple-200">${t('passwordText')}: <strong class="font-display font-black text-base tracking-widest text-yellow-300">${(roomData.password || '').toUpperCase()}</strong></span>
-                </div>
-                <button onclick="window.copyText('${roomData.password}')" class="ml-1.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 hover:bg-cyan-500/35 text-xs font-bold flex items-center gap-1">
-                  <i class="fa-regular fa-copy"></i> ${t('copy')}
-                </button>
-              </div>
-              ${roomData.phase === 'lobby' ? `
-                <button onclick="window.addDemoBot()" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold border border-white/15 transition">
-                  <i class="fa-solid fa-robot mr-1"></i> ${t('addBot')}
-                </button>
-                <button onclick="window.hostStartShow()" class="px-5 py-2 rounded-2xl btn-neon-pink text-xs sm:text-sm font-display font-black text-white">
-                  <i class="fa-solid fa-play mr-1.5"></i> ${t('startShow')}
-                </button>
-              ` : `
-                <button onclick="window.hostGoFinale()" class="px-4 py-2 rounded-2xl bg-gradient-to-r from-yellow-400 to-orange-500 text-black text-xs sm:text-sm font-display font-black shadow-lg">
-                  <i class="fa-solid fa-trophy mr-1"></i> ${t('finaleBtn')}
-                </button>
-                <button onclick="window.hostResetShow()" class="px-3 py-2 rounded-2xl bg-white/10 hover:bg-white/20 text-xs font-bold">
-                  <i class="fa-solid fa-rotate-right"></i>
-                </button>
-              `}
-            </div>
-          </div>
-
-          ${roomData.phase === 'playing' ? `
-            <div class="glass-card rounded-3xl p-4 sm:p-5 border border-purple-400/30">
-              <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-                <div class="flex flex-wrap gap-2">
-                  <button onclick="window.hostSwitchRound('quiz')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${roomData.roundType === 'quiz' ? 'btn-neon-pink text-white' : 'bg-white/10 text-purple-200 hover:bg-white/20'}">
-                    <i class="fa-solid fa-bolt mr-1"></i> ${t('round1')}
-                  </button>
-                  <button onclick="window.hostSwitchRound('mission')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${roomData.roundType === 'mission' ? 'btn-neon-pink text-white' : 'bg-white/10 text-purple-200 hover:bg-white/20'}">
-                    <i class="fa-solid fa-masks-theater mr-1"></i> ${t('round2')}
-                  </button>
-                  <button onclick="window.hostSwitchRound('rhythm')" class="px-3.5 py-2 rounded-xl text-xs font-bold transition ${roomData.roundType === 'rhythm' ? 'btn-neon-pink text-white' : 'bg-white/10 text-purple-200 hover:bg-white/20'}">
-                    <i class="fa-solid fa-heart-pulse mr-1"></i> ${t('round3')}
-                  </button>
-                </div>
-                <div class="flex gap-2">
-                  <button onclick="window.hostTriggerFx('confetti')" class="px-3 py-1.5 rounded-xl bg-yellow-400/20 border border-yellow-400/40 text-yellow-200 text-xs font-bold hover:bg-yellow-400/30">${t('fxConfetti')}</button>
-                  <button onclick="window.hostTriggerFx('hearts')" class="px-3 py-1.5 rounded-xl bg-pink-500/20 border border-pink-400/40 text-pink-200 text-xs font-bold hover:bg-pink-500/30">${t('fxHearts')}</button>
-                </div>
-              </div>
-
-              <div class="rounded-2xl bg-black/40 border border-white/10 p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-                <div>
-                  <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mb-1">${roomData.roundTitle}</div>
-                  <div class="text-base sm:text-xl font-bold text-white whitespace-pre-line">${roomData.currentPrompt || '...'}</div>
-                  ${roomData.currentAnswer ? `<div class="mt-1.5 text-xs text-emerald-300"><i class="fa-solid fa-key mr-1"></i> ${t('answerHint')}: <strong>${roomData.currentAnswer}</strong></div>` : ''}
-                </div>
-                <div class="flex gap-2 shrink-0">
-                  ${roomData.roundType === 'quiz' ? `
-                    <button onclick="window.hostNewQuestion()" class="px-4 py-2.5 rounded-xl btn-neon-cyan text-xs font-bold text-white">
-                      <i class="fa-solid fa-shuffle mr-1"></i> ${t('newQuizBtn')}
-                    </button>
-                  ` : roomData.roundType === 'mission' ? `
-                    <button onclick="window.hostNewMission()" class="px-4 py-2.5 rounded-xl btn-neon-cyan text-xs font-bold text-white">
-                      <i class="fa-solid fa-wand-magic-sparkles mr-1"></i> ${t('newMissionBtn')}
-                    </button>
-                  ` : `
-                    <button onclick="window.hostToggleRhythm(${!roomData.roundActive})" class="px-4 py-2.5 rounded-xl ${roomData.roundActive ? 'bg-red-500 hover:bg-red-600' : 'btn-neon-cyan'} text-xs font-bold text-white">
-                      <i class="fa-solid ${roomData.roundActive ? 'fa-stop' : 'fa-play'} mr-1"></i> ${roomData.roundActive ? t('stopRhythm') : t('startRhythm')}
-                    </button>
-                  `}
-                </div>
-              </div>
-
-              ${roomData.roundType === 'quiz' && buzzOrder.length > 0 ? `
-                <div class="mt-3 flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold text-yellow-300"><i class="fa-solid fa-bell mr-1"></i> ${t('buzzOrder')}:</span>
-                  ${buzzOrder.map((uid, idx) => {
-                    const bp = roomData.players?.[uid];
-                    return bp ? `<span class="px-3 py-1 rounded-full bg-yellow-400/20 border border-yellow-400/50 text-xs font-bold text-white">#${idx + 1} ${bp.name}</span>` : '';
-                  }).join('')}
-                </div>
-              ` : ''}
-            </div>
-          ` : ''}
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
-            ${players.length === 0 ? `
-              <div class="col-span-full glass-card rounded-3xl p-10 text-center">
-                <i class="fa-solid fa-users text-4xl text-pink-400/60 mb-3"></i>
-                <p class="text-base font-bold text-white mb-1">${t('waitingPlayers')}</p>
-                <p class="text-xs text-purple-200/80">${t('passwordText')}: <strong class="text-yellow-300">${roomData.password}</strong></p>
-              </div>
-            ` : players.map((p, idx) => {
-              const avatar = IDOL_ROLES.find(a => a.id === p.avatarId) || IDOL_ROLES[0];
-              const isSpotlight = roomData.spotlightId === p.id;
-              const buzzIdx = buzzOrder.indexOf(p.id);
-              const micLvl = Math.min(100, Math.max(0, p.micLevel || 0));
-              const isSpeaking = Boolean(p.micOn && (p.speaking || micLvl > 12));
-              return `
-                <div class="glass-card rounded-3xl p-4 flex flex-col items-center text-center relative transition-all duration-300 ${isSpotlight ? 'idol-spotlight-active' : 'border border-white/15'} ${isSpeaking ? 'idol-speaking-glow' : ''}">
-                  <div class="absolute top-3 left-3 w-7 h-7 rounded-full flex items-center justify-center text-xs font-black ${idx === 0 ? 'bg-yellow-400 text-black' : 'bg-white/15 text-white'}">#${idx + 1}</div>
-                  <button onclick="window.hostToggleSpotlight('${p.id}')" class="absolute top-3 right-3 w-7 h-7 rounded-full ${isSpotlight ? 'bg-yellow-400 text-black' : 'bg-white/10 text-yellow-300 hover:bg-white/20'} flex items-center justify-center text-xs" title="Spotlight / 聚光燈">
-                    <i class="fa-solid fa-sun"></i>
-                  </button>
-
-                  <!-- Standing Idol Character on Host Stage -->
-                  <div class="mt-2 mb-1">
-                    ${getStandingIdolSvg(p.avatarId, p.action || 'idle', isSpeaking, 148)}
-                  </div>
-
-                  <div class="font-display font-black text-base text-white tracking-wide">${p.name}</div>
-                  <div class="text-[10px] font-bold px-2.5 py-0.5 rounded-full mt-0.5" style="background:${avatar.color}33; color:${avatar.color}; border:1px solid ${avatar.color}66">${getRoleLabel(avatar)}</div>
-
-                  <!-- Live Mic Meter Bar for PD Scoring -->
-                  <div class="w-full mt-2 bg-black/45 border border-white/10 rounded-xl px-2.5 py-1.5">
-                    <div class="flex items-center justify-between text-[10px] mb-1">
-                      <span class="${p.micOn ? 'text-emerald-300 font-bold' : 'text-white/45'}">
-                        <i class="fa-solid ${p.micOn ? 'fa-microphone' : 'fa-microphone-slash'} mr-1"></i>
-                        ${p.micOn ? t('micLive') : t('micMuted')}
-                      </span>
-                      <span class="font-mono text-cyan-200">${micLvl}%</span>
-                    </div>
-                    <div class="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
-                      <div class="h-full bg-gradient-to-r from-emerald-400 via-cyan-300 to-pink-500 transition-all duration-150" style="width:${micLvl}%"></div>
-                    </div>
-                  </div>
-
-                  <div class="flex flex-wrap justify-center gap-1 mt-2 min-h-[20px]">
-                    <span class="px-2 py-0.5 rounded-full bg-white/10 text-[9px] uppercase font-bold text-cyan-200">${p.action || 'idle'}</span>
-                    ${buzzIdx >= 0 && roomData.roundType === 'quiz' ? `<span class="px-2 py-0.5 rounded-full bg-yellow-400 text-black text-[10px] font-black">#${buzzIdx + 1}</span>` : ''}
-                    ${p.ready && roomData.roundType === 'mission' ? `<span class="px-2 py-0.5 rounded-full bg-emerald-400 text-black text-[10px] font-black">${t('readyToPerform')}</span>` : ''}
-                    ${(p.badges || []).map(b => `<span class="px-2 py-0.5 rounded-full bg-pink-500/30 border border-pink-400/50 text-[10px] text-pink-200">${b}</span>`).join('')}
-                  </div>
-
-                  ${roomData.roundType === 'rhythm' ? `
-                    <div class="w-full mt-2">
-                      <div class="flex justify-between text-[10px] text-cyan-200 mb-1">
-                        <span>${t('lightstickEnergy')}</span>
-                        <strong>${p.energy || 0} (x${p.combo || 0})</strong>
-                      </div>
-                      <div class="w-full h-2.5 rounded-full bg-white/10 overflow-hidden">
-                        <div class="h-full bg-gradient-to-r from-pink-500 to-cyan-400 transition-all duration-150" style="width:${Math.min(100, (p.energy || 0) / 3)}%"></div>
-                      </div>
-                    </div>
-                  ` : ''}
-
-                  <div class="my-2.5 w-full py-2 rounded-2xl bg-black/40 border border-white/10">
-                    <div class="text-[10px] uppercase tracking-wider text-purple-200/70">${t('scoreLabel')}</div>
-                    <div class="font-display font-black text-2xl text-yellow-300">${p.score || 0}</div>
-                  </div>
-                  <div class="grid grid-cols-4 gap-1.5 w-full mb-2">
-                    <button onclick="window.hostScorePlayer('${p.id}', -1)" class="py-1.5 rounded-xl bg-red-500/20 hover:bg-red-500/40 text-red-200 text-xs font-bold">-1</button>
-                    <button onclick="window.hostScorePlayer('${p.id}', 1)" class="py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/40 text-emerald-200 text-xs font-bold">+1</button>
-                    <button onclick="window.hostScorePlayer('${p.id}', 5)" class="py-1.5 rounded-xl bg-cyan-500/25 hover:bg-cyan-500/45 text-cyan-200 text-xs font-bold">+5</button>
-                    <button onclick="window.hostScorePlayer('${p.id}', 10)" class="py-1.5 rounded-xl bg-pink-500/30 hover:bg-pink-500/50 text-pink-100 text-xs font-bold">+10</button>
-                  </div>
-                  <button onclick="window.hostAwardBadge('${p.id}', 'Ending Fairy ✨')" class="w-full py-1.5 rounded-xl bg-gradient-to-r from-purple-600/40 to-pink-600/40 border border-pink-400/40 text-[10px] font-bold text-pink-100 hover:brightness-125 transition">${t('endingFairyBtn')}</button>
-                </div>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `;
-    }
-
-    function renderPlayerView() {
-      const me = roomData.players?.[currentUser.uid];
-      if (!me) {
-        return `<div class="flex-1 flex items-center justify-center"><button onclick="window.confirmLeaveIfActive()" class="btn-neon-pink px-6 py-3 rounded-2xl font-bold">${t('leaveBtn')}</button></div>`;
-      }
-      const avatar = IDOL_ROLES.find(a => a.id === me.avatarId) || IDOL_ROLES[0];
-      const buzzOrder = roomData.buzzOrder || [];
-      const myBuzzIdx = buzzOrder.indexOf(currentUser.uid);
-      const curAction = me.action || 'idle';
-
-      const actionButtons = [
-        { id: 'idle', icon: 'fa-hand', label: t('actIdle') },
-        { id: 'dance', icon: 'fa-music', label: t('actDance') },
-        { id: 'heart', icon: 'fa-heart', label: t('actHeart') },
-        { id: 'rap', icon: 'fa-microphone', label: t('actRap') },
-        { id: 'fairy', icon: 'fa-crown', label: t('actFairy') },
-        { id: 'lightstick', icon: 'fa-wand-sparkles', label: t('actLightstick') }
-      ];
-
-      return `
-        <div class="flex-1 flex flex-col items-center justify-between gap-3.5 max-w-md mx-auto w-full pb-6">
-          <!-- Top Player Header -->
-          <div class="w-full glass-card rounded-3xl p-3.5 flex items-center justify-between border border-white/15 ${roomData.spotlightId === me.id ? 'idol-spotlight-active' : ''}">
-            <div class="flex items-center gap-2.5">
-              <div class="rounded-full p-0.5" style="box-shadow: 0 0 18px ${avatar.glow}">${getIdolSvg(me.avatarId, 52)}</div>
-              <div>
-                <div class="font-display font-black text-base text-white leading-tight">${me.name}</div>
-                <div class="text-[10px] font-bold" style="color:${avatar.color}">${getRoleLabel(avatar)} • ${getLightstickLabel(avatar)}</div>
-              </div>
-            </div>
-            <div class="text-right bg-black/40 px-3 py-1.5 rounded-2xl border border-white/10">
-              <div class="text-[9px] text-purple-200/80 uppercase">${t('yourScore')}</div>
-              <div class="font-display font-black text-xl text-yellow-300 leading-none">${me.score || 0}</div>
-            </div>
-          </div>
-
-          <!-- Standing Idol Stage Card + Mic Controls -->
-          <div id="player-stage-wrap" class="w-full glass-card neon-border-cyan rounded-3xl p-3.5 flex flex-col items-center transition-all">
-            <div class="w-full flex items-center justify-between gap-2 mb-1">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-cyan-200">${t('actionsTitle')}</span>
-              <div class="flex items-center gap-1.5">
-                <button onclick="window.togglePlayerMic()" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${micActive ? 'bg-emerald-500 text-black shadow-[0_0_16px_rgba(52,211,153,0.65)]' : 'bg-white/15 hover:bg-white/25 text-white border border-white/20'}">
-                  <i class="fa-solid ${micActive ? 'fa-microphone' : 'fa-microphone-slash'}"></i>
-                  <span>${micActive ? t('micOff') : t('micOn')}</span>
-                </button>
-                <button onclick="window.simulateVoiceTest()" class="px-2.5 py-1.5 rounded-xl text-[11px] font-bold bg-purple-500/30 border border-purple-300/40 text-purple-100 hover:bg-purple-500/50 transition">
-                  ${t('micTest')}
-                </button>
-              </div>
-            </div>
-
-            <!-- Live Waveform / dB Meter -->
-            <div class="w-full flex items-center gap-2 mb-2">
-              <div class="flex-1 h-2.5 rounded-full bg-black/50 border border-white/10 overflow-hidden">
-                <div id="mic-level-bar" class="h-full bg-gradient-to-r from-emerald-400 via-cyan-300 to-pink-500 transition-all duration-100" style="width:${micActive ? (me.micLevel || 12) : 0}%"></div>
-              </div>
-              <span id="mic-db-label" class="text-[10px] font-mono text-emerald-300 w-14 text-right">${micActive ? '-20 dB' : '-∞ dB'}</span>
-            </div>
-
-            <!-- Full-Body Standing Character -->
-            <div class="w-full rounded-2xl bg-gradient-to-b from-purple-950/50 via-black/40 to-pink-950/30 border border-white/10 py-2 flex items-center justify-center">
-              ${getStandingIdolSvg(me.avatarId, curAction, micActive, 178)}
-            </div>
-
-            <!-- 6 Action Buttons -->
-            <div class="grid grid-cols-3 gap-1.5 w-full mt-2.5">
-              ${actionButtons.map(ab => `
-                <button onclick="window.playerSetAction('${ab.id}')" class="py-2 px-2 rounded-xl text-[11px] font-bold flex items-center justify-center gap-1.5 border transition ${curAction === ab.id ? 'btn-neon-pink text-white border-white/50' : 'bg-white/5 border-white/10 text-purple-100 hover:bg-white/15'}">
-                  <i class="fa-solid ${ab.icon}"></i>
-                  <span class="truncate">${ab.label}</span>
-                </button>
-              `).join('')}
-            </div>
-          </div>
-
-          <!-- Round Challenge Panel -->
-          ${roomData.phase === 'lobby' ? `
-            <div class="w-full glass-card neon-border-pink rounded-3xl p-4 flex items-center justify-between gap-3">
-              <div>
-                <h2 class="font-display font-black text-sm text-white">${t('lobbyWaitTitle')}</h2>
-                <p class="text-xs text-purple-100/80">${t('lobbyWaitDesc')}</p>
-              </div>
-              <div class="px-3 py-1 rounded-full bg-white/10 text-xs font-bold text-pink-200 shrink-0">${Object.keys(roomData.players || {}).length}/5</div>
-            </div>
-          ` : roomData.roundType === 'quiz' ? `
-            <div class="w-full glass-card neon-border-pink rounded-3xl p-4 flex flex-col items-center text-center gap-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-pink-300">${roomData.roundTitle}</div>
-              <div class="text-sm font-bold text-white leading-snug whitespace-pre-line">${roomData.currentPrompt || '...'}</div>
-              <button onclick="window.playerBuzz()" ${(!roomData.roundActive || myBuzzIdx >= 0) ? 'disabled' : ''} class="w-full py-4 rounded-2xl font-display font-black text-lg tracking-wider text-white flex items-center justify-center gap-2 transition ${myBuzzIdx >= 0 ? 'bg-emerald-500/80 border-2 border-emerald-200' : roomData.roundActive ? 'btn-neon-pink pulse-ring active:scale-95' : 'bg-white/10 border border-white/20 opacity-50'}">
-                <i class="fa-solid ${myBuzzIdx >= 0 ? 'fa-check' : 'fa-bell'}"></i>
-                <span>${myBuzzIdx >= 0 ? `#${myBuzzIdx + 1}` : t('buzzBtn')}</span>
-              </button>
-              <p class="text-[11px] text-purple-200/80">${myBuzzIdx >= 0 ? t('buzzDoneHint') : t('buzzHint')}</p>
-            </div>
-          ` : roomData.roundType === 'mission' ? `
-            <div class="w-full glass-card neon-border-cyan rounded-3xl p-4 flex flex-col items-center text-center gap-3">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-cyan-300">${roomData.roundTitle}</div>
-              <div class="text-base font-black text-white leading-snug whitespace-pre-line">${roomData.currentPrompt || '...'}</div>
-              <button onclick="window.playerToggleReady()" class="w-full py-3.5 rounded-2xl font-display font-black text-base text-white transition ${me.ready ? 'bg-emerald-500' : 'btn-neon-pink'}">
-                <i class="fa-solid ${me.ready ? 'fa-check-double' : 'fa-camera-retro'} mr-2"></i>
-                ${me.ready ? t('readyDoneBtn') : t('readyBtn')}
-              </button>
-            </div>
-          ` : `
-            <div class="w-full glass-card neon-border-pink rounded-3xl p-4 flex flex-col">
-              <div class="flex items-center justify-between mb-2">
-                <div class="text-xs font-bold text-pink-300">Combo: <strong id="rhythm-combo" class="text-yellow-300">x${rhythmLocalCombo}</strong></div>
-                <div class="px-3 py-0.5 rounded-full bg-white/10 text-xs font-black text-white" id="rhythm-timer">${rhythmTimeLeft}s</div>
-                <div class="text-xs font-bold text-cyan-300">${t('energyLabel')}: <strong id="rhythm-energy" class="text-white">${me.energy || 0}</strong></div>
-              </div>
-              <div id="rhythm-arena" class="relative h-56 w-full rounded-2xl bg-black/50 border border-white/15 overflow-hidden flex items-center justify-center">
-                ${!roomData.roundActive ? `<div class="text-center px-4 text-sm text-purple-200/80"><i class="fa-solid fa-heart-pulse text-3xl text-pink-400 mb-2 block"></i>${t('rhythmWait')}</div>` : ''}
-              </div>
-            </div>
-          `}
-        </div>
-      `;
-    }
-
-    function renderFinale() {
-      const players = Object.values(roomData.players || {}).sort((a, b) => (b.score || 0) - (a.score || 0));
-      const top1 = players[0];
-      const top2 = players[1];
-      const top3 = players[2];
-
-      return `
-        <div class="flex-1 flex flex-col items-center justify-center text-center py-6">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-yellow-400/20 border border-yellow-400/50 text-xs font-black text-yellow-300 mb-3">
-            <i class="fa-solid fa-trophy"></i> ${t('finaleBadge')}
-          </div>
-          <h2 class="font-display font-black text-3xl sm:text-5xl neon-text-gradient mb-8">${t('finaleTitle')}</h2>
-          <div class="flex items-end justify-center gap-3 sm:gap-6 mb-8 w-full max-w-2xl">
-            ${top2 ? `
-              <div class="flex-1 glass-card rounded-3xl p-4 border border-cyan-300/40 flex flex-col items-center">
-                <div class="text-xs font-black text-cyan-200 mb-1">${t('rank2')}</div>
-                ${getStandingIdolSvg(top2.avatarId, 'idle', false, 124)}
-                <div class="font-display font-black text-sm sm:text-base mt-2">${top2.name}</div>
-                <div class="font-display font-black text-xl text-cyan-300">${top2.score || 0}đ</div>
-              </div>
-            ` : ''}
-            ${top1 ? `
-              <div class="flex-1 glass-card rounded-3xl p-5 border-2 border-yellow-400 shadow-[0_0_40px_rgba(255,215,0,0.4)] flex flex-col items-center -translate-y-4">
-                <i class="fa-solid fa-crown text-yellow-300 text-3xl mb-1 float-slow"></i>
-                <div class="text-xs font-black text-yellow-300 mb-1">${t('rank1')}</div>
-                ${getStandingIdolSvg(top1.avatarId, 'fairy', false, 152)}
-                <div class="font-display font-black text-base sm:text-lg mt-2 text-white">${top1.name}</div>
-                <div class="font-display font-black text-2xl text-yellow-300">${top1.score || 0}đ</div>
-              </div>
-            ` : ''}
-            ${top3 ? `
-              <div class="flex-1 glass-card rounded-3xl p-4 border border-pink-400/40 flex flex-col items-center">
-                <div class="text-xs font-black text-pink-200 mb-1">${t('rank3')}</div>
-                ${getStandingIdolSvg(top3.avatarId, 'heart', false, 118)}
-                <div class="font-display font-black text-sm sm:text-base mt-2">${top3.name}</div>
-                <div class="font-display font-black text-xl text-pink-300">${top3.score || 0}đ</div>
-              </div>
-            ` : ''}
-          </div>
-          <div class="flex gap-3">
-            ${role === 'host' ? `
-              <button onclick="window.hostTriggerFx('confetti')" class="px-5 py-3 rounded-2xl bg-yellow-400 text-black font-display font-black text-sm shadow-lg">${t('fxConfetti')}</button>
-              <button onclick="window.hostResetShow()" class="px-6 py-3 rounded-2xl btn-neon-pink font-display font-black text-sm text-white"><i class="fa-solid fa-rotate-right mr-1.5"></i> ${t('newShowBtn')}</button>
-            ` : `
-              <button onclick="window.confirmLeaveIfActive()" class="px-6 py-3 rounded-2xl btn-neon-cyan font-display font-black text-sm text-white">${t('leaveBtn')}</button>
-            `}
-          </div>
-        </div>
-      `;
-    }
-
-    // 1. RENDER IMMEDIATELY (ZERO BLANK SCREEN)
-    updateHeaderLangUI();
-    renderApp();
-    // 2. Connect to Firebase in the background without blocking UI
-    initFirebaseBackground();
+      syncHUD();
+      startCountdown(true);
+      requestAnimationFrame(loop);
+    })();
   </script>
 </body>
 </html>
