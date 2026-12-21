@@ -2,1369 +2,1545 @@
 <html lang="vi">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Kéo Co Đèn Lồng &amp; Trống Hội — Game Dân Gian Việt Nam</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thám Tử Lừng Danh: Chân Tướng Chỉ Có Một</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=Chakra+Petch:ital,wght@0,600;0,700;1,700&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       PHONG CÁCH TRUYỆN TRANH TRINH THÁM CONAN NOIR (MỰC ĐEN, HALFTONE, SPOTLIGHT)
+       ===================================================================== */
     :root {
-      --bg-top: #1c1026;
-      --bg-mid: #3a1829;
-      --gold: #ffd166;
-      --gold-deep: #c98a1c;
-      --bamboo: #2ecc71;
-      --bamboo-dark: #167c46;
-      --lotus: #ff5d8f;
-      --lotus-dark: #b5245a;
-      --crimson: #e63946;
-      --panel: rgba(24, 12, 24, 0.76);
-      --border: rgba(255, 209, 102, 0.35);
+      --noir-bg: #070b14;
+      --noir-panel: #11192c;
+      --noir-panel-2: #192540;
+      --ink-line: #03060d;
+      --clue-cyan: #38bdf8;
+      --clue-gold: #facc15;
+      --alert-crimson: #ef4444;
+      --uv-violet: #a855f7;
     }
 
     * {
       box-sizing: border-box;
-      user-select: none;
-      -webkit-user-select: none;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html, body {
+    body {
       margin: 0;
-      padding: 0;
-      width: 100%;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #5b2333 0%, var(--bg-mid) 45%, var(--bg-top) 100%);
-      color: #fff8eb;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+      font-family: 'Be Vietnam Pro', 'Noto Sans TC', system-ui, sans-serif;
+      color: #e2e8f0;
+      background-color: var(--noir-bg);
+      background-image:
+        radial-gradient(ellipse 75% 45% at 50% -5%, rgba(56, 189, 248, 0.22), transparent 60%),
+        radial-gradient(circle at 88% 14%, rgba(239, 68, 68, 0.16), transparent 44%),
+        radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 16px 16px;
       overflow-x: hidden;
     }
 
-    .app-shell {
-      width: 100%;
-      max-width: 1060px;
-      padding: 12px 14px 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
+    .font-comic {
+      font-family: 'Chakra Petch', 'Noto Sans TC', 'Be Vietnam Pro', sans-serif;
     }
 
-    /* Header & Scoreboard */
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 10px 16px;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      backdrop-filter: blur(8px);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, #e63946, #ffd166);
-      display: grid;
-      place-items: center;
-      font-size: 20px;
-      box-shadow: 0 0 16px rgba(255, 209, 102, 0.45);
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: clamp(15px, 2.2vw, 20px);
-      letter-spacing: 0.4px;
-      color: var(--gold);
-    }
-
-    .brand small {
-      display: block;
-      font-size: 11px;
-      color: #f4d9b0;
-      opacity: 0.9;
-    }
-
-    .scoreboard {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    .team-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 13px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .team-pill.left {
-      background: linear-gradient(135deg, rgba(46, 204, 113, 0.28), rgba(22, 124, 70, 0.45));
-      border-color: rgba(110, 255, 177, 0.45);
-    }
-
-    .team-pill.right {
-      background: linear-gradient(135deg, rgba(255, 93, 143, 0.28), rgba(181, 36, 90, 0.45));
-      border-color: rgba(255, 165, 196, 0.45);
-    }
-
-    .score-num {
-      background: rgba(0, 0, 0, 0.35);
-      padding: 2px 9px;
-      border-radius: 999px;
-      color: var(--gold);
-      font-variant-numeric: tabular-nums;
-    }
-
-    .round-tag {
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: rgba(255, 209, 102, 0.16);
-      border: 1px solid var(--border);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--gold);
-    }
-
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .btn-group {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    button.ui-btn {
-      appearance: none;
-      border: 1px solid var(--border);
-      background: rgba(34, 16, 30, 0.85);
-      color: #fff6e5;
-      padding: 8px 13px;
-      border-radius: 12px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
-    }
-
-    button.ui-btn:hover {
-      background: rgba(66, 28, 46, 0.95);
-      border-color: var(--gold);
-      transform: translateY(-1px);
-    }
-
-    button.ui-btn:active {
-      transform: scale(0.97);
-    }
-
-    /* Stage Canvas */
-    .stage-wrap {
+    /* Manga panel with ink border, spotlight rim & subtle film grain */
+    .comic-panel {
+      background: linear-gradient(180deg, rgba(19, 28, 49, 0.96) 0%, rgba(11, 17, 31, 0.98) 100%);
+      border: 3px solid var(--ink-line);
+      box-shadow: 0 0 0 1.5px rgba(148, 163, 184, 0.22), 7px 7px 0 var(--ink-line);
+      border-radius: 14px;
       position: relative;
-      width: 100%;
-      border-radius: 22px;
       overflow: hidden;
-      border: 2px solid var(--border);
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.55);
-      background: #140914;
     }
 
-    canvas {
-      display: block;
-      width: 100%;
-      height: auto;
-      aspect-ratio: 16 / 9;
-    }
-
-    /* Touch / Action Controls under Stage */
-    .controls-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      gap: 12px;
-      align-items: stretch;
-    }
-
-    .pad-btn {
-      border: none;
-      border-radius: 18px;
-      padding: 16px 18px;
-      color: #fff;
-      font-weight: 900;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      font-size: clamp(15px, 2.3vw, 20px);
-      box-shadow: 0 8px 0 rgba(0, 0, 0, 0.35), 0 14px 26px rgba(0, 0, 0, 0.35);
-      transition: transform 0.06s ease, filter 0.12s ease;
-      touch-action: manipulation;
-    }
-
-    .pad-btn.left {
-      background: linear-gradient(180deg, #34d97a 0%, var(--bamboo-dark) 100%);
-      border: 2px solid rgba(185, 255, 215, 0.45);
-    }
-
-    .pad-btn.right {
-      background: linear-gradient(180deg, #ff739e 0%, var(--lotus-dark) 100%);
-      border: 2px solid rgba(255, 205, 222, 0.45);
-    }
-
-    .pad-btn.is-pressed,
-    .pad-btn:active {
-      transform: translateY(5px);
-      filter: brightness(1.14);
-      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35), 0 6px 14px rgba(0, 0, 0, 0.35);
-    }
-
-    .key-cap {
-      display: inline-grid;
-      place-items: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.45);
-      font-size: 16px;
-    }
-
-    .center-hint {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 14px;
-      border-radius: 16px;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      text-align: center;
-      font-size: 12px;
-      color: #f6dfc0;
-      min-width: 145px;
-    }
-
-    .center-hint strong {
-      color: var(--gold);
-      font-size: 13px;
-    }
-
-    /* Rename Modal */
-    .modal-backdrop {
-      position: fixed;
+    .comic-panel::after {
+      content: "";
+      position: absolute;
       inset: 0;
-      background: rgba(8, 4, 12, 0.72);
-      backdrop-filter: blur(5px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 40;
+      pointer-events: none;
+      opacity: 0.045;
+      background-image: repeating-radial-gradient(circle at 0 0, #fff 0, #fff 1px, transparent 1px, transparent 4px);
     }
 
-    .modal-backdrop.open {
-      display: flex;
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 1.1px, transparent 1.1px);
+      background-size: 8px 8px;
     }
 
-    .modal-card {
-      width: 100%;
-      max-width: 400px;
-      background: #231122;
-      border: 1px solid var(--gold);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    /* Angled manga speedlines for dramatic headers & modals */
+    .speedlines-bg {
+      background-image: repeating-linear-gradient(
+        -14deg,
+        rgba(250, 204, 21, 0.06) 0px,
+        rgba(250, 204, 21, 0.06) 2px,
+        transparent 2px,
+        transparent 14px
+      );
     }
 
-    .modal-card h2 {
-      margin: 0 0 14px;
-      font-size: 18px;
-      color: var(--gold);
+    .noir-btn {
+      border: 2.5px solid var(--ink-line);
+      box-shadow: 4px 4px 0 var(--ink-line);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .noir-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink-line);
+      filter: brightness(1.08);
+    }
+    .noir-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink-line);
     }
 
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
+    /* 3D Flip Clue Cards */
+    .clue-perspective {
+      perspective: 900px;
+    }
+    .clue-inner {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .clue-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .clue-face {
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .clue-back {
+      position: absolute;
+      inset: 0;
+      transform: rotateY(180deg);
     }
 
-    .field label {
-      font-size: 13px;
-      color: #f5dfb8;
+    /* Suspect breathing & cornered micro-motions */
+    @keyframes suspectBreath {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.5px); }
+    }
+    @keyframes suspectCornered {
+      0%, 100% { transform: translateX(0px) rotate(0deg); }
+      25% { transform: translateX(-3px) rotate(-1.5deg); }
+      75% { transform: translateX(3px) rotate(1.5deg); }
+    }
+    .suspect-breath { animation: suspectBreath 3.2s ease-in-out infinite; }
+    .suspect-cornered { animation: suspectCornered 0.35s ease-in-out infinite; }
+
+    /* Slam animation when presenting rebuttal evidence */
+    @keyframes evidenceSlam {
+      0% { transform: scale(1.18) rotate(-2deg); box-shadow: 0 0 0 3px #facc15; }
+      100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 0 0 transparent; }
+    }
+    .slam-anim { animation: evidenceSlam 0.32s cubic-bezier(0.22, 1, 0.36, 1); }
+
+      --noir-panel: #141c2f;
+      --noir-panel-2: #1d2942;
+      --ink-line: #050811;
+      --clue-cyan: #38bdf8;
+      --clue-gold: #facc15;
+      --alert-crimson: #ef4444;
     }
 
-    .field input {
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1px solid rgba(255, 209, 102, 0.4);
-      background: rgba(0, 0, 0, 0.35);
-      color: #fff;
-      font-size: 15px;
-      outline: none;
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    .field input:focus {
-      border-color: var(--gold);
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      color: #e2e8f0;
+      background-color: var(--noir-bg);
+      background-image:
+        radial-gradient(circle at 18% 8%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 86% 14%, rgba(239, 68, 68, 0.13), transparent 42%),
+        radial-gradient(rgba(148, 163, 184, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 18px 18px;
+      overflow-x: hidden;
     }
 
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 8px;
-      margin-top: 14px;
+    .font-comic {
+      font-family: 'Chakra Petch', 'Be Vietnam Pro', sans-serif;
     }
 
-    @media (max-width: 700px) {
-      .controls-row {
-        grid-template-columns: 1fr 1fr;
-      }
-      .center-hint {
-        grid-column: 1 / -1;
-        flex-direction: row;
-        gap: 8px;
-      }
+    /* Khung truyện tranh sắc nét + bóng đổ mực đen */
+    .comic-panel {
+      background: linear-gradient(180deg, rgba(20, 28, 47, 0.96) 0%, rgba(15, 22, 38, 0.98) 100%);
+      border: 3px solid var(--ink-line);
+      box-shadow: 0 0 0 1.5px rgba(148, 163, 184, 0.25), 7px 7px 0 var(--ink-line);
+      border-radius: 14px;
+      position: relative;
+    }
+
+    /* Lớp chấm halftone kiểu manga */
+    .halftone-overlay {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1.1px, transparent 1.1px);
+      background-size: 8px 8px;
+    }
+
+    /* Nút bấm kiểu bảng điều khiển thám tử */
+    .noir-btn {
+      border: 2.5px solid var(--ink-line);
+      box-shadow: 4px 4px 0 var(--ink-line);
+      transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.15s ease;
+    }
+    .noir-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: 5px 5px 0 var(--ink-line);
+      filter: brightness(1.06);
+    }
+    .noir-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink-line);
+    }
+
+    /* Hiệu ứng rung màn hình khi PHẢN BÁC */
+    @keyframes objectionShake {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      15% { transform: translate(-10px, 6px) rotate(-1.2deg); }
+      30% { transform: translate(11px, -7px) rotate(1.3deg); }
+      45% { transform: translate(-9px, -5px) rotate(-0.9deg); }
+      60% { transform: translate(8px, 5px) rotate(0.8deg); }
+      75% { transform: translate(-5px, 2px) rotate(-0.4deg); }
+    }
+    .screen-shake {
+      animation: objectionShake 0.48s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+    }
+
+    @keyframes slashSweep {
+      0% { transform: translate(-120%, 40%) rotate(-12deg) scaleX(0.6); opacity: 0; }
+      25% { opacity: 1; }
+      100% { transform: translate(120%, -35%) rotate(-12deg) scaleX(1.2); opacity: 0; }
+    }
+    .slash-beam {
+      animation: slashSweep 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes cutInPop {
+      0% { transform: scale(2.1) skewX(-12deg); opacity: 0; }
+      22% { transform: scale(0.96) skewX(-12deg); opacity: 1; }
+      82% { transform: scale(1.02) skewX(-12deg); opacity: 1; }
+      100% { transform: scale(0.85) skewX(-12deg); opacity: 0; }
+    }
+    .cut-in-anim {
+      animation: cutInPop 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .lens-cursor { cursor: crosshair; }
+
+    .toast-noir {
+      transform: translate(-50%, -180%);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .toast-noir.show {
+      transform: translate(-50%, 0);
+      opacity: 1;
     }
   </style>
 </head>
-<body>
-  <div class="app-shell">
-    <!-- Top Header & Scoreboard -->
-    <header class="topbar">
-      <div class="brand">
-        <div class="brand-badge">🏮</div>
-        <div>
-          <h1>Kéo Co Đèn Lồng &amp; Trống Hội</h1>
-          <small>Lễ Hội Dân Gian Việt Nam • Best of 3 (Phím A &amp; L)</small>
-        </div>
-      </div>
-
-      <div class="scoreboard">
-        <div class="team-pill left">
-          <span id="hud-name-left">Đội Tre Xanh</span>
-          <span id="hud-score-left" class="score-num">0</span>
-        </div>
-        <div id="hud-round" class="round-tag">Hiệp 1 / 3</div>
-        <div class="team-pill right">
-          <span id="hud-score-right" class="score-num">0</span>
-          <span id="hud-name-right">Đội Sen Hồng</span>
-        </div>
-      </div>
-    </header>
-
-    <!-- Action Toolbar -->
-    <div class="toolbar">
-      <div class="btn-group">
-        <button id="btn-restart" class="ui-btn" type="button">🔄 Chơi lại (R / Space)</button>
-        <button id="btn-rename" class="ui-btn" type="button">✏️ Đổi tên 2 đội</button>
-      </div>
-      <div class="btn-group">
-        <button id="btn-sound" class="ui-btn" type="button">🔊 Âm thanh: BẬT</button>
-      </div>
-    </div>
-
-    <!-- Main Village Stage Canvas -->
-    <div class="stage-wrap">
-      <canvas id="stage" width="1280" height="720"></canvas>
-    </div>
-
-    <!-- Touch / Click Controls -->
-    <div class="controls-row">
-      <button id="btn-left" class="pad-btn left" type="button">
-        <span class="key-cap">A</span>
-        <span id="pad-name-left">Đội Tre Xanh</span>
-      </button>
-
-      <div class="center-hint">
-        <strong>Giữ nhịp đều!</strong>
-        <span>Combo tăng lực kéo</span>
-      </div>
-
-      <button id="btn-right" class="pad-btn right" type="button">
-        <span id="pad-name-right">Đội Sen Hồng</span>
-        <span class="key-cap">L</span>
-      </button>
+<body id="appRoot" class="relative min-h-screen flex flex-col">
+  <!-- Dramatic Cut-In Overlay -->
+  <div id="cutInOverlay" class="fixed inset-0 z-50 hidden pointer-events-none items-center justify-center bg-slate-950/80 overflow-hidden">
+    <div class="slash-beam absolute w-[150%] h-4 bg-gradient-to-r from-transparent via-[#38bdf8] to-white shadow-[0_0_36px_#38bdf8]"></div>
+    <div id="cutInBox" class="cut-in-anim relative px-8 sm:px-14 py-5 bg-gradient-to-r from-[#991b1b] via-[#ef4444] to-[#facc15] border-4 border-[#03060d] shadow-[10px_10px_0_#03060d] text-center">
+      <div id="cutInSub" class="font-comic text-xs sm:text-sm tracking-[0.26em] uppercase font-bold text-[#03060d]"></div>
+      <div id="cutInTitle" class="font-comic italic text-3xl sm:text-6xl font-bold text-white drop-shadow-[4px_4px_0_#03060d]"></div>
     </div>
   </div>
 
-  <!-- Rename Teams Modal -->
-  <div id="rename-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rename-title">
-    <div class="modal-card">
-      <h2 id="rename-title">Đổi tên 2 đội kéo co</h2>
-      <div class="field">
-        <label for="input-name-left">Người chơi 1 (Bên trái — Phím A)</label>
-        <input id="input-name-left" type="text" maxlength="18" placeholder="Đội Tre Xanh" />
+  <!-- Toast Banner -->
+  <div id="toastBox" class="toast-noir fixed top-4 left-1/2 z-50 px-5 py-2.5 bg-[#03060d] text-[#facc15] border-2 border-[#38bdf8] rounded-lg font-bold text-sm shadow-[5px_5px_0_#03060d] flex items-center gap-2">
+    <span id="toastIcon">🔎</span>
+    <span id="toastText"></span>
+  </div>
+
+  <!-- Header Bar with 3-Language Switcher (VI | 繁中 | EN) -->
+  <header class="w-full max-w-7xl mx-auto px-3 sm:px-5 pt-4 pb-2">
+    <div class="comic-panel speedlines-bg px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="w-13 h-13 p-1 rounded-xl bg-[#070b14] border-2 border-[#38bdf8] shrink-0">
+          <svg viewBox="0 0 64 64" class="w-12 h-12" aria-label="Detective Emblem">
+            <rect width="64" height="64" rx="10" fill="#0f172a" />
+            <circle cx="32" cy="32" r="25" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="6 3" />
+            <path d="M16 34 L21 16 L28 24 L34 12 L40 24 L48 17 L47 35 C47 45 40 50 32 50 C24 50 16 45 16 34 Z" fill="#1e293b" stroke="#f8fafc" stroke-width="1.8" />
+            <rect x="20" y="30" width="10" height="7" rx="1.5" fill="rgba(56,189,248,0.32)" stroke="#f8fafc" stroke-width="1.6" />
+            <rect x="34" y="30" width="10" height="7" rx="1.5" fill="rgba(56,189,248,0.32)" stroke="#f8fafc" stroke-width="1.6" />
+            <line x1="30" y1="33.5" x2="34" y2="33.5" stroke="#f8fafc" stroke-width="1.8" />
+            <polygon points="32,48 23,44 23,53" fill="#ef4444" stroke="#03060d" stroke-width="1.4" />
+            <polygon points="32,48 41,44 41,53" fill="#ef4444" stroke="#03060d" stroke-width="1.4" />
+            <circle cx="32" cy="48.5" r="3" fill="#facc15" stroke="#03060d" stroke-width="1.2" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 id="appTitle" class="font-comic text-lg sm:text-2xl font-bold tracking-wide text-white uppercase"></h1>
+            <span id="appTagline" class="px-2.5 py-0.5 bg-[#ef4444] text-white border border-[#03060d] text-[11px] font-extrabold uppercase tracking-wider"></span>
+          </div>
+          <p id="appSubtitle" class="text-xs text-slate-300"></p>
+        </div>
       </div>
-      <div class="field">
-        <label for="input-name-right">Người chơi 2 (Bên phải — Phím L)</label>
-        <input id="input-name-right" type="text" maxlength="18" placeholder="Đội Sen Hồng" />
+
+      <!-- Language Switcher + Shields + Case Archive + SFX -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <div class="flex rounded-lg bg-[#070b14] p-0.5 border border-slate-600 text-xs font-extrabold" role="group" aria-label="Language Switcher">
+          <button data-lang="vi" class="lang-btn px-2.5 py-1 rounded bg-[#38bdf8] text-[#03060d]">VI</button>
+          <button data-lang="zh" class="lang-btn px-2.5 py-1 rounded text-slate-300 hover:text-white">繁中</button>
+          <button data-lang="en" class="lang-btn px-2.5 py-1 rounded text-slate-300 hover:text-white">EN</button>
+        </div>
+        <div class="px-3 py-1.5 bg-[#070b14] border-2 border-slate-700 rounded-lg text-center">
+          <div id="shieldLabel" class="text-[10px] uppercase text-slate-400 font-bold"></div>
+          <div id="shieldsDisplay" class="text-sm leading-tight">🛡️🛡️🛡️</div>
+        </div>
+        <div class="px-3 py-1.5 bg-[#070b14] border-2 border-slate-700 rounded-lg text-center">
+          <div id="progressLabel" class="text-[10px] uppercase text-slate-400 font-bold"></div>
+          <div id="progressDisplay" class="font-comic text-sm font-bold text-[#facc15]">0/3</div>
+        </div>
+        <button id="archiveBtn" type="button" class="noir-btn px-3 py-2 rounded-lg bg-[#192540] text-[#facc15] text-xs font-extrabold"></button>
+        <button id="rankBtn" type="button" class="noir-btn px-3 py-2 rounded-lg bg-[#192540] text-[#38bdf8] text-xs font-extrabold"></button>
+        <button id="soundBtn" type="button" class="noir-btn px-3 py-2 rounded-lg bg-[#070b14] text-white text-xs font-extrabold">🔊 SFX</button>
       </div>
-      <div class="modal-actions">
-        <button id="btn-cancel-rename" class="ui-btn" type="button">Hủy</button>
-        <button id="btn-save-rename" class="ui-btn" type="button" style="background:#c98a1c;color:#1b0d14;">Lưu tên</button>
+    </div>
+  </header>
+
+  <!-- Case Select Hub & Phase Bar -->
+  <section class="w-full max-w-7xl mx-auto px-3 sm:px-5 py-2">
+    <div class="comic-panel px-4 py-3 flex flex-col gap-3">
+      <div id="caseDossierGrid" class="grid grid-cols-1 md:grid-cols-3 gap-2.5"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-700/70">
+        <div id="pinnedBadge" class="text-xs font-bold text-amber-300"></div>
+        <div class="flex flex-wrap items-center gap-1.5 bg-[#070b14] p-1 rounded-lg border border-slate-700">
+          <button data-phase="investigate" class="phase-btn px-3 py-1.5 rounded text-xs font-extrabold bg-[#38bdf8] text-[#03060d]"></button>
+          <button data-phase="confront" class="phase-btn px-3 py-1.5 rounded text-xs font-extrabold text-slate-300 hover:text-white"></button>
+          <button data-phase="deduce" class="phase-btn px-3 py-1.5 rounded text-xs font-extrabold text-slate-300 hover:text-white"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Workspace -->
+  <main class="w-full max-w-7xl mx-auto px-3 sm:px-5 py-2 pb-8 flex-1 flex flex-col gap-4">
+    <!-- Case Brief -->
+    <div class="comic-panel halftone-overlay p-4 sm:p-5">
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <span id="caseCodeBadge" class="px-2.5 py-0.5 bg-[#facc15] text-[#03060d] font-comic text-xs font-bold border border-[#03060d]"></span>
+            <span id="caseSolvedTag" class="px-2.5 py-0.5 bg-slate-800 text-slate-300 text-xs font-bold border border-slate-600"></span>
+            <span id="caseStarsTag" class="text-xs font-bold text-amber-300"></span>
+          </div>
+          <h2 id="caseTitle" class="font-comic text-xl sm:text-2xl font-bold text-white mt-1.5"></h2>
+          <p id="caseBrief" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed max-w-4xl"></p>
+        </div>
+        <button id="hintBtn" type="button" class="noir-btn px-3.5 py-2 rounded-lg bg-[#facc15] text-[#03060d] text-xs font-extrabold shrink-0"></button>
+      </div>
+      <div id="hintBanner" class="hidden mt-3 px-3.5 py-2.5 rounded-lg bg-[#070b14]/90 border-l-4 border-[#facc15] text-xs text-amber-200 font-semibold"></div>
+    </div>
+
+    <!-- PHASE 1: Crime Scene Canvas + 3D Flippable/Pinnable Clue Cards -->
+    <div id="phaseInvestigate" class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-7 comic-panel p-3.5 sm:p-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <h3 id="sceneHeading" class="font-comic text-base sm:text-lg font-bold text-[#38bdf8]"></h3>
+          <div class="flex items-center gap-2">
+            <button id="uvToggleBtn" type="button" class="noir-btn px-2.5 py-1 rounded text-xs font-extrabold bg-[#192540] text-purple-200"></button>
+            <span id="foundCountBadge" class="text-xs font-extrabold text-[#facc15]"></span>
+          </div>
+        </div>
+        <div class="relative rounded-xl overflow-hidden border-2 border-[#03060d] bg-[#060a14]">
+          <canvas id="sceneCanvas" width="760" height="420" class="w-full h-auto block lens-cursor"></canvas>
+        </div>
+        <p id="inspectReadout" class="mt-2.5 text-xs text-slate-300 bg-[#070b14] px-3.5 py-2 rounded-lg border border-slate-700"></p>
+      </div>
+
+      <div class="lg:col-span-5 comic-panel p-4">
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="notebookHeading" class="font-comic text-base sm:text-lg font-bold text-white"></h3>
+          <button id="goConfrontBtn" type="button" class="noir-btn px-3 py-1.5 rounded-lg bg-[#ef4444] text-white text-xs font-extrabold"></button>
+        </div>
+        <div id="evidenceList" class="space-y-3 max-h-[460px] overflow-y-auto pr-1"></div>
+      </div>
+    </div>
+
+    <!-- PHASE 2: Testimony & Rebuttal -->
+    <div id="phaseConfront" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-7 comic-panel p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 id="confrontHeading" class="font-comic text-lg font-bold text-white"></h3>
+            <p id="confrontSub" class="text-xs text-slate-300"></p>
+          </div>
+          <span id="contradictionProgress" class="px-2.5 py-1 rounded bg-[#070b14] border border-[#38bdf8] text-xs font-extrabold text-[#38bdf8]"></span>
+        </div>
+
+        <div id="suspectPortraits" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mb-4"></div>
+        <div id="testimonyLines" class="space-y-2.5"></div>
+      </div>
+
+      <div class="lg:col-span-5 comic-panel p-4 sm:p-5">
+        <h3 id="rebuttalHeading" class="font-comic text-lg font-bold text-[#facc15] mb-1"></h3>
+        <p id="selectedLineHint" class="text-xs text-slate-300 mb-3"></p>
+        <div id="rebuttalEvidenceList" class="space-y-2 max-h-[420px] overflow-y-auto pr-1"></div>
+        <button id="goDeduceBtn" type="button" class="noir-btn mt-4 w-full py-3 rounded-lg bg-gradient-to-r from-[#38bdf8] to-[#facc15] text-[#03060d] font-comic font-bold text-sm uppercase"></button>
+      </div>
+    </div>
+
+    <!-- PHASE 3: Final Deduction (Culprit + Motive + Key Clue) -->
+    <div id="phaseDeduce" class="hidden comic-panel halftone-overlay speedlines-bg p-5 sm:p-6">
+      <h3 id="deduceHeading" class="font-comic text-xl sm:text-2xl font-bold text-[#facc15]"></h3>
+      <p id="deduceSub" class="text-xs sm:text-sm text-slate-300 mt-1"></p>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+        <div class="bg-[#070b14] p-4 rounded-xl border-2 border-slate-700">
+          <label for="finalCulpritSelect" id="culpritLabel" class="block text-xs font-extrabold uppercase text-[#38bdf8] mb-2"></label>
+          <select id="finalCulpritSelect" class="w-full px-3 py-2.5 rounded-lg bg-[#11192c] border-2 border-slate-600 text-white text-sm font-bold focus:outline-none focus:border-[#facc15]"></select>
+        </div>
+
+        <div class="bg-[#070b14] p-4 rounded-xl border-2 border-slate-700">
+          <label for="finalMotiveSelect" id="motiveLabel" class="block text-xs font-extrabold uppercase text-[#facc15] mb-2"></label>
+          <select id="finalMotiveSelect" class="w-full px-3 py-2.5 rounded-lg bg-[#11192c] border-2 border-slate-600 text-white text-sm font-bold focus:outline-none focus:border-[#38bdf8]"></select>
+        </div>
+
+        <div class="bg-[#070b14] p-4 rounded-xl border-2 border-slate-700">
+          <label for="finalTrickSelect" id="trickLabel" class="block text-xs font-extrabold uppercase text-pink-400 mb-2"></label>
+          <select id="finalTrickSelect" class="w-full px-3 py-2.5 rounded-lg bg-[#11192c] border-2 border-slate-600 text-white text-sm font-bold focus:outline-none focus:border-[#facc15]"></select>
+        </div>
+      </div>
+
+      <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <div id="deduceStatus" class="text-xs text-slate-300 font-semibold"></div>
+        <button id="submitDeductionBtn" type="button" class="noir-btn px-7 py-3.5 rounded-lg bg-gradient-to-r from-[#dc2626] via-[#ef4444] to-[#facc15] text-white font-comic text-base sm:text-lg font-bold uppercase"></button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Truth Reveal Modal -->
+  <div id="truthModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="comic-panel speedlines-bg max-w-2xl w-full p-6 border-4 border-[#facc15]">
+      <div class="flex items-center justify-between gap-2">
+        <span id="truthCaseClosedBadge" class="px-3 py-1 bg-[#ef4444] text-white font-comic text-xs font-bold uppercase"></span>
+        <span id="truthRankBadge" class="px-3 py-1 bg-[#facc15] text-[#03060d] font-comic text-xs font-bold"></span>
+      </div>
+      <h2 id="truthTitle" class="font-comic text-2xl sm:text-3xl font-bold text-white mt-3"></h2>
+      <p id="truthRecap" class="mt-3 text-sm text-slate-200 leading-relaxed bg-[#070b14] p-4 rounded-xl border border-slate-700"></p>
+      <div class="mt-5 flex flex-wrap gap-3">
+        <button id="nextCaseBtn" type="button" class="noir-btn flex-1 py-3 rounded-lg bg-[#38bdf8] text-[#03060d] font-comic font-bold uppercase"></button>
+        <button id="closeTruthBtn" type="button" class="noir-btn py-3 px-5 rounded-lg bg-[#192540] text-white font-bold text-sm"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Case Archive Modal -->
+  <div id="archiveModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="comic-panel max-w-xl w-full p-6">
+      <h2 id="archiveModalTitle" class="font-comic text-2xl font-bold text-[#facc15]"></h2>
+      <div id="archiveList" class="mt-4 space-y-2.5 text-xs"></div>
+      <div class="mt-5 flex justify-end">
+        <button id="closeArchiveBtn" type="button" class="noir-btn px-5 py-2 rounded-lg bg-[#38bdf8] text-[#03060d] font-bold text-xs"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rank & Save Modal -->
+  <div id="rankModal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="comic-panel max-w-md w-full p-6">
+      <h2 id="rankModalTitle" class="font-comic text-2xl font-bold text-[#facc15]"></h2>
+      <p id="currentRankText" class="text-lg font-extrabold text-white mt-2"></p>
+      <div id="saveSummaryList" class="mt-3 space-y-2 text-xs"></div>
+      <div class="mt-4 flex gap-2">
+        <button id="clearSaveBtn" type="button" class="noir-btn px-3 py-2 rounded-lg bg-rose-700 text-white text-xs font-bold"></button>
+        <button id="closeRankBtn" type="button" class="noir-btn flex-1 py-2 rounded-lg bg-[#38bdf8] text-[#03060d] font-bold text-xs"></button>
       </div>
     </div>
   </div>
 
   <script>
     (() => {
-      // =====================================================================
-      // 1. WEB AUDIO API SYNTHESIZER (Trống cái, pháo hoa, kèn hội, thắng)
-      // =====================================================================
-      class FestivalAudio {
-        constructor() {
-          this.ctx = null;
-          this.enabled = true;
-        }
+      'use strict';
 
-        ensure() {
-          if (!this.enabled) return null;
-          if (!this.ctx) {
-            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-            if (!AudioCtx) return null;
-            this.ctx = new AudioCtx();
-          }
-          if (this.ctx.state === 'suspended') {
-            this.ctx.resume().catch(() => {});
-          }
-          return this.ctx;
-        }
-
-        toggle() {
-          this.enabled = !this.enabled;
-          return this.enabled;
-        }
-
-        // Tiếng trống cái trầm vang khi kéo hoặc đếm ngược
-        drum(pitch = 115, volume = 0.28, decay = 0.26) {
-          const ctx = this.ensure();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(pitch * 1.45, now);
-          osc.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + decay);
-
-          gain.gain.setValueAtTime(volume, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + decay);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + decay);
-        }
-
-        // Tiếng gõ tang trống nhỏ khi đạt combo cao
-        woodblock(combo = 1) {
-          const ctx = this.ensure();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
-          osc.type = 'triangle';
-          const freq = 340 + Math.min(combo, 12) * 35;
-          osc.frequency.setValueAtTime(freq, now);
-          osc.frequency.exponentialRampToValueAtTime(freq * 0.7, now + 0.07);
-
-          gain.gain.setValueAtTime(0.11, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
-
-          osc.connect(gain);
-          gain.connect(ctx.destination);
-          osc.start(now);
-          osc.stop(now + 0.08);
-        }
-
-        // Tiếng pháo hoa nổ lách tách bằng noise buffer
-        firework() {
-          const ctx = this.ensure();
-          if (!ctx) return;
-          const now = ctx.currentTime;
-          const duration = 0.45;
-          const bufferSize = Math.floor(ctx.sampleRate * duration);
-          const buffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-          const data = buffer.getChannelData(0);
-          for (let i = 0; i < bufferSize; i++) {
-            data[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / bufferSize, 1.8);
-          }
-
-          const noise = ctx.createBufferSource();
-          noise.buffer = buffer;
-
-          const filter = ctx.createBiquadFilter();
-          filter.type = 'bandpass';
-          filter.frequency.setValueAtTime(900 + Math.random() * 1400, now);
-          filter.Q.value = 0.8;
-
-          const gain = ctx.createGain();
-          gain.gain.setValueAtTime(0.24, now);
-          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
-
-          noise.connect(filter);
-          filter.connect(gain);
-          gain.connect(ctx.destination);
-          noise.start(now);
-        }
-
-        // Nhạc hiệu chiến thắng hiệp / trận (ngũ cung tươi vui)
-        fanfare(finalWin = false) {
-          const ctx = this.ensure();
-          if (!ctx) return;
-          const notes = finalWin
-            ? [523.25, 659.25, 783.99, 1046.5, 1318.5]
-            : [523.25, 659.25, 783.99];
-          notes.forEach((freq, idx) => {
-            const now = ctx.currentTime + idx * 0.11;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.14, now);
-            gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.36);
-          });
-        }
-      }
-
-      const audio = new FestivalAudio();
-
-      // =====================================================================
-      // 2. GAME STATE & CONFIGURATION
-      // =====================================================================
-      const W = 1280;
-      const H = 720;
-      const WIN_THRESHOLD = 100; // |ropePos| >= 100 thắng hiệp
-
-      const state = {
-        teams: {
-          left: { name: 'Đội Tre Xanh', score: 0, combo: 0, lastTap: 0, recoil: 0, pullAnim: 0 },
-          right: { name: 'Đội Sen Hồng', score: 0, combo: 0, lastTap: 0, recoil: 0, pullAnim: 0 }
+      /* =====================================================================
+         1. 3-LANGUAGE UI DICTIONARY (VI / ZH-TW / EN)
+         ===================================================================== */
+      const I18N = {
+        vi: {
+          title: 'Thám Tử Lừng Danh',
+          tagline: 'Chân Tướng Chỉ Có Một',
+          subtitle: 'Quét UV hiện trường · Lật thẻ 3D · Phản bác lời khai · Chỉ điểm hung thủ',
+          shield: 'Uy tín',
+          progress: 'Hồ sơ',
+          archiveBtn: '📁 Kho án',
+          rankBtn: '🏅 Cấp bậc',
+          sfxOn: '🔊 SFX',
+          sfxOff: '🔇 Tắt',
+          solvedTag: 'Đã phá án',
+          unsolvedTag: 'Đang điều tra',
+          hintBtn: '💡 Gợi ý (-1★)',
+          phaseInvestigate: '1. Hiện Trường & Chứng Cứ',
+          phaseConfront: '2. Đối Chất & Phản Bác',
+          phaseDeduce: '3. Chỉ Điểm Cuối',
+          sceneHeading: '🔬 Sơ Đồ Hiện Trường (Bấm vào điểm nghi vấn)',
+          uvNormal: '🔦 Đèn Pin',
+          uvActive: '🟣 Quét UV',
+          foundFmt: (a, b) => `${a}/${b} Chứng cứ`,
+          sceneDefaultReadout: 'Di chuyển kính lúp quét hiện trường. Bật Quét UV để lộ mực ẩn & vân dấu!',
+          notebookHeading: '📓 Sổ Tay Chứng Cứ 3D',
+          noEvidence: 'Chưa có chứng cứ nào. Bấm vào các vòng quét sáng trên sơ đồ hiện trường.',
+          flipBtn: 'Lật 3D',
+          pinBtn: 'Ghim',
+          pinnedTag: 'ĐÃ GHIM',
+          pinnedStatus: (label) => `📌 Chứng cứ đang ghim: ${label}`,
+          noPinnedStatus: '📌 Chưa ghim chứng cứ nào (bạn vẫn có thể chọn trực tiếp khi phản bác)',
+          goConfront: 'Sang Phản Bác →',
+          confrontHeading: '🎭 Đối Chất Lời Khai Nghi Phạm',
+          confrontSub: 'Chọn nghi phạm, chọn câu khai mâu thuẫn rồi trình chứng cứ phản bác.',
+          brokenFmt: (a, b) => `Bẻ gãy: ${a}/${b}`,
+          exposedTag: 'Bị lật tẩy!',
+          brokenLineTag: 'ĐÃ BẺ GÃY',
+          selectLineTag: 'Chọn câu khai',
+          rebuttalHeading: '⚡ Trình Chứng Cứ Phản Bác',
+          noLineSelected: 'Hãy bấm chọn một câu lời khai ở bên trái trước.',
+          aimingLine: (txt) => `Đang nhắm vào: ${txt}`,
+          presentBtn: 'TRÌNH',
+          goDeduce: '⚖️ Bước Vào Chỉ Điểm Cuối →',
+          deduceHeading: '⚖️ Phán Quyết Cuối Cùng',
+          deduceSub: 'Xác định đủ Hung thủ, Động cơ và Thủ pháp để khép lại hồ sơ.',
+          culpritLabel: '1. Hung thủ thực sự',
+          motiveLabel: '2. Động cơ gây án',
+          trickLabel: '3. Thủ pháp / Chân tướng',
+          selectPlaceholder: '-- Chọn --',
+          deduceHint: 'Gợi ý: Bẻ gãy đủ mâu thuẫn ở Giai đoạn 2 để đạt 3 sao.',
+          submitDeduction: '🎯 Chân Tướng Chỉ Có Một!',
+          caseClosed: 'Hồ Sơ Khép Lại',
+          nextCase: 'Chuyển Vụ Án Tiếp Theo →',
+          closeBtn: 'Đóng',
+          archiveTitle: '📁 Kho Lưu Trữ Hồ Sơ',
+          rankTitle: '🏅 Cấp Bậc Thám Tử',
+          clearSave: 'Xóa lưu',
+          ranks: ['Thám Tử Học Sinh', 'Danh Thám Kudo', 'Truyền Kỳ Án Mạng'],
+          cutObjectionTitle: 'PHẢN BÁC!',
+          cutObjectionSub: 'MÂU THUẪN ĐÃ BỊ BẺ GÃY',
+          cutTruthTitle: 'CHÂN TƯỚNG CHỈ CÓ MỘT!',
+          cutTruthSub: 'SỰ THẬT ĐÃ ĐƯỢC PHƠI BÀY',
+          toastNeedLine: 'Hãy chọn một câu lời khai trước!',
+          toastWrongRebuttal: 'Chứng cứ chưa bẻ gãy câu này (-1 Uy tín)!',
+          toastRightRebuttal: 'Phản bác chính xác! Lời khai sụp đổ!',
+          toastNeedDeduction: 'Chọn đủ Hung thủ, Động cơ và Thủ pháp!',
+          toastWrongDeduction: 'Suy luận chưa khớp (-1 Uy tín)!',
+          toastCleared: 'Đã xóa dữ liệu lưu.'
         },
-        round: 1,
-        maxRounds: 3,
-        phase: 'countdown', // 'countdown' | 'playing' | 'round_over' | 'match_over'
-        countdownTimer: 3.3, // 3 - 2 - 1 - KÉO!
-        lastCountdownInt: 4,
-        roundBannerTimer: 0,
-        lastRoundWinner: null, // 'left' | 'right' | null
-        matchWinner: null, // 'left' | 'right' | null
-        ropePos: 0, // -100 (trái thắng) .. +100 (phải thắng)
-        ropeVel: 0,
-        lastSide: 0, // -1 trái, 0 giữa, +1 phải
-        shake: 0,
-        flashTimer: 0,
-        time: 0,
-        dust: [],
-        sparks: [],
-        fireworks: []
+        zh: {
+          title: '名偵探實錄',
+          tagline: '真相永遠只有一個',
+          subtitle: '紫外線鑑識 · 3D線索卡 · 證詞反駁 · 最終指認',
+          shield: '信譽',
+          progress: '卷宗',
+          archiveBtn: '📁 案件庫',
+          rankBtn: '🏅 偵探階級',
+          sfxOn: '🔊 音效',
+          sfxOff: '🔇 靜音',
+          solvedTag: '已偵破',
+          unsolvedTag: '調查中',
+          hintBtn: '💡 推理提示 (-1★)',
+          phaseInvestigate: '1. 現場與證物',
+          phaseConfront: '2. 證詞反駁',
+          phaseDeduce: '3. 最終指認',
+          sceneHeading: '🔬 案發現場平面圖（點擊可疑光圈）',
+          uvNormal: '🔦 手電筒',
+          uvActive: '🟣 紫外光',
+          foundFmt: (a, b) => `${a}/${b} 證物`,
+          sceneDefaultReadout: '移動放大鏡掃描現場，切換紫外光可顯現隱藏筆跡與痕跡。',
+          notebookHeading: '📓 3D 證物筆記本',
+          noEvidence: '尚未蒐集證物，請點擊現場光圈進行鑑識。',
+          flipBtn: '翻面',
+          pinBtn: '釘選',
+          pinnedTag: '已釘選',
+          pinnedStatus: (label) => `📌 已釘選證物：${label}`,
+          noPinnedStatus: '📌 尚未釘選證物（反駁時仍可直接出示）',
+          goConfront: '前往反駁 →',
+          confrontHeading: '🎭 嫌疑人證詞對質',
+          confrontSub: '選擇嫌疑人與矛盾證言，再於右側出示關鍵證物。',
+          brokenFmt: (a, b) => `擊破：${a}/${b}`,
+          exposedTag: '破綻現形！',
+          brokenLineTag: '已擊破',
+          selectLineTag: '點選反駁',
+          rebuttalHeading: '⚡ 出示反駁證物',
+          noLineSelected: '請先點選左側的一句嫌疑人證詞。',
+          aimingLine: (txt) => `鎖定證詞：${txt}`,
+          presentBtn: '出示',
+          goDeduce: '⚖️ 前往最終指認 →',
+          deduceHeading: '⚖️ 最終推理指認',
+          deduceSub: '同時選出真兇、動機與犯案手法以結案。',
+          culpritLabel: '1. 真正兇手',
+          motiveLabel: '2. 犯案動機',
+          trickLabel: '3. 詭計／手法',
+          selectPlaceholder: '-- 請選擇 --',
+          deduceHint: '提示：先擊破矛盾再指認，更容易拿下三星評價。',
+          submitDeduction: '🎯 真相永遠只有一個！',
+          caseClosed: '卷宗封存',
+          nextCase: '前往下一樁案件 →',
+          closeBtn: '關閉',
+          archiveTitle: '📁 偵探案件檔案庫',
+          rankTitle: '🏅 偵探階級評定',
+          clearSave: '清除存檔',
+          ranks: ['高中生偵探', '名偵探工藤', '傳奇推理大師'],
+          cutObjectionTitle: '異議成立！',
+          cutObjectionSub: '證詞矛盾已被擊破',
+          cutTruthTitle: '真相只有一個！',
+          cutTruthSub: '完美還原事件全貌',
+          toastNeedLine: '請先選擇一句證詞！',
+          toastWrongRebuttal: '此證物無法擊破該句（-1 信譽）！',
+          toastRightRebuttal: '反駁成功！嫌疑人陷入慌亂！',
+          toastNeedDeduction: '請完整選擇兇手、動機與手法！',
+          toastWrongDeduction: '推理有誤（-1 信譽）！',
+          toastCleared: '已清除本機存檔。'
+        },
+        en: {
+          title: 'Case Closed Noir',
+          tagline: 'Truth Is Always One',
+          subtitle: 'UV Forensics · 3D Clue Cards · Testimony Rebuttal · Final Deduction',
+          shield: 'Shields',
+          progress: 'Cases',
+          archiveBtn: '📁 Archive',
+          rankBtn: '🏅 Rank',
+          sfxOn: '🔊 SFX',
+          sfxOff: '🔇 Mute',
+          solvedTag: 'Solved',
+          unsolvedTag: 'Active',
+          hintBtn: '💡 Hint (-1★)',
+          phaseInvestigate: '1. Crime Scene & Clues',
+          phaseConfront: '2. Rebuttal',
+          phaseDeduce: '3. Final Deduction',
+          sceneHeading: '🔬 Crime Scene Blueprint (Click glowing hotspots)',
+          uvNormal: '🔦 Torch',
+          uvActive: '🟣 UV Scan',
+          foundFmt: (a, b) => `${a}/${b} Clues`,
+          sceneDefaultReadout: 'Sweep the lens across the scene. Toggle UV Scan to reveal hidden traces.',
+          notebookHeading: '📓 3D Evidence Notebook',
+          noEvidence: 'No clues collected yet. Click glowing rings on the blueprint.',
+          flipBtn: 'Flip 3D',
+          pinBtn: 'Pin',
+          pinnedTag: 'PINNED',
+          pinnedStatus: (label) => `📌 Pinned clue: ${label}`,
+          noPinnedStatus: '📌 No clue pinned (you can still present any clue during rebuttal)',
+          goConfront: 'To Rebuttal →',
+          confrontHeading: '🎭 Suspect Testimony Confrontation',
+          confrontSub: 'Pick a suspect, click a contradictory line, then present matching evidence.',
+          brokenFmt: (a, b) => `Broken: ${a}/${b}`,
+          exposedTag: 'Cornered!',
+          brokenLineTag: 'BROKEN',
+          selectLineTag: 'Select line',
+          rebuttalHeading: '⚡ Present Evidence',
+          noLineSelected: 'Select a testimony statement on the left first.',
+          aimingLine: (txt) => `Targeting: ${txt}`,
+          presentBtn: 'PRESENT',
+          goDeduce: '⚖️ Proceed to Final Deduction →',
+          deduceHeading: '⚖️ Final Deduction Board',
+          deduceSub: 'Lock in the Culprit, Motive, and Trick to close the case.',
+          culpritLabel: '1. True Culprit',
+          motiveLabel: '2. Motive',
+          trickLabel: '3. Trick / Method',
+          selectPlaceholder: '-- Select --',
+          deduceHint: 'Tip: Break all contradictions before accusing for 3 stars.',
+          submitDeduction: '🎯 The Truth Is Always One!',
+          caseClosed: 'Case Closed',
+          nextCase: 'Next Case File →',
+          closeBtn: 'Close',
+          archiveTitle: '📁 Case Archive',
+          rankTitle: '🏅 Detective Rank',
+          clearSave: 'Reset Save',
+          ranks: ['Junior Sleuth', 'Ace Detective', 'Master of Deduction'],
+          cutObjectionTitle: 'OBJECTION!',
+          cutObjectionSub: 'CONTRADICTION SHATTERED',
+          cutTruthTitle: 'TRUTH IS ALWAYS ONE!',
+          cutTruthSub: 'THE FULL PICTURE REVEALED',
+          toastNeedLine: 'Select a testimony line first!',
+          toastWrongRebuttal: 'That clue does not refute this line (-1 Shield)!',
+          toastRightRebuttal: 'Direct hit! Testimony shattered!',
+          toastNeedDeduction: 'Choose Culprit, Motive, and Trick!',
+          toastWrongDeduction: 'Deduction mismatch (-1 Shield)!',
+          toastCleared: 'Saved progress cleared.'
+        }
       };
 
-      // DOM refs
-      const canvas = document.getElementById('stage');
-      const ctx = canvas.getContext('2d');
-      const hudLeftName = document.getElementById('hud-name-left');
-      const hudRightName = document.getElementById('hud-name-right');
-      const hudLeftScore = document.getElementById('hud-score-left');
-      const hudRightScore = document.getElementById('hud-score-right');
-      const hudRound = document.getElementById('hud-round');
-      const padLeftName = document.getElementById('pad-name-left');
-      const padRightName = document.getElementById('pad-name-right');
-      const btnLeft = document.getElementById('btn-left');
-      const btnRight = document.getElementById('btn-right');
-      const btnSound = document.getElementById('btn-sound');
-      const modal = document.getElementById('rename-modal');
-      const inputLeft = document.getElementById('input-name-left');
-      const inputRight = document.getElementById('input-name-right');
-
-      function syncHUD() {
-        hudLeftName.textContent = state.teams.left.name;
-        hudRightName.textContent = state.teams.right.name;
-        padLeftName.textContent = state.teams.left.name;
-        padRightName.textContent = state.teams.right.name;
-        hudLeftScore.textContent = state.teams.left.score;
-        hudRightScore.textContent = state.teams.right.score;
-        hudRound.textContent = state.phase === 'match_over'
-          ? 'Kết thúc'
-          : `Hiệp ${state.round} / ${state.maxRounds}`;
-      }
-
-      function startCountdown(resetMatch = false) {
-        if (resetMatch) {
-          state.teams.left.score = 0;
-          state.teams.right.score = 0;
-          state.round = 1;
-          state.matchWinner = null;
-          state.fireworks = [];
+      /* =====================================================================
+         2. THREE COMPLETE CASES (LOCALIZED IN VI / ZH-TW / EN)
+         ===================================================================== */
+      const CASES = [
+        {
+          id: 'rooftop',
+          code: 'CASE 01',
+          difficulty: '★★☆',
+          sceneTheme: 'rooftop',
+          uvNote: { vi: 'UV: Vết mực huỳnh quang trên tay vịn trỏ về chốt cửa.', zh: '紫外光：欄杆殘留螢光墨跡，指向門栓。', en: 'UV: Fluorescent residue on railing points to latch.' },
+          title: { vi: 'Án Mạng Phòng Kín Trên Tầng Thượng', zh: '頂樓密室懸案', en: 'Locked-Room Murder on the Rooftop' },
+          brief: {
+            vi: 'Đêm dạ tiệc tại phòng kính tầng thượng, nạn nhân gục cạnh ly vang. Chốt trong gài chặt, nhưng quỹ đạo kính vỡ và sợi cước hé lộ màn kịch đánh tráo.',
+            zh: '頂樓玻璃宴會廳發生命案，門栓緊閉，但碎玻璃彈道與釣魚線揭開了密室詭計。',
+            en: 'A guest collapses in a glass rooftop room. The latch is locked inside, yet glass trajectories and fine line hint at staging.'
+          },
+          hints: {
+            vi: ['Thu thập đủ 5 điểm sáng & bật Quét UV.', 'Đối chiếu lời khai của Akai về chốt cửa với sợi chỉ cước.'],
+            zh: ['蒐集全部5處光圈並開啟紫外光。', '將阿海關於門栓的證詞與釣魚線證物比對。'],
+            en: ['Collect all 5 hotspots and toggle UV Scan.', 'Compare Akai’s latch claim against the fishing line.']
+          },
+          evidence: [
+            { id: 'e1-latch', icon: '🔒', time: '21:20', uv: true,
+              label: { vi: 'Chốt cửa sổ có sợi cước', zh: '窗栓殘留釣魚線', en: 'Latch with Fishing Line' },
+              detail: { vi: 'Rãnh chốt dính sợi cước mảnh — từng bị kéo sập từ ngoài.', zh: '門栓凹槽卡著細釣魚線，曾從外部拉合。', en: 'Microscopic line in the latch groove proves external relocking.' } },
+            { id: 'e1-glass', icon: '🍷', time: '21:12', uv: false,
+              label: { vi: 'Mảnh kính văng ngược', zh: '反向飛濺碎玻璃', en: 'Reversed Glass Scatter' },
+              detail: { vi: 'Mảnh pha lê văng xa 2,2m về phía cửa sổ.', zh: '酒杯碎片飛向窗邊達2.2公尺。', en: 'Shards sprayed 2.2m toward the balcony window.' } },
+            { id: 'e1-watch', icon: '⌚', time: '21:05', uv: true,
+              label: { vi: 'Đồng hồ dừng 21:05', zh: '懷錶停在21:05', en: 'Watch Stopped at 21:05' },
+              detail: { vi: 'Kính đồng hồ xước ngang trùng khớp cạnh ban công.', zh: '錶面刮痕與陽台欄杆邊緣吻合。', en: 'Scratches match the balcony railing edge.' } },
+            { id: 'e1-cup', icon: '🍵', time: '21:00', uv: false,
+              label: { vi: 'Tách trà bạc hà nguội', zh: '冷卻薄荷茶杯', en: 'Cold Mint Tea Cup' },
+              detail: { vi: 'Cặn trà chỉ có ở phòng VIP.', zh: '茶渣僅見於貴賓休息室。', en: 'Leaves match only the VIP lounge blend.' } },
+            { id: 'e1-note', icon: '📄', time: '20:55', uv: true,
+              label: { vi: 'Vé kỹ thuật bị xé', zh: '撕毀的技術通行證', en: 'Torn Tech Pass' },
+              detail: { vi: 'Ghi nhận giờ ra vào khu kỹ thuật lúc 21:02.', zh: '記錄21:02進出技術層。', en: 'Logs entry to the tech shaft at 21:02.' } }
+          ],
+          suspects: [
+            { id: 'akai', name: { vi: 'Akai (Luật sư)', zh: '阿海（律師）', en: 'Akai (Counsel)' }, role: { vi: 'Cố vấn pháp lý', zh: '法律顧問', en: 'Legal Advisor' }, hair: '#1e293b', outfit: '#334155', acc: 'glasses',
+              lines: [
+                { id: 'l1-a1', contradiction: null, text: { vi: '“Tôi ở sảnh dưới từ 20h45.”', zh: '「我20:45就在一樓大廳。」', en: '“I was downstairs since 20:45.”' } },
+                { id: 'l1-a2', contradiction: 'e1-latch', text: { vi: '“Chốt cửa gài kín, không thể dùng dây cước từ ngoài.”', zh: '「門栓緊閉，不可能用線從外勾上。」', en: '“The latch was sealed; no line could pull it shut.”' } }
+              ] },
+            { id: 'mina', name: { vi: 'Mina (Ca sĩ)', zh: '美奈（歌手）', en: 'Mina (Singer)' }, role: { vi: 'Khách mời', zh: '特邀嘉賓', en: 'Guest Star' }, hair: '#f59e0b', outfit: '#be123c', acc: 'earring',
+              lines: [{ id: 'l1-m1', contradiction: null, text: { vi: '“Tôi chỉ nhấp môi rồi nghe điện thoại.”', zh: '「我只喝一口就去接電話了。」', en: '“I barely sipped before taking a call.”' } }] },
+            { id: 'hai', name: { vi: 'Hải (Quản lý)', zh: '阿海姆（場控）', en: 'Hai (Manager)' }, role: { vi: 'Điều phối', zh: '活動統籌', en: 'Coordinator' }, hair: '#0f172a', outfit: '#1d4ed8', acc: 'tie',
+              lines: [{ id: 'l1-h1', contradiction: null, text: { vi: '“Tôi mang trà lên lúc 21h00.”', zh: '「我21:00送茶上來時人還好好的。」', en: '“I brought tea up at 21:00.”' } }] },
+            { id: 'lan', name: { vi: 'Lan (Phóng viên)', zh: '阿嵐（記者）', en: 'Lan (Reporter)' }, role: { vi: 'Nhà báo', zh: '自由撰稿', en: 'Press' }, hair: '#7c3aed', outfit: '#4c1d95', acc: 'scarf',
+              lines: [{ id: 'l1-l1', contradiction: null, text: { vi: '“Tôi nghe tiếng kính vỡ lúc 21h12.”', zh: '「我21:12在樓梯間聽見碎裂聲。」', en: '“I heard glass break at 21:12.”' } }] }
+          ],
+          motives: [
+            { id: 'm1-blackmail', label: { vi: 'Che giấu hồ sơ tống tiền trong két', zh: '掩蓋保險箱勒索文件', en: 'Conceal extortion ledger' } },
+            { id: 'm1-jealousy', label: { vi: 'Tranh chấp bản quyền ca khúc', zh: '歌曲版權糾紛', en: 'Song rights dispute' } }
+          ],
+          tricks: [
+            { id: 't1-wire', label: { vi: 'Dùng dây cước kéo sập chốt cửa sổ tạo phòng kín', zh: '以釣魚線從外拉合窗栓偽造密室', en: 'Pull latch shut externally with fishing line' } },
+            { id: 't1-swap', label: { vi: 'Đánh tráo ly vang từ đầu buổi tiệc', zh: '開場便調包酒杯', en: 'Swapped glasses before toast' } }
+          ],
+          culpritId: 'akai', motiveId: 'm1-blackmail', trickId: 't1-wire',
+          recap: {
+            vi: 'Akai luồn sợi cước qua rãnh chốt để gài lại phòng kín sau khi gây án, nhằm che giấu hồ sơ tống tiền.',
+            zh: '阿海利用釣魚線從外拉合窗栓製造密室假象，意圖掩蓋勒索卷宗。',
+            en: 'Akai relocked the latch from outside with fishing line to mask a blackmail cover-up.'
+          }
+        },
+        {
+          id: 'clock2105',
+          code: 'CASE 02',
+          difficulty: '★★☆',
+          sceneTheme: 'station',
+          uvNote: { vi: 'UV: Dấu mực đóng dấu soát vé phát sáng dưới tia cực tím.', zh: '紫外光：剪票章在紫光下顯現雙重時間戳。', en: 'UV: Stamp ink reveals a double timestamp.' },
+          title: { vi: 'Bí Mật Chiếc Đồng Hồ Dừng Lúc 21:05', zh: '停在21:05的車站大鐘', en: 'The 21:05 Station Clock' },
+          brief: {
+            vi: 'Lúc mất điện ở ga trung tâm, đồng hồ đứng yên ở 21:05. Một vé tàu dường như chứng minh ngoại phạm hoàn hảo.',
+            zh: '中央車站停電時大鐘停在21:05，一張車票看似構成完美不在場證明。',
+            en: 'During a blackout, the station clock stops at 21:05 while a ticket claims a clean alibi.'
+          },
+          hints: {
+            vi: ['So sánh vé soát vé 21:15 với lời khai lên tàu 21:05.'],
+            zh: ['比對21:15驗票紀錄與21:05上車證詞。'],
+            en: ['Match the 21:15 gate scan against the 21:05 boarding claim.']
+          },
+          evidence: [
+            { id: 'e2-ticket', icon: '🎫', time: '21:15', uv: true,
+              label: { vi: 'Vé quét cổng 21:15', zh: '21:15 驗票紀錄', en: '21:15 Gate Scan' },
+              detail: { vi: 'Cổng từ ghi nhận quét vé muộn hơn 10 phút.', zh: '閘門紀錄比供稱時間晚了10分鐘。', en: 'Turnstile logs scan 10 minutes later than claimed.' } },
+            { id: 'e2-clock', icon: '🕰️', time: '21:05', uv: false,
+              label: { vi: 'Giấy kẹt kim phút', zh: '卡住分針的紙片', en: 'Paper Jamming Clock' },
+              detail: { vi: 'Mảnh giấy gấp cố ý chặn kim đồng hồ.', zh: '摺疊紙片刻意卡住分針。', en: 'Folded paper wedged behind the minute hand.' } },
+            { id: 'e2-cup', icon: '☕', time: '21:02', uv: false,
+              label: { vi: 'Vệt cà phê ấm', zh: '溫熱咖啡漬', en: 'Warm Coffee Spill' },
+              detail: { vi: 'Trên bàn đối diện ghế nghi phạm.', zh: '位於嫌犯對面桌緣。', en: 'Spilled opposite the suspect’s seat.' } },
+            { id: 'e2-latch', icon: '🗝️', time: '20:58', uv: true,
+              label: { vi: 'Chìa tủ còn nguyên', zh: '寄物櫃鑰匙在位', en: 'Locker Key Intact' },
+              detail: { vi: 'Không có dấu hiệu bị sao chép.', zh: '無複製痕跡。', en: 'No duplication marks found.' } },
+            { id: 'e2-note', icon: '🧾', time: '21:10', uv: false,
+              label: { vi: 'Biên lai quầy báo', zh: '報攤收據', en: 'Kiosk Receipt' },
+              detail: { vi: 'Khớp camera sảnh Tây.', zh: '與西側監視器吻合。', en: 'Matches west concourse CCTV.' } }
+          ],
+          suspects: [
+            { id: 'khai', name: { vi: 'Khải (Kỹ sư)', zh: '阿凱（技師）', en: 'Khai (Engineer)' }, role: { vi: 'Kỹ thuật ga', zh: '站務工程', en: 'Rail Tech' }, hair: '#1e293b', outfit: '#0f766e', acc: 'glasses',
+              lines: [
+                { id: 'l2-k1', contradiction: 'e2-ticket', text: { vi: '“Tôi đã lên tàu lúc 21:05.”', zh: '「我21:05就已經搭上車了。」', en: '“I boarded the train at 21:05.”' } },
+                { id: 'l2-k2', contradiction: null, text: { vi: '“Cổng soát vé hay bị trễ giờ.”', zh: '「閘門時鐘常出錯。」', en: '“Turnstiles drift all the time.”' } }
+              ] },
+            { id: 'nhung', name: { vi: 'Nhung (Dược sĩ)', zh: '阿蓉（藥師）', en: 'Nhung (Pharmacist)' }, role: { vi: 'Hành khách', zh: '旅客', en: 'Passenger' }, hair: '#db2777', outfit: '#831843', acc: 'earring',
+              lines: [{ id: 'l2-n1', contradiction: null, text: { vi: '“Tôi đọc sách cạnh quầy báo.”', zh: '「我一直在報攤旁看書。」', en: '“I read by the kiosk.”' } }] },
+            { id: 'long', name: { vi: 'Long (HDV)', zh: '阿龍（領隊）', en: 'Long (Guide)' }, role: { vi: 'Trưởng đoàn', zh: '導遊', en: 'Tour Lead' }, hair: '#334155', outfit: '#1e3a8a', acc: 'tie',
+              lines: [{ id: 'l2-l1', contradiction: null, text: { vi: '“Đoàn rời đi trước lúc mất điện.”', zh: '「我們在停電前就離開了。」', en: '“We left before the outage.”' } }] },
+            { id: 'thao', name: { vi: 'Thảo (Bán vé)', zh: '阿桃（售票員）', en: 'Thao (Clerk)' }, role: { vi: 'Nhân viên', zh: '櫃員', en: 'Clerk' }, hair: '#6d28d9', outfit: '#312e81', acc: 'scarf',
+              lines: [{ id: 'l2-t1', contradiction: null, text: { vi: '“Tôi nghe chuông sau lượt quét cuối.”', zh: '「最後刷卡後才聽見鐘響。」', en: '“I heard the chime after the last scan.”' } }] }
+          ],
+          motives: [
+            { id: 'm2-cover', label: { vi: 'Che giấu thất thoát linh kiện tín hiệu', zh: '掩蓋號誌零件短少', en: 'Hide signal-part theft' } },
+            { id: 'm2-rivalry', label: { vi: 'Tranh suất thăng chức', zh: '升遷競爭', en: 'Promotion rivalry' } }
+          ],
+          tricks: [
+            { id: 't2-jam', label: { vi: 'Chèn giấy kẹt kim đồng hồ & dùng vé 21:15 làm vỏ bọc', zh: '卡住時鐘並以21:15票根作偽證', en: 'Jam clock hands and use 21:15 scan as alibi' } },
+            { id: 't2-fuse', label: { vi: 'Nhờ người khác bấm thẻ thay', zh: '請他人代刷票卡', en: 'Proxy badge tap' } }
+          ],
+          culpritId: 'khai', motiveId: 'm2-cover', trickId: 't2-jam',
+          recap: {
+            vi: 'Khải kẹt kim đồng hồ giả tạo mốc thời gian, nhưng vé 21:15 tố cáo anh ta vẫn ở ga lúc sự việc xảy ra.',
+            zh: '阿凱刻意卡鐘誤導時間，但21:15閘門紀錄戳破了不在場證明。',
+            en: 'Khai jammed the clock to fake the timeline, yet the 21:15 scan disproved his alibi.'
+          }
+        },
+        {
+          id: 'gallery',
+          code: 'CASE 03',
+          difficulty: '★★★',
+          sceneTheme: 'gallery',
+          uvNote: { vi: 'UV: Vệt sơn phản quang lộ dấu tay trên khung tranh.', zh: '紫外光：畫框邊緣浮現螢光指紋。', en: 'UV: Fluorescent fingerprints glow on the frame.' },
+          title: { vi: 'Bức Họa Ánh Trăng Trong Phòng Triển Lãm', zh: '美術館月光畫作失竊案', en: 'The Moonlight Canvas Heist' },
+          brief: {
+            vi: 'Bức tranh "Ánh Trăng" biến mất khỏi phòng trưng bày có tia hồng ngoại, nhưng khung rỗng lại sạch bóng bụi.',
+            zh: '紅外線展廳內的《月光》憑空消失，畫框卻一塵不染。',
+            en: 'A priceless painting vanishes from an infrared-guarded gallery, leaving a spotless frame.'
+          },
+          hints: {
+            vi: ['Kiểm tra bản sao sơn phản quang dưới đèn UV và đối chất Giám tuyển.'],
+            zh: ['用紫外光檢查反光顏料，再與策展人對質。'],
+            en: ['Check the UV paint trace and confront the curator.']
+          },
+          evidence: [
+            { id: 'e3-uvpaint', icon: '🎨', time: '22:04', uv: true,
+              label: { vi: 'Sơn phản quang giả mạo', zh: '螢光仿作顏料', en: 'UV Faux Pigment' },
+              detail: { vi: 'Lớp phủ chỉ phát sáng dưới tia UV, không phải sơn cổ.', zh: '僅在紫外光下顯色，非古顏料。', en: 'Modern UV coating rather than vintage pigment.' } },
+            { id: 'e3-laser', icon: '🔴', time: '22:00', uv: false,
+              label: { vi: 'Cảm biến không bị ngắt', zh: '紅外線未中斷', en: 'Beam Unbroken' },
+              detail: { vi: 'Không ai vượt qua hàng rào tia.', zh: '無人穿越警戒線。', en: 'No intruder crossed the perimeter.' } },
+            { id: 'e3-frame', icon: '🖼️', time: '21:50', uv: true,
+              label: { vi: 'Khung tranh tháo bản lề', zh: '卸除式畫框絞鏈', en: 'Quick-Release Hinge' },
+              detail: { vi: 'Dành cho nhân viên bảo trì nội bộ.', zh: '僅內部維修人員可拆卸。', en: 'Exclusive to internal conservation staff.' } },
+            { id: 'e3-badge', icon: '🪪', time: '21:40', uv: false,
+              label: { vi: 'Thẻ từ ca đêm', zh: '夜班磁卡紀錄', en: 'Night Badge Log' },
+              detail: { vi: 'Thẻ của Giám tuyển được dùng 3 lần.', zh: '策展人磁卡刷了三次。', en: 'Curator badge swiped three times.' } },
+            { id: 'e3-glass', icon: '🔍', time: '22:10', uv: false,
+              label: { vi: 'Vụn sáp nến', zh: '蠟油殘屑', en: 'Wax Residue' },
+              detail: { vi: 'Từ đèn trang trí góc phòng.', zh: '來自角落裝飾燈。', en: 'From the corner display lamp.' } }
+          ],
+          suspects: [
+            { id: 'curator', name: { vi: 'Vũ (Giám tuyển)', zh: '阿武（策展人）', en: 'Vu (Curator)' }, role: { vi: 'Phụ trách sảnh', zh: '展廳主管', en: 'Chief Curator' }, hair: '#0f172a', outfit: '#312e81', acc: 'glasses',
+              lines: [
+                { id: 'l3-v1', contradiction: 'e3-uvpaint', text: { vi: '“Bức tranh nguyên bản chưa từng rời khung.”', zh: '「原作從未離開畫框。」', en: '“The original never left the frame.”' } },
+                { id: 'l3-v2', contradiction: null, text: { vi: '“Hệ thống báo động hoạt động bình thường.”', zh: '「警報系統一切正常。」', en: '“Alarms worked as expected.”' } }
+              ] },
+            { id: 'guard', name: { vi: 'Bảo (Bảo vệ)', zh: '阿保（警衛）', en: 'Bao (Guard)' }, role: { vi: 'Ca đêm', zh: '夜班保全', en: 'Security' }, hair: '#334155', outfit: '#1e293b', acc: 'tie',
+              lines: [{ id: 'l3-b1', contradiction: null, text: { vi: '“Tôi tuần tra hành lang mỗi 15 phút.”', zh: '「我每15分鐘巡邏一次。」', en: '“I patrolled every 15 minutes.”' } }] },
+            { id: 'restorer', name: { vi: 'Hương (Phục chế)', zh: '阿香（修復師）', en: 'Huong (Restorer)' }, role: { vi: 'Chuyên gia', zh: '文物修復', en: 'Conservator' }, hair: '#be185d', outfit: '#4c1d95', acc: 'earring',
+              lines: [{ id: 'l3-h1', contradiction: null, text: { vi: '“Tôi đã cất dụng cụ từ 21h.”', zh: '「我21點就收好工具了。」', en: '“I packed tools at 21:00.”' } }] },
+            { id: 'patron', name: { vi: 'Đức (Nhà sưu tập)', zh: '阿德（藏家）', en: 'Duc (Patron)' }, role: { vi: 'Nhà tài trợ', zh: '贊助人', en: 'Sponsor' }, hair: '#78350f', outfit: '#1f2937', acc: 'scarf',
+              lines: [{ id: 'l3-d1', contradiction: null, text: { vi: '“Tôi chỉ đứng ngắm tranh 5 phút.”', zh: '「我只看了五分鐘。」', en: '“I only admired it for five minutes.”' } }] }
+          ],
+          motives: [
+            { id: 'm3-debt', label: { vi: 'Trả nợ cờ bạc bằng tranh tráo', zh: '以贗品調包償債', en: 'Cover debt with a swap' } },
+            { id: 'm3-prank', label: { vi: 'Thử nghiệm bảo mật', zh: '測試保全漏洞', en: 'Security prank' } }
+          ],
+          tricks: [
+            { id: 't3-swap', label: { vi: 'Đánh tráo bản sao UV trước khi mở cửa', zh: '開展前以螢光仿作調包', en: 'Swapped UV replica before opening' } },
+            { id: 't3-drone', label: { vi: 'Dùng drone kéo tranh qua trần', zh: '以無人機穿頂搬運', en: 'Ceiling drone extraction' } }
+          ],
+          culpritId: 'curator', motiveId: 'm3-debt', trickId: 't3-swap',
+          recap: {
+            vi: 'Vũ đã tráo bản sao phủ sơn UV từ trước nên không cần vượt cảm biến khi tẩu thoát.',
+            zh: '阿武早已用螢光仿作調包，因此犯案時無需觸發紅外線。',
+            en: 'Vu swapped in a UV replica beforehand, bypassing the perimeter beam entirely.'
+          }
         }
-        state.teams.left.combo = 0;
-        state.teams.right.combo = 0;
-        state.teams.left.recoil = 0;
-        state.teams.right.recoil = 0;
-        state.ropePos = 0;
-        state.ropeVel = 0;
-        state.lastSide = 0;
-        state.lastRoundWinner = null;
-        state.phase = 'countdown';
-        state.countdownTimer = 3.35;
-        state.lastCountdownInt = 4;
-        syncHUD();
-      }
+      ];
 
-      // =====================================================================
-      // 3. INPUT HANDLING (Phím A, L, R, Space + Cảm ứng/Chuột)
-      // =====================================================================
-      const heldKeys = new Set();
+      const STORAGE_KEY = 'conan_noir_v2_save';
 
-      function spawnDust(x, y, dir, count = 7) {
-        for (let i = 0; i < count; i++) {
-          state.dust.push({
-            x: x + (Math.random() - 0.5) * 34,
-            y: y + (Math.random() - 0.5) * 10,
-            vx: -dir * (45 + Math.random() * 130) + (Math.random() - 0.5) * 40,
-            vy: -(25 + Math.random() * 75),
-            r: 6 + Math.random() * 12,
-            alpha: 0.75,
-            life: 0.45 + Math.random() * 0.35
-          });
+      /* =====================================================================
+         3. WEB AUDIO API SFX
+         ===================================================================== */
+      const SoundFX = (() => {
+        let ctx = null;
+        let enabled = true;
+        function ensure() {
+          if (!enabled) return null;
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) ctx = new AC();
+          }
+          if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+          return ctx;
         }
-      }
-
-      function spawnSparks(x, y, color, count = 18) {
-        for (let i = 0; i < count; i++) {
-          const ang = Math.random() * Math.PI * 2;
-          const spd = 90 + Math.random() * 260;
-          state.sparks.push({
-            x,
-            y,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd - 60,
-            color,
-            size: 3 + Math.random() * 4,
-            life: 0.5 + Math.random() * 0.35
-          });
+        function tone(freq, dur = 0.12, type = 'triangle', vol = 0.07, slideTo = null) {
+          const c = ensure();
+          if (!c) return;
+          const osc = c.createOscillator();
+          const g = c.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, c.currentTime);
+          if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, c.currentTime + dur);
+          g.gain.setValueAtTime(vol, c.currentTime);
+          g.gain.exponentialRampToValueAtTime(0.0008, c.currentTime + dur);
+          osc.connect(g);
+          g.connect(c.destination);
+          osc.start();
+          osc.stop(c.currentTime + dur);
         }
-      }
-
-      function launchFirework(x = null, y = null) {
-        const cx = x ?? (160 + Math.random() * (W - 320));
-        const cy = y ?? (95 + Math.random() * 190);
-        const palette = ['#ffd166', '#ff5d8f', '#2ecc71', '#4cc9f0', '#ff7b00', '#ffffff'];
-        const color = palette[Math.floor(Math.random() * palette.length)];
-        const count = 42;
-        for (let i = 0; i < count; i++) {
-          const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
-          const spd = 90 + Math.random() * 240;
-          state.fireworks.push({
-            x: cx,
-            y: cy,
-            vx: Math.cos(ang) * spd,
-            vy: Math.sin(ang) * spd,
-            color,
-            life: 1.05 + Math.random() * 0.45,
-            maxLife: 1.5
-          });
-        }
-        audio.firework();
-      }
-
-      function pullTeam(side) {
-        if (state.phase !== 'playing') return;
-        const isLeft = side === 'left';
-        const team = state.teams[side];
-        const now = performance.now();
-        const dtTap = now - team.lastTap;
-
-        // Giữ nhịp đều (105ms - 340ms) tăng Combo / Hào Khí
-        if (team.lastTap > 0 && dtTap >= 95 && dtTap <= 360) {
-          team.combo = Math.min(15, team.combo + 1);
-        } else if (dtTap > 520) {
-          team.combo = Math.max(0, team.combo - 1);
-        }
-        team.lastTap = now;
-
-        const comboBonus = 1 + team.combo * 0.055;
-        const dir = isLeft ? -1 : 1;
-        const impulse = 5.4 * comboBonus;
-
-        state.ropeVel += dir * impulse;
-        team.recoil = 1;
-        team.pullAnim = 1;
-
-        // Bụi đất dưới chân đội kéo
-        const footX = isLeft ? 430 + state.ropePos * 2.1 : 850 + state.ropePos * 2.1;
-        spawnDust(footX, 558, dir, 5 + Math.floor(team.combo / 4));
-
-        // Âm thanh trống hội
-        audio.drum(isLeft ? 108 : 126, 0.2, 0.18);
-        if (team.combo >= 5 && team.combo % 2 === 0) {
-          audio.woodblock(team.combo);
-        }
-      }
-
-      window.addEventListener('keydown', (e) => {
-        if (modal.classList.contains('open')) {
-          if (e.key === 'Escape') closeRenameModal();
-          return;
-        }
-        const k = e.key.toLowerCase();
-        if (k === 'r' || e.code === 'Space') {
-          e.preventDefault();
-          startCountdown(true);
-          return;
-        }
-        if (heldKeys.has(k)) return;
-        heldKeys.add(k);
-
-        if (k === 'a') {
-          btnLeft.classList.add('is-pressed');
-          pullTeam('left');
-        } else if (k === 'l') {
-          btnRight.classList.add('is-pressed');
-          pullTeam('right');
-        }
-      });
-
-      window.addEventListener('keyup', (e) => {
-        const k = e.key.toLowerCase();
-        heldKeys.delete(k);
-        if (k === 'a') btnLeft.classList.remove('is-pressed');
-        if (k === 'l') btnRight.classList.remove('is-pressed');
-      });
-
-      // Nút cảm ứng / chuột
-      function bindPad(btn, side) {
-        const onDown = (ev) => {
-          ev.preventDefault();
-          btn.classList.add('is-pressed');
-          pullTeam(side);
+        return {
+          click: () => tone(700, 0.07, 'sine', 0.06, 940),
+          objection: () => {
+            tone(185, 0.24, 'sawtooth', 0.09, 90);
+            setTimeout(() => tone(820, 0.26, 'square', 0.065, 1220), 40);
+          },
+          wrong: () => tone(250, 0.18, 'sawtooth', 0.06, 140),
+          truth: () => [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => setTimeout(() => tone(f, 0.22, 'triangle', 0.08), i * 80)),
+          toggle: () => { enabled = !enabled; return enabled; },
+          isEnabled: () => enabled
         };
-        const onUp = () => btn.classList.remove('is-pressed');
-        btn.addEventListener('pointerdown', onDown);
-        btn.addEventListener('pointerup', onUp);
-        btn.addEventListener('pointerleave', onUp);
-        btn.addEventListener('pointercancel', onUp);
+      })();
+
+      /* =====================================================================
+         4. STATE & PERSISTENCE
+         ===================================================================== */
+      function loadSave() {
+        try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); } catch { return {}; }
       }
-      bindPad(btnLeft, 'left');
-      bindPad(btnRight, 'right');
 
-      // Toolbar buttons
-      document.getElementById('btn-restart').addEventListener('click', () => startCountdown(true));
-      btnSound.addEventListener('click', () => {
-        const on = audio.toggle();
-        btnSound.textContent = on ? '🔊 Âm thanh: BẬT' : '🔇 Âm thanh: TẮT';
-      });
+      const saved = loadSave();
+      const state = {
+        lang: ['vi', 'zh', 'en'].includes(saved.lang) ? saved.lang : 'vi',
+        caseIdx: 0,
+        phase: 'investigate',
+        uvMode: false,
+        shields: 3,
+        hintIdx: 0,
+        foundEvidence: {},
+        flippedCards: {},
+        pinnedEvidence: {},
+        brokenLines: {},
+        activeSuspectId: null,
+        selectedLineId: null,
+        lastSlammedId: null,
+        pointer: { x: 380, y: 210, active: false },
+        solvedCases: saved.solvedCases || {}
+      };
 
-      // Rename modal
-      function openRenameModal() {
-        inputLeft.value = state.teams.left.name;
-        inputRight.value = state.teams.right.name;
-        modal.classList.add('open');
-        inputLeft.focus();
+      function persistSave() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify({ lang: state.lang, solvedCases: state.solvedCases }));
+        } catch {}
       }
-      function closeRenameModal() {
-        modal.classList.remove('open');
+
+      const $ = (id) => document.getElementById(id);
+      const t = () => I18N[state.lang];
+      const currentCase = () => CASES[state.caseIdx];
+      const getFound = (cid) => (state.foundEvidence[cid] ||= []);
+      const getBroken = (cid) => (state.brokenLines[cid] ||= []);
+
+      let toastTimer = null;
+      function showToast(text, icon = '🔎') {
+        $('toastIcon').textContent = icon;
+        $('toastText').textContent = text;
+        const box = $('toastBox');
+        box.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => box.classList.remove('show'), 2300);
       }
-      document.getElementById('btn-rename').addEventListener('click', openRenameModal);
-      document.getElementById('btn-cancel-rename').addEventListener('click', closeRenameModal);
-      document.getElementById('btn-save-rename').addEventListener('click', () => {
-        const l = inputLeft.value.trim() || 'Đội Tre Xanh';
-        const r = inputRight.value.trim() || 'Đội Sen Hồng';
-        state.teams.left.name = l;
-        state.teams.right.name = r;
-        syncHUD();
-        closeRenameModal();
-      });
 
-      // =====================================================================
-      // 4. PHYSICS & ROUND LOOP
-      // =====================================================================
-      function finishRound(winnerSide) {
-        state.lastRoundWinner = winnerSide;
-        state.teams[winnerSide].score += 1;
-        state.phase = 'round_over';
-        state.roundBannerTimer = 2.2;
-        state.shake = 18;
-        state.flashTimer = 0.35;
+      function triggerCutIn(title, sub, isTruth = false) {
+        const overlay = $('cutInOverlay');
+        const box = $('cutInBox');
+        const app = $('appRoot');
+        $('cutInTitle').textContent = title;
+        $('cutInSub').textContent = sub;
+        box.className = isTruth
+          ? 'cut-in-anim relative px-8 sm:px-14 py-5 bg-gradient-to-r from-[#0369a1] via-[#38bdf8] to-[#facc15] border-4 border-[#03060d] shadow-[10px_10px_0_#03060d] text-center'
+          : 'cut-in-anim relative px-8 sm:px-14 py-5 bg-gradient-to-r from-[#991b1b] via-[#ef4444] to-[#facc15] border-4 border-[#03060d] shadow-[10px_10px_0_#03060d] text-center';
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        app.classList.remove('screen-shake');
+        void app.offsetWidth;
+        app.classList.add('screen-shake');
+        setTimeout(() => { overlay.classList.add('hidden'); overlay.classList.remove('flex'); }, 1420);
+      }
 
-        const knotX = W / 2 + state.ropePos * 3.1;
-        spawnSparks(knotX, 466, winnerSide === 'left' ? '#2ecc71' : '#ff5d8f', 42);
-        launchFirework(winnerSide === 'left' ? 280 : 1000, 175);
-        launchFirework(W / 2, 135);
+      /* =====================================================================
+         5. MULTI-LAYERED SVG PORTRAITS & ANIMATED UV CANVAS
+         ===================================================================== */
+      function buildSuspectSVG(suspect, moodState) {
+        const sweat = moodState === 'sweat' || moodState === 'exposed';
+        const exposed = moodState === 'exposed';
+        const animClass = exposed ? 'suspect-cornered' : 'suspect-breath';
+        return `
+          <svg viewBox="0 0 96 96" class="w-16 h-16 mx-auto ${animClass}" aria-label="${suspect.name[state.lang]}">
+            <defs>
+              <radialGradient id="rim-${suspect.id}" cx="50%" cy="20%" r="70%">
+                <stop offset="0%" stop-color="${exposed ? '#ef4444' : '#38bdf8'}" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#070b14" stop-opacity="0.95" />
+              </radialGradient>
+            </defs>
+            <rect width="96" height="96" rx="12" fill="url(#rim-${suspect.id})" />
+            <path d="M16 94 C19 67, 34 61, 48 61 C62 61, 77 67, 80 94 Z" fill="${suspect.outfit}" stroke="#03060d" stroke-width="3" />
+            <ellipse cx="48" cy="46" rx="21" ry="23" fill="#fde6d8" stroke="#03060d" stroke-width="3" />
+            <path d="M24 44 C24 20, 72 20, 72 44 C66 30, 56 27, 48 31 C40 27, 30 30, 24 44 Z" fill="${suspect.hair}" stroke="#03060d" stroke-width="2.5" />
+            <circle cx="40" cy="47" r="${exposed ? 4.4 : 3}" fill="${exposed ? '#ef4444' : '#0f172a'}" />
+            <circle cx="56" cy="47" r="${exposed ? 4.4 : 3}" fill="${exposed ? '#ef4444' : '#0f172a'}" />
+            ${exposed
+              ? '<path d="M35 59 Q48 49 61 59" fill="none" stroke="#ef4444" stroke-width="3.2" stroke-linecap="round" />'
+              : '<path d="M41 58 Q48 62 55 58" fill="none" stroke="#03060d" stroke-width="2.4" stroke-linecap="round" />'}
+            ${suspect.acc === 'glasses'
+              ? '<rect x="33" y="42" width="12" height="9" rx="2" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2" /><rect x="51" y="42" width="12" height="9" rx="2" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="2" /><line x1="45" y1="46" x2="51" y2="46" stroke="#38bdf8" stroke-width="2" />'
+              : ''}
+            ${sweat ? '<path d="M73 33 C78 41, 78 48, 73 50 C68 48, 68 41, 73 33 Z" fill="#38bdf8" stroke="#03060d" stroke-width="1.5" />' : ''}
+          </svg>
+        `;
+      }
 
-        const needed = Math.ceil(state.maxRounds / 2);
-        if (state.teams[winnerSide].score >= needed) {
-          state.matchWinner = winnerSide;
-          state.phase = 'match_over';
-          audio.fanfare(true);
-          launchFirework(340, 160);
-          launchFirework(940, 160);
+      const HOTSPOTS = [
+        { nx: 0.22, ny: 0.65, r: 26 },
+        { nx: 0.49, ny: 0.44, r: 26 },
+        { nx: 0.74, ny: 0.66, r: 26 },
+        { nx: 0.85, ny: 0.30, r: 26 },
+        { nx: 0.16, ny: 0.32, r: 26 }
+      ];
+
+      const dustMotes = Array.from({ length: 24 }, (_, i) => ({
+        x: ((i * 97) % 760),
+        y: ((i * 53) % 420),
+        r: 1 + (i % 3),
+        speed: 0.25 + (i % 5) * 0.08
+      }));
+
+      const sceneCanvas = $('sceneCanvas');
+      const sCtx = sceneCanvas.getContext('2d');
+
+      function drawSceneCanvas(now) {
+        const c = currentCase();
+        const found = getFound(c.id);
+        const w = sceneCanvas.width;
+        const h = sceneCanvas.height;
+        sCtx.clearRect(0, 0, w, h);
+
+        const bg = sCtx.createLinearGradient(0, 0, 0, h);
+        if (state.uvMode) {
+          bg.addColorStop(0, '#090318');
+          bg.addColorStop(0.65, '#1b0b38');
+          bg.addColorStop(1, '#060211');
+        } else if (c.sceneTheme === 'rooftop') {
+          bg.addColorStop(0, '#071226');
+          bg.addColorStop(0.65, '#152544');
+          bg.addColorStop(1, '#090d16');
+        } else if (c.sceneTheme === 'station') {
+          bg.addColorStop(0, '#0b1524');
+          bg.addColorStop(0.65, '#1e293b');
+          bg.addColorStop(1, '#070b14');
         } else {
-          audio.fanfare(false);
+          bg.addColorStop(0, '#130b24');
+          bg.addColorStop(0.65, '#271744');
+          bg.addColorStop(1, '#090712');
         }
-        syncHUD();
-      }
+        sCtx.fillStyle = bg;
+        sCtx.fillRect(0, 0, w, h);
 
-      function update(dt) {
-        state.time += dt;
+        // Spotlight beam
+        const beam = sCtx.createRadialGradient(w * 0.5, 0, 20, w * 0.5, h * 0.55, w * 0.65);
+        beam.addColorStop(0, state.uvMode ? 'rgba(168,85,247,0.34)' : 'rgba(250,204,21,0.16)');
+        beam.addColorStop(1, 'rgba(0,0,0,0)');
+        sCtx.fillStyle = beam;
+        sCtx.fillRect(0, 0, w, h);
 
-        // Giảm dần rung lắc & hiệu ứng nhấn
-        state.shake = Math.max(0, state.shake - dt * 42);
-        state.flashTimer = Math.max(0, state.flashTimer - dt);
-        state.teams.left.recoil = Math.max(0, state.teams.left.recoil - dt * 5.5);
-        state.teams.right.recoil = Math.max(0, state.teams.right.recoil - dt * 5.5);
-        state.teams.left.pullAnim = Math.max(0, state.teams.left.pullAnim - dt * 3.8);
-        state.teams.right.pullAnim = Math.max(0, state.teams.right.pullAnim - dt * 3.8);
+        // Blueprint grid & table
+        sCtx.strokeStyle = state.uvMode ? 'rgba(192,132,252,0.26)' : 'rgba(148,163,184,0.22)';
+        sCtx.lineWidth = 2;
+        sCtx.strokeRect(90, 58, 130, 145);
+        sCtx.strokeRect(545, 58, 130, 145);
 
-        // Hào khí tự nguội nếu ngừng bấm lâu
-        const now = performance.now();
-        if (now - state.teams.left.lastTap > 950) state.teams.left.combo = Math.max(0, state.teams.left.combo - dt * 4);
-        if (now - state.teams.right.lastTap > 950) state.teams.right.combo = Math.max(0, state.teams.right.combo - dt * 4);
+        sCtx.fillStyle = state.uvMode ? '#1e103d' : '#1e293b';
+        sCtx.strokeStyle = '#03060d';
+        sCtx.lineWidth = 4;
+        sCtx.beginPath();
+        sCtx.ellipse(w * 0.5, h * 0.68, 250, 62, 0, 0, Math.PI * 2);
+        sCtx.fill();
+        sCtx.stroke();
 
-        // Đếm ngược 3 - 2 - 1 - KÉO!
-        if (state.phase === 'countdown') {
-          state.countdownTimer -= dt;
-          const ceilVal = Math.ceil(state.countdownTimer);
-          if (ceilVal >= 1 && ceilVal <= 3 && ceilVal < state.lastCountdownInt) {
-            state.lastCountdownInt = ceilVal;
-            audio.drum(130, 0.28, 0.25);
-          }
-          if (state.countdownTimer <= 0) {
-            state.phase = 'playing';
-            audio.drum(185, 0.36, 0.35);
-            spawnSparks(W / 2, 466, '#ffd166', 28);
-          }
-        } else if (state.phase === 'playing') {
-          // Vật lý dây thừng (ma sát nhẹ + lò xo hồi tâm cực yếu để trận đấu căng thẳng)
-          state.ropePos += state.ropeVel * dt * 7.5;
-          state.ropeVel *= Math.pow(0.06, dt);
-
-          // Tia sáng & rung khi đổi phe
-          const side = state.ropePos < -6 ? -1 : state.ropePos > 6 ? 1 : 0;
-          if (side !== 0 && state.lastSide !== 0 && side !== state.lastSide) {
-            state.shake = Math.max(state.shake, 11);
-            state.flashTimer = 0.16;
-            spawnSparks(W / 2 + state.ropePos * 3.1, 466, '#ffd166', 22);
-            audio.drum(160, 0.22, 0.16);
-          }
-          state.lastSide = side;
-
-          if (state.ropePos <= -WIN_THRESHOLD) {
-            state.ropePos = -WIN_THRESHOLD;
-            finishRound('left');
-          } else if (state.ropePos >= WIN_THRESHOLD) {
-            state.ropePos = WIN_THRESHOLD;
-            finishRound('right');
-          }
-        } else if (state.phase === 'round_over') {
-          state.roundBannerTimer -= dt;
-          if (state.roundBannerTimer <= 0) {
-            state.round += 1;
-            startCountdown(false);
-          }
-        } else if (state.phase === 'match_over') {
-          if (Math.random() < dt * 2.4) {
-            launchFirework();
-          }
-        }
-
-        // Cập nhật bụi đất
-        for (let i = state.dust.length - 1; i >= 0; i--) {
-          const p = state.dust[i];
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.vy += 120 * dt;
-          p.r += 16 * dt;
-          p.life -= dt;
-          if (p.life <= 0) state.dust.splice(i, 1);
-        }
-
-        // Cập nhật tia sáng
-        for (let i = state.sparks.length - 1; i >= 0; i--) {
-          const s = state.sparks[i];
-          s.x += s.vx * dt;
-          s.y += s.vy * dt;
-          s.vy += 520 * dt;
-          s.life -= dt;
-          if (s.life <= 0) state.sparks.splice(i, 1);
-        }
-
-        // Cập nhật pháo hoa
-        for (let i = state.fireworks.length - 1; i >= 0; i--) {
-          const f = state.fireworks[i];
-          f.x += f.vx * dt;
-          f.y += f.vy * dt;
-          f.vx *= Math.pow(0.45, dt);
-          f.vy = f.vy * Math.pow(0.45, dt) + 110 * dt;
-          f.life -= dt;
-          if (f.life <= 0) state.fireworks.splice(i, 1);
-        }
-      }
-
-      // =====================================================================
-      // 5. CANVAS RENDERING (Mái đình, Cây đa, Đèn lồng, Khán giả, Dây kéo)
-      // =====================================================================
-      function drawBackground() {
-        // Bầu trời lễ hội
-        const sky = ctx.createLinearGradient(0, 0, 0, 440);
-        sky.addColorStop(0, '#180c24');
-        sky.addColorStop(0.55, '#471a33');
-        sky.addColorStop(1, '#8c3438');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, W, 440);
-
-        // Trăng rằm vàng ấm
-        ctx.save();
-        ctx.fillStyle = 'rgba(255, 224, 145, 0.16)';
-        ctx.beginPath();
-        ctx.arc(W / 2, 130, 96, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.fillStyle = '#ffe6a7';
-        ctx.beginPath();
-        ctx.arc(W / 2, 130, 56, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-
-        // Mái đình cong ở trung tâm nền
-        ctx.save();
-        ctx.fillStyle = '#2d121c';
-        ctx.beginPath();
-        ctx.moveTo(290, 265);
-        ctx.quadraticCurveTo(W / 2, 165, 990, 265);
-        ctx.lineTo(940, 290);
-        ctx.quadraticCurveTo(W / 2, 205, 340, 290);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#ffd166';
-        ctx.lineWidth = 4;
-        ctx.stroke();
-
-        // Thân đình & cột đỏ
-        ctx.fillStyle = '#3b1824';
-        ctx.fillRect(380, 275, 520, 125);
-        ctx.fillStyle = '#b8292f';
-        [410, 525, 755, 870].forEach(cx => ctx.fillRect(cx - 9, 275, 18, 125));
-        ctx.restore();
-
-        // Cây đa cổ thụ 2 bên
-        drawBanyanTree(115, 395, 1);
-        drawBanyanTree(W - 115, 395, -1);
-
-        // Dây cờ hội tam giác
-        const flags = ['#e63946', '#ffd166', '#2ecc71', '#4cc9f0', '#ff5d8f'];
-        for (let row = 0; row < 2; row++) {
-          const yBase = 52 + row * 38;
-          ctx.strokeStyle = 'rgba(255, 226, 175, 0.55)';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(0, yBase);
-          ctx.quadraticCurveTo(W / 2, yBase + 46, W, yBase);
-          ctx.stroke();
-
-          const count = 24;
-          for (let i = 1; i < count; i++) {
-            const t = i / count;
-            const x = t * W;
-            const y = (1 - t) * (1 - t) * yBase + 2 * (1 - t) * t * (yBase + 46) + t * t * yBase;
-            const sway = Math.sin(state.time * 2.5 + i * 0.7) * 4;
-            ctx.fillStyle = flags[(i + row) % flags.length];
-            ctx.beginPath();
-            ctx.moveTo(x - 10, y);
-            ctx.lineTo(x + 10, y);
-            ctx.lineTo(x + sway, y + 24);
-            ctx.closePath();
-            ctx.fill();
-          }
-        }
-
-        // Đèn lồng đỏ đung đưa
-        const lanternX = [175, 320, 470, 810, 960, 1105];
-        lanternX.forEach((lx, idx) => {
-          const sway = Math.sin(state.time * 2.1 + idx * 0.9) * 9;
-          const ly = 132 + (idx % 2) * 20;
-          ctx.strokeStyle = '#ffd166';
-          ctx.lineWidth = 2;
-          ctx.beginPath();
-          ctx.moveTo(lx, 78);
-          ctx.lineTo(lx + sway, ly - 22);
-          ctx.stroke();
-
-          const grad = ctx.createRadialGradient(lx + sway, ly, 4, lx + sway, ly, 34);
-          grad.addColorStop(0, '#fff2b2');
-          grad.addColorStop(0.45, '#ff3b3f');
-          grad.addColorStop(1, 'rgba(255, 59, 63, 0)');
-          ctx.fillStyle = grad;
-          ctx.beginPath();
-          ctx.arc(lx + sway, ly, 34, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = '#e62e2d';
-          ctx.beginPath();
-          ctx.ellipse(lx + sway, ly, 22, 26, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.strokeStyle = '#ffd166';
-          ctx.lineWidth = 2.5;
-          ctx.stroke();
-
-          // Tua rua đèn lồng
-          ctx.beginPath();
-          ctx.moveTo(lx + sway, ly + 26);
-          ctx.lineTo(lx + sway, ly + 44);
-          ctx.stroke();
+        // Dust motes
+        dustMotes.forEach((m) => {
+          const y = (m.y + now * 0.02 * m.speed) % h;
+          sCtx.fillStyle = state.uvMode ? 'rgba(216,180,254,0.45)' : 'rgba(226,232,240,0.25)';
+          sCtx.beginPath();
+          sCtx.arc(m.x, y, m.r, 0, Math.PI * 2);
+          sCtx.fill();
         });
 
-        // Khán giả cổ vũ nhún nhảy
-        for (let i = 0; i < 34; i++) {
-          const gx = 40 + i * 36;
-          const bounce = Math.abs(Math.sin(state.time * 5.2 + i * 0.8)) * 8;
-          const gy = 392 - bounce;
-          ctx.fillStyle = i % 2 === 0 ? '#2a1829' : '#3a1d32';
-          ctx.beginPath();
-          ctx.arc(gx, gy - 11, 8, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillRect(gx - 10, gy - 3, 20, 22);
-        }
+        // Hotspots
+        c.evidence.forEach((ev, idx) => {
+          const hs = HOTSPOTS[idx % HOTSPOTS.length];
+          const x = hs.nx * w;
+          const y = hs.ny * h;
+          const collected = found.includes(ev.id);
+          const pulse = 1 + Math.sin(now * 0.005 + idx) * 0.14;
+          const strokeCol = state.uvMode && ev.uv ? '#e879f9' : collected ? '#4ade80' : '#facc15';
 
-        // Sân đất đình
-        const ground = ctx.createLinearGradient(0, 410, 0, H);
-        ground.addColorStop(0, '#6e3d28');
-        ground.addColorStop(0.35, '#542c1c');
-        ground.addColorStop(1, '#2b140d');
-        ctx.fillStyle = ground;
-        ctx.fillRect(0, 410, W, H - 410);
+          sCtx.save();
+          sCtx.beginPath();
+          sCtx.arc(x, y, hs.r * pulse, 0, Math.PI * 2);
+          sCtx.fillStyle = state.uvMode && ev.uv ? 'rgba(232,121,249,0.28)' : collected ? 'rgba(74,222,128,0.2)' : 'rgba(250,204,21,0.2)';
+          sCtx.fill();
+          sCtx.lineWidth = 3;
+          sCtx.strokeStyle = strokeCol;
+          sCtx.stroke();
 
-        // Vạch ranh giới giữa sân & 2 vạch thắng
-        ctx.save();
-        ctx.setLineDash([10, 10]);
-        ctx.strokeStyle = 'rgba(255, 225, 150, 0.55)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(W / 2, 415);
-        ctx.lineTo(W / 2, 650);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        const winLeftX = W / 2 - WIN_THRESHOLD * 3.1;
-        const winRightX = W / 2 + WIN_THRESHOLD * 3.1;
-        ctx.strokeStyle = 'rgba(46, 204, 113, 0.65)';
-        ctx.beginPath(); ctx.moveTo(winLeftX, 435); ctx.lineTo(winLeftX, 620); ctx.stroke();
-        ctx.strokeStyle = 'rgba(255, 93, 143, 0.65)';
-        ctx.beginPath(); ctx.moveTo(winRightX, 435); ctx.lineTo(winRightX, 620); ctx.stroke();
-        ctx.restore();
-      }
-
-      function drawBanyanTree(x, y, dir) {
-        ctx.save();
-        ctx.fillStyle = '#2d1814';
-        ctx.beginPath();
-        ctx.moveTo(x - 28, y + 25);
-        ctx.quadraticCurveTo(x, y - 90, x + dir * 32, y - 160);
-        ctx.lineTo(x + dir * 58, y - 150);
-        ctx.quadraticCurveTo(x + 20, y - 40, x + 36, y + 25);
-        ctx.closePath();
-        ctx.fill();
-
-        ctx.fillStyle = '#184e37';
-        ctx.beginPath();
-        ctx.arc(x + dir * 20, y - 175, 86, 0, Math.PI * 2);
-        ctx.arc(x - 45, y - 145, 62, 0, Math.PI * 2);
-        ctx.arc(x + 70, y - 135, 58, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawPuller(x, y, side, team, index) {
-        const isLeft = side === 'left';
-        const dir = isLeft ? 1 : -1;
-        const lean = (isLeft ? -1 : 1) * (0.14 + team.pullAnim * 0.22);
-        const bob = Math.sin(state.time * 12 + index) * (team.pullAnim * 4);
-
-        ctx.save();
-        ctx.translate(x, y + bob);
-        ctx.rotate(lean);
-
-        // Áo lễ hội (Xanh Tre / Hồng Sen) + Khăn rằn/đai vàng
-        const mainColor = isLeft ? '#2ecc71' : '#ff5d8f';
-        const trimColor = '#ffd166';
-
-        // Chân trụ
-        ctx.strokeStyle = '#241411';
-        ctx.lineWidth = 12;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(-6, 48);
-        ctx.lineTo(-dir * 34, 96);
-        ctx.moveTo(6, 48);
-        ctx.lineTo(dir * 18, 96);
-        ctx.stroke();
-
-        // Thân áo
-        ctx.fillStyle = mainColor;
-        ctx.beginPath();
-        ctx.roundRect(-22, -6, 44, 58, 12);
-        ctx.fill();
-        ctx.strokeStyle = trimColor;
-        ctx.lineWidth = 3;
-        ctx.stroke();
-
-        // Tay nắm dây
-        ctx.strokeStyle = '#f4c297';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.moveTo(dir * 14, 14);
-        ctx.lineTo(dir * 46, 2);
-        ctx.stroke();
-
-        // Đầu & khăn đóng / nón lá cách điệu
-        ctx.fillStyle = '#f7cfa8';
-        ctx.beginPath();
-        ctx.arc(0, -26, 18, 0, Math.PI * 2);
-        ctx.fill();
-
-        // Nón lá vàng lễ hội
-        ctx.fillStyle = '#f2c14e';
-        ctx.beginPath();
-        ctx.moveTo(-34, -33);
-        ctx.quadraticCurveTo(0, -60, 34, -33);
-        ctx.closePath();
-        ctx.fill();
-        ctx.strokeStyle = '#8d5524';
-        ctx.lineWidth = 2;
-        ctx.stroke();
-
-        ctx.restore();
-      }
-
-      function drawRopeAndTeams() {
-        const offsetPx = state.ropePos * 3.1;
-        const knotX = W / 2 + offsetPx;
-        const ropeY = 472;
-
-        // Dây thừng chính
-        ctx.save();
-        ctx.strokeStyle = '#d9a05b';
-        ctx.lineWidth = 15;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(110, ropeY);
-        ctx.quadraticCurveTo(W / 2, ropeY + Math.sin(state.time * 18) * state.shake * 0.25, W - 110, ropeY);
-        ctx.stroke();
-
-        // Vân xoắn dây thừng
-        ctx.setLineDash([12, 12]);
-        ctx.strokeStyle = '#7c4a1d';
-        ctx.lineWidth = 5;
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        // 3 vận động viên mỗi đội
-        const leftOffsets = [-350, -245, -145];
-        const rightOffsets = [145, 245, 350];
-        leftOffsets.forEach((dx, i) => drawPuller(knotX + dx, 475, 'left', state.teams.left, i));
-        rightOffsets.forEach((dx, i) => drawPuller(knotX + dx, 475, 'right', state.teams.right, i));
-
-        // Nút đỏ ở giữa dây
-        ctx.fillStyle = '#ff2a3c';
-        ctx.beginPath();
-        ctx.arc(knotX, ropeY, 19, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.lineWidth = 4;
-        ctx.strokeStyle = '#ffd166';
-        ctx.stroke();
-        ctx.restore();
-      }
-
-      function drawComboBars() {
-        const drawBar = (x, y, label, team, alignRight = false) => {
-          const width = 260;
-          const height = 16;
-          const ratio = Math.min(1, team.combo / 15);
-          ctx.save();
-          ctx.fillStyle = 'rgba(16, 8, 18, 0.72)';
-          ctx.beginPath();
-          ctx.roundRect(x, y, width, height, 9);
-          ctx.fill();
-
-          const fillW = width * ratio;
-          ctx.fillStyle = alignRight ? '#ff5d8f' : '#2ecc71';
-          const fillX = alignRight ? x + (width - fillW) : x;
-          ctx.beginPath();
-          ctx.roundRect(fillX, y, fillW, height, 9);
-          ctx.fill();
-
-          ctx.fillStyle = '#fff5df';
-          ctx.font = '700 13px system-ui, sans-serif';
-          ctx.textAlign = alignRight ? 'right' : 'left';
-          ctx.fillText(`${label} • Hào khí x${team.combo.toFixed(0)}`, alignRight ? x + width : x, y - 6);
-          ctx.restore();
-        };
-
-        drawBar(38, 678, state.teams.left.name, state.teams.left, false);
-        drawBar(W - 298, 678, state.teams.right.name, state.teams.right, true);
-
-        // Thanh vị trí nút đỏ tổng quan
-        const barW = 460;
-        const barX = (W - barW) / 2;
-        const barY = 678;
-        ctx.save();
-        ctx.fillStyle = 'rgba(16, 8, 18, 0.78)';
-        ctx.beginPath();
-        ctx.roundRect(barX, barY, barW, 16, 9);
-        ctx.fill();
-        ctx.strokeStyle = 'rgba(255, 209, 102, 0.5)';
-        ctx.stroke();
-
-        const markerX = barX + barW / 2 + (state.ropePos / WIN_THRESHOLD) * (barW / 2 - 12);
-        ctx.fillStyle = '#ffd166';
-        ctx.beginPath();
-        ctx.arc(markerX, barY + 8, 11, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.restore();
-      }
-
-      function drawParticles() {
-        // Bụi đất
-        state.dust.forEach(p => {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, p.life * 1.4);
-          ctx.fillStyle = '#c89b72';
-          ctx.beginPath();
-          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          sCtx.font = '22px sans-serif';
+          sCtx.textAlign = 'center';
+          sCtx.textBaseline = 'middle';
+          sCtx.fillText(ev.icon, x, y);
+          sCtx.restore();
         });
 
-        // Tia sáng
-        state.sparks.forEach(s => {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, s.life * 1.6);
-          ctx.fillStyle = s.color;
-          ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
-          ctx.restore();
+        if (state.pointer.active) {
+          sCtx.save();
+          sCtx.beginPath();
+          sCtx.arc(state.pointer.x, state.pointer.y, 56, 0, Math.PI * 2);
+          sCtx.strokeStyle = state.uvMode ? '#e879f9' : '#38bdf8';
+          sCtx.lineWidth = 3;
+          sCtx.stroke();
+          sCtx.font = 'bold 11px "Chakra Petch", sans-serif';
+          sCtx.fillStyle = state.uvMode ? '#f5d0fe' : '#bae6fd';
+          sCtx.fillText(`X:${Math.round(state.pointer.x)} Y:${Math.round(state.pointer.y)}`, state.pointer.x - 34, state.pointer.y - 62);
+          sCtx.restore();
+        }
+      }
+
+      /* =====================================================================
+         6. RENDERING
+         ===================================================================== */
+      function computeRank() {
+        const count = Object.keys(state.solvedCases).length;
+        if (count >= 3 && state.shields >= 3) return t().ranks[2];
+        if (count >= 1) return t().ranks[1];
+        return t().ranks[0];
+      }
+
+      function renderAll() {
+        const lang = state.lang;
+        const tr = t();
+        const c = currentCase();
+        const found = getFound(c.id);
+        const broken = getBroken(c.id);
+        const pinnedId = state.pinnedEvidence[c.id];
+        const pinnedEv = c.evidence.find((e) => e.id === pinnedId);
+
+        document.documentElement.lang = lang;
+        $('appTitle').textContent = tr.title;
+        $('appTagline').textContent = tr.tagline;
+        $('appSubtitle').textContent = tr.subtitle;
+        $('shieldLabel').textContent = tr.shield;
+        $('progressLabel').textContent = tr.progress;
+        $('archiveBtn').textContent = tr.archiveBtn;
+        $('rankBtn').textContent = tr.rankBtn;
+        $('soundBtn').textContent = SoundFX.isEnabled() ? tr.sfxOn : tr.sfxOff;
+        $('shieldsDisplay').textContent = '🛡️'.repeat(state.shields) + '▫️'.repeat(3 - state.shields);
+        $('progressDisplay').textContent = `${Object.keys(state.solvedCases).length}/${CASES.length}`;
+
+        document.querySelectorAll('.lang-btn').forEach((btn) => {
+          const on = btn.dataset.lang === lang;
+          btn.className = `lang-btn px-2.5 py-1 rounded ${on ? 'bg-[#38bdf8] text-[#03060d]' : 'text-slate-300 hover:text-white'}`;
         });
 
-        // Pháo hoa
-        state.fireworks.forEach(f => {
-          ctx.save();
-          ctx.globalAlpha = Math.max(0, f.life / f.maxLife);
-          ctx.fillStyle = f.color;
-          ctx.shadowColor = f.color;
-          ctx.shadowBlur = 12;
-          ctx.beginPath();
-          ctx.arc(f.x, f.y, 4.5, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+        // Case Dossier Hub
+        const hub = $('caseDossierGrid');
+        hub.innerHTML = '';
+        CASES.forEach((item, idx) => {
+          const active = idx === state.caseIdx;
+          const rec = state.solvedCases[item.id];
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `noir-btn text-left p-3 rounded-xl ${active ? 'bg-[#192540] border-[#facc15]' : 'bg-[#070b14] border-slate-700'}`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between text-[11px] font-extrabold">
+              <span class="text-[#facc15]">${item.code} · ${item.difficulty}</span>
+              <span class="${rec ? 'text-emerald-400' : 'text-slate-400'}">${rec ? '★'.repeat(rec.stars) : tr.unsolvedTag}</span>
+            </div>
+            <div class="font-comic text-sm font-bold text-white mt-1 truncate">${item.title[lang]}</div>
+          `;
+          btn.addEventListener('click', () => {
+            state.caseIdx = idx;
+            state.activeSuspectId = null;
+            state.selectedLineId = null;
+            state.hintIdx = 0;
+            $('hintBanner').classList.add('hidden');
+            SoundFX.click();
+            renderAll();
+          });
+          hub.appendChild(btn);
         });
-      }
 
-      function drawOverlays() {
-        if (state.flashTimer > 0) {
-          ctx.save();
-          ctx.fillStyle = `rgba(255, 224, 130, ${state.flashTimer * 0.45})`;
-          ctx.fillRect(0, 0, W, H);
-          ctx.restore();
+        $('pinnedBadge').textContent = pinnedEv ? tr.pinnedStatus(pinnedEv.label[lang]) : tr.noPinnedStatus;
+
+        // Phase labels
+        const phaseLabels = { investigate: tr.phaseInvestigate, confront: tr.phaseConfront, deduce: tr.phaseDeduce };
+        document.querySelectorAll('.phase-btn').forEach((btn) => {
+          const p = btn.dataset.phase;
+          btn.textContent = phaseLabels[p];
+          btn.className = `phase-btn px-3 py-1.5 rounded text-xs font-extrabold ${p === state.phase ? 'bg-[#38bdf8] text-[#03060d]' : 'text-slate-300 hover:text-white'}`;
+        });
+
+        // Case Brief
+        const savedRec = state.solvedCases[c.id];
+        $('caseCodeBadge').textContent = `${c.code} · ${c.difficulty}`;
+        $('caseSolvedTag').textContent = savedRec ? tr.solvedTag : tr.unsolvedTag;
+        $('caseStarsTag').textContent = savedRec ? '★'.repeat(savedRec.stars) + '☆'.repeat(3 - savedRec.stars) : '';
+        $('caseTitle').textContent = c.title[lang];
+        $('caseBrief').textContent = c.brief[lang];
+        $('hintBtn').textContent = tr.hintBtn;
+
+        $('phaseInvestigate').classList.toggle('hidden', state.phase !== 'investigate');
+        $('phaseConfront').classList.toggle('hidden', state.phase !== 'confront');
+        $('phaseDeduce').classList.toggle('hidden', state.phase !== 'deduce');
+
+        // Phase 1: Scene + 3D Flippable Evidence Cards
+        $('sceneHeading').textContent = tr.sceneHeading;
+        $('uvToggleBtn').textContent = state.uvMode ? tr.uvActive : tr.uvNormal;
+        $('foundCountBadge').textContent = tr.foundFmt(found.length, c.evidence.length);
+        if (!$('inspectReadout').dataset.custom) {
+          $('inspectReadout').textContent = state.uvMode ? c.uvNote[lang] : tr.sceneDefaultReadout;
+        }
+        $('notebookHeading').textContent = tr.notebookHeading;
+        $('goConfrontBtn').textContent = tr.goConfront;
+
+        const evWrap = $('evidenceList');
+        evWrap.innerHTML = '';
+        if (found.length === 0) {
+          evWrap.innerHTML = `<div class="text-xs text-slate-400 p-4 rounded-lg bg-[#070b14] border border-slate-700">${tr.noEvidence}</div>`;
+        } else {
+          found.forEach((eid) => {
+            const ev = c.evidence.find((x) => x.id === eid);
+            if (!ev) return;
+            const flipped = !!(state.flippedCards[c.id]?.[eid]);
+            const isPinned = pinnedId === eid;
+
+            const wrap = document.createElement('div');
+            wrap.className = 'clue-perspective';
+            wrap.innerHTML = `
+              <div class="clue-inner ${flipped ? 'is-flipped' : ''}">
+                <div class="clue-face p-3 rounded-lg bg-[#070b14] border-2 ${isPinned ? 'border-[#facc15]' : 'border-[#38bdf8]/60'}">
+                  <div class="flex items-center justify-between text-xs font-extrabold text-[#facc15]">
+                    <span>${ev.icon} ${ev.label[lang]}</span>
+                    <span>${ev.time}</span>
+                  </div>
+                  <p class="text-xs text-slate-300 mt-1">${ev.detail[lang]}</p>
+                  <div class="mt-2 flex gap-2">
+                    <button data-act="flip" class="px-2.5 py-1 rounded bg-slate-800 text-cyan-300 text-[11px] font-bold">${tr.flipBtn}</button>
+                    <button data-act="pin" class="px-2.5 py-1 rounded ${isPinned ? 'bg-[#facc15] text-[#03060d]' : 'bg-slate-800 text-amber-200'} text-[11px] font-bold">${isPinned ? tr.pinnedTag : tr.pinBtn}</button>
+                  </div>
+                </div>
+                <div class="clue-back clue-face p-3 rounded-lg bg-[#192540] border-2 border-[#facc15] flex flex-col justify-between">
+                  <div class="text-[11px] font-bold text-amber-300">${ev.uv ? 'UV FORENSIC' : 'STANDARD'} · ${ev.code || ev.time}</div>
+                  <div class="text-xs text-white mt-1">${ev.detail[lang]}</div>
+                  <button data-act="flip" class="self-start mt-2 px-2.5 py-1 rounded bg-slate-900 text-cyan-300 text-[11px] font-bold">${tr.flipBtn}</button>
+                </div>
+              </div>
+            `;
+            wrap.querySelectorAll('[data-act="flip"]').forEach((b) => b.addEventListener('click', () => {
+              state.flippedCards[c.id] ||= {};
+              state.flippedCards[c.id][eid] = !flipped;
+              SoundFX.click();
+              renderAll();
+            }));
+            wrap.querySelector('[data-act="pin"]').addEventListener('click', () => {
+              state.pinnedEvidence[c.id] = eid;
+              SoundFX.click();
+              showToast(tr.pinnedStatus(ev.label[lang]), '📌');
+              renderAll();
+            });
+            evWrap.appendChild(wrap);
+          });
         }
 
-        if (state.phase === 'countdown') {
-          const n = Math.ceil(state.countdownTimer);
-          const text = n > 0 ? String(n) : 'KÉO!';
-          ctx.save();
-          ctx.fillStyle = 'rgba(12, 6, 14, 0.42)';
-          ctx.fillRect(0, 0, W, H);
-          ctx.font = '900 132px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'middle';
-          ctx.lineWidth = 14;
-          ctx.strokeStyle = '#3b101d';
-          ctx.strokeText(text, W / 2, H / 2 - 20);
-          ctx.fillStyle = '#ffd166';
-          ctx.fillText(text, W / 2, H / 2 - 20);
-          ctx.restore();
-        } else if (state.phase === 'round_over') {
-          const winName = state.teams[state.lastRoundWinner]?.name || '';
-          ctx.save();
-          ctx.fillStyle = 'rgba(12, 6, 14, 0.56)';
-          ctx.fillRect(0, 0, W, H);
-          ctx.font = '900 66px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#ffd166';
-          ctx.fillText(`${winName} thắng Hiệp ${state.round}!`, W / 2, H / 2 - 12);
-          ctx.font = '600 24px system-ui, sans-serif';
-          ctx.fillStyle = '#fff5e0';
-          ctx.fillText('Chuẩn bị hiệp tiếp theo...', W / 2, H / 2 + 44);
-          ctx.restore();
-        } else if (state.phase === 'match_over') {
-          const winName = state.teams[state.matchWinner]?.name || '';
-          ctx.save();
-          ctx.fillStyle = 'rgba(12, 6, 14, 0.65)';
-          ctx.fillRect(0, 0, W, H);
-          ctx.font = '900 72px system-ui, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillStyle = '#ffd166';
-          ctx.fillText(`🏆 ${winName} VÔ ĐỊCH!`, W / 2, H / 2 - 26);
-          ctx.font = '700 28px system-ui, sans-serif';
-          ctx.fillStyle = '#fff6e5';
-          ctx.fillText(`Tỉ số: ${state.teams.left.score} - ${state.teams.right.score}`, W / 2, H / 2 + 28);
-          ctx.font = '600 20px system-ui, sans-serif';
-          ctx.fillStyle = '#ffd166';
-          ctx.fillText('Nhấn R / Space hoặc "Chơi lại" để mở hội mới', W / 2, H / 2 + 74);
-          ctx.restore();
+        // Phase 2: Confrontation
+        $('confrontHeading').textContent = tr.confrontHeading;
+        $('confrontSub').textContent = tr.confrontSub;
+        const needed = c.suspects.flatMap((s) => s.lines).filter((l) => l.contradiction).length;
+        $('contradictionProgress').textContent = tr.brokenFmt(broken.length, needed);
+
+        if (!state.activeSuspectId || !c.suspects.some((s) => s.id === state.activeSuspectId)) {
+          state.activeSuspectId = c.suspects[0].id;
+        }
+        const pGrid = $('suspectPortraits');
+        pGrid.innerHTML = '';
+        c.suspects.forEach((s) => {
+          const active = s.id === state.activeSuspectId;
+          const exposed = s.lines.some((l) => broken.includes(l.id));
+          const mood = exposed ? 'exposed' : active ? 'sweat' : 'calm';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `p-2 rounded-lg border-2 text-center ${active ? 'bg-[#192540] border-[#facc15]' : 'bg-[#070b14] border-slate-700'}`;
+          btn.innerHTML = `
+            ${buildSuspectSVG(s, mood)}
+            <div class="text-xs font-extrabold text-white mt-1 truncate">${s.name[lang]}</div>
+            <div class="text-[10px] ${exposed ? 'text-rose-400 font-bold' : 'text-slate-400'}">${exposed ? tr.exposedTag : s.role[lang]}</div>
+          `;
+          btn.addEventListener('click', () => {
+            state.activeSuspectId = s.id;
+            state.selectedLineId = null;
+            SoundFX.click();
+            renderAll();
+          });
+          pGrid.appendChild(btn);
+        });
+
+        const activeSuspect = c.suspects.find((s) => s.id === state.activeSuspectId);
+        const linesWrap = $('testimonyLines');
+        linesWrap.innerHTML = '';
+        activeSuspect.lines.forEach((line) => {
+          const isBroken = broken.includes(line.id);
+          const isSel = state.selectedLineId === line.id;
+          const card = document.createElement('div');
+          card.className = `p-3.5 rounded-lg border-2 cursor-pointer ${isBroken ? 'bg-rose-950/65 border-rose-500' : isSel ? 'bg-[#192540] border-[#38bdf8]' : 'bg-[#070b14] border-slate-700'}`;
+          card.innerHTML = `
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <span class="text-[11px] font-extrabold uppercase text-[#38bdf8]">${activeSuspect.name[lang]}</span>
+              <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${isBroken ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-300'}">${isBroken ? tr.brokenLineTag : tr.selectLineTag}</span>
+            </div>
+            <p class="text-sm text-white font-medium">${line.text[lang]}</p>
+          `;
+          card.addEventListener('click', () => {
+            state.selectedLineId = line.id;
+            SoundFX.click();
+            renderAll();
+          });
+          linesWrap.appendChild(card);
+        });
+
+        $('rebuttalHeading').textContent = tr.rebuttalHeading;
+        const selLine = activeSuspect.lines.find((l) => l.id === state.selectedLineId);
+        $('selectedLineHint').textContent = selLine ? tr.aimingLine(selLine.text[lang]) : tr.noLineSelected;
+
+        const rebWrap = $('rebuttalEvidenceList');
+        rebWrap.innerHTML = '';
+        c.evidence.forEach((ev) => {
+          const isPinned = pinnedId === ev.id;
+          const slam = state.lastSlammedId === ev.id ? 'slam-anim' : '';
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `noir-btn w-full text-left p-3 rounded-lg bg-[#070b14] ${isPinned ? 'border-[#facc15]' : 'border-slate-700'} ${slam}`;
+          btn.innerHTML = `
+            <div class="flex items-center justify-between text-xs font-extrabold text-[#facc15]">
+              <span>${ev.icon} ${ev.label[lang]} ${isPinned ? '📌' : ''}</span>
+              <span class="text-[#38bdf8]">${tr.presentBtn}</span>
+            </div>
+            <p class="text-[11px] text-slate-300 mt-1">${ev.detail[lang]}</p>
+          `;
+          btn.addEventListener('click', () => attemptRebuttal(ev.id));
+          rebWrap.appendChild(btn);
+        });
+        state.lastSlammedId = null;
+        $('goDeduceBtn').textContent = tr.goDeduce;
+
+        // Phase 3: Deduction
+        $('deduceHeading').textContent = tr.deduceHeading;
+        $('deduceSub').textContent = tr.deduceSub;
+        $('culpritLabel').textContent = tr.culpritLabel;
+        $('motiveLabel').textContent = tr.motiveLabel;
+        $('trickLabel').textContent = tr.trickLabel;
+        $('deduceStatus').textContent = tr.deduceHint;
+        $('submitDeductionBtn').textContent = tr.submitDeduction;
+
+        $('finalCulpritSelect').innerHTML =
+          `<option value="">${tr.selectPlaceholder}</option>` +
+          c.suspects.map((s) => `<option value="${s.id}">${s.name[lang]}</option>`).join('');
+        $('finalMotiveSelect').innerHTML =
+          `<option value="">${tr.selectPlaceholder}</option>` +
+          c.motives.map((m) => `<option value="${m.id}">${m.label[lang]}</option>`).join('');
+        $('finalTrickSelect').innerHTML =
+          `<option value="">${tr.selectPlaceholder}</option>` +
+          c.tricks.map((tk) => `<option value="${tk.id}">${tk.label[lang]}</option>`).join('');
+
+        // Modals
+        $('truthCaseClosedBadge').textContent = tr.caseClosed;
+        $('nextCaseBtn').textContent = tr.nextCase;
+        $('closeTruthBtn').textContent = tr.closeBtn;
+        $('archiveModalTitle').textContent = tr.archiveTitle;
+        $('closeArchiveBtn').textContent = tr.closeBtn;
+        $('rankModalTitle').textContent = tr.rankTitle;
+        $('clearSaveBtn').textContent = tr.clearSave;
+        $('closeRankBtn').textContent = tr.closeBtn;
+      }
+
+      function attemptRebuttal(evId) {
+        const c = currentCase();
+        const tr = t();
+        if (!state.selectedLineId) {
+          showToast(tr.toastNeedLine, '⚠️');
+          return;
+        }
+        state.lastSlammedId = evId;
+        const line = c.suspects.flatMap((s) => s.lines).find((l) => l.id === state.selectedLineId);
+        if (line && line.contradiction === evId) {
+          const broken = getBroken(c.id);
+          if (!broken.includes(line.id)) broken.push(line.id);
+          SoundFX.objection();
+          triggerCutIn(tr.cutObjectionTitle, tr.cutObjectionSub, false);
+          showToast(tr.toastRightRebuttal, '⚡');
+        } else {
+          state.shields = Math.max(1, state.shields - 1);
+          SoundFX.wrong();
+          showToast(tr.toastWrongRebuttal, '🛡️');
+        }
+        renderAll();
+      }
+
+      function submitDeduction() {
+        const c = currentCase();
+        const tr = t();
+        const culprit = $('finalCulpritSelect').value;
+        const motive = $('finalMotiveSelect').value;
+        const trick = $('finalTrickSelect').value;
+        if (!culprit || !trick) { showToast(tr.toastNeedDeduction, '⚠️'); return; }
+
+        if (culprit === c.culpritId && trick === c.trickId) {
+          const brokenCount = getBroken(c.id).length;
+          const stars = motive === c.motiveId && brokenCount >= 1 && state.hintIdx === 0 ? 3 : motive === c.motiveId ? 2 : 1;
+          state.solvedCases[c.id] = { stars, shields: state.shields };
+          persistSave();
+          SoundFX.truth();
+          triggerCutIn(tr.cutTruthTitle, tr.cutTruthSub, true);
+
+          $('truthTitle').textContent = `${c.code}: ${c.title[state.lang]}`;
+          $('truthRankBadge').textContent = `${computeRank()} · ${'★'.repeat(stars)}`;
+          $('truthRecap').textContent = c.recap[state.lang];
+          setTimeout(() => { $('truthModal').classList.remove('hidden'); $('truthModal').classList.add('flex'); }, 950);
+          renderAll();
+        } else {
+          state.shields = Math.max(1, state.shields - 1);
+          SoundFX.wrong();
+          showToast(tr.toastWrongDeduction, '❌');
+          renderAll();
         }
       }
 
-      function render() {
-        ctx.save();
-        if (state.shake > 0.2) {
-          const sx = (Math.random() - 0.5) * state.shake;
-          const sy = (Math.random() - 0.5) * state.shake;
-          ctx.translate(sx, sy);
-        }
-        drawBackground();
-        drawRopeAndTeams();
-        drawParticles();
-        drawComboBars();
-        drawOverlays();
-        ctx.restore();
-      }
+      /* =====================================================================
+         7. EVENTS & LOOP
+         ===================================================================== */
+      document.querySelectorAll('.lang-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { state.lang = btn.dataset.lang; persistSave(); SoundFX.click(); renderAll(); });
+      });
 
-      // =====================================================================
-      // 6. MAIN LOOP
-      // =====================================================================
-      let lastTime = performance.now();
+      document.querySelectorAll('.phase-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { state.phase = btn.dataset.phase; SoundFX.click(); renderAll(); });
+      });
+
+      $('uvToggleBtn').addEventListener('click', () => {
+        state.uvMode = !state.uvMode;
+        $('inspectReadout').dataset.custom = '';
+        SoundFX.click();
+        renderAll();
+      });
+
+      sceneCanvas.addEventListener('pointermove', (e) => {
+        const r = sceneCanvas.getBoundingClientRect();
+        state.pointer.x = ((e.clientX - r.left) / r.width) * sceneCanvas.width;
+        state.pointer.y = ((e.clientY - r.top) / r.height) * sceneCanvas.height;
+        state.pointer.active = true;
+      });
+      sceneCanvas.addEventListener('pointerleave', () => { state.pointer.active = false; });
+      sceneCanvas.addEventListener('click', (e) => {
+        const r = sceneCanvas.getBoundingClientRect();
+        const px = ((e.clientX - r.left) / r.width) * sceneCanvas.width;
+        const py = ((e.clientY - r.top) / r.height) * sceneCanvas.height;
+        const c = currentCase();
+        const found = getFound(c.id);
+        for (let i = 0; i < c.evidence.length; i++) {
+          const hs = HOTSPOTS[i % HOTSPOTS.length];
+          if (Math.hypot(px - hs.nx * sceneCanvas.width, py - hs.ny * sceneCanvas.height) <= hs.r + 18) {
+            const ev = c.evidence[i];
+            if (!found.includes(ev.id)) found.push(ev.id);
+            SoundFX.click();
+            $('inspectReadout').dataset.custom = '1';
+            $('inspectReadout').textContent = `[${ev.time}] ${ev.label[state.lang]}: ${ev.detail[state.lang]}`;
+            showToast(ev.label[state.lang], ev.icon);
+            renderAll();
+            return;
+          }
+        }
+      });
+
+      $('goConfrontBtn').addEventListener('click', () => { state.phase = 'confront'; SoundFX.click(); renderAll(); });
+      $('goDeduceBtn').addEventListener('click', () => { state.phase = 'deduce'; SoundFX.click(); renderAll(); });
+      $('submitDeductionBtn').addEventListener('click', submitDeduction);
+
+      $('hintBtn').addEventListener('click', () => {
+        const c = currentCase();
+        const list = c.hints[state.lang];
+        const banner = $('hintBanner');
+        banner.textContent = `💡 ${list[state.hintIdx % list.length]}`;
+        banner.classList.remove('hidden');
+        state.hintIdx += 1;
+        SoundFX.click();
+      });
+
+      $('nextCaseBtn').addEventListener('click', () => {
+        $('truthModal').classList.add('hidden');
+        $('truthModal').classList.remove('flex');
+        state.caseIdx = (state.caseIdx + 1) % CASES.length;
+        state.phase = 'investigate';
+        state.selectedLineId = null;
+        $('hintBanner').classList.add('hidden');
+        renderAll();
+      });
+
+      $('closeTruthBtn').addEventListener('click', () => { $('truthModal').classList.add('hidden'); $('truthModal').classList.remove('flex'); });
+
+      $('archiveBtn').addEventListener('click', () => {
+        $('archiveList').innerHTML = CASES.map((c) => {
+          const rec = state.solvedCases[c.id];
+          return `<div class="p-3 rounded-lg bg-[#070b14] border border-slate-700">
+            <div class="flex justify-between font-bold text-white"><span>${c.code}: ${c.title[state.lang]}</span><span class="text-[#facc15]">${rec ? '★'.repeat(rec.stars) : '---'}</span></div>
+            <p class="text-slate-300 mt-1">${rec ? c.recap[state.lang] : c.brief[state.lang]}</p>
+          </div>`;
+        }).join('');
+        $('archiveModal').classList.remove('hidden');
+        $('archiveModal').classList.add('flex');
+      });
+      $('closeArchiveBtn').addEventListener('click', () => { $('archiveModal').classList.add('hidden'); $('archiveModal').classList.remove('flex'); });
+
+      $('rankBtn').addEventListener('click', () => {
+        $('currentRankText').textContent = computeRank();
+        $('saveSummaryList').innerHTML = CASES.map((c) => {
+          const rec = state.solvedCases[c.id];
+          return `<div class="p-2.5 rounded bg-[#070b14] border border-slate-700 flex justify-between">
+            <span>${c.code}: ${c.title[state.lang]}</span>
+            <span class="${rec ? 'text-emerald-400 font-bold' : 'text-slate-400'}">${rec ? '★'.repeat(rec.stars) : t().unsolvedTag}</span>
+          </div>`;
+        }).join('');
+        $('rankModal').classList.remove('hidden');
+        $('rankModal').classList.add('flex');
+      });
+      $('closeRankBtn').addEventListener('click', () => { $('rankModal').classList.add('hidden'); $('rankModal').classList.remove('flex'); });
+
+      $('clearSaveBtn').addEventListener('click', () => {
+        state.solvedCases = {};
+        state.shields = 3;
+        persistSave();
+        showToast(t().toastCleared, '🗑️');
+        renderAll();
+      });
+
+      $('soundBtn').addEventListener('click', () => { SoundFX.toggle(); renderAll(); });
+
       function loop(now) {
-        const dt = Math.min(0.05, (now - lastTime) / 1000);
-        lastTime = now;
-        update(dt);
-        render();
+        drawSceneCanvas(now);
         requestAnimationFrame(loop);
       }
 
-      syncHUD();
-      startCountdown(true);
+      renderAll();
       requestAnimationFrame(loop);
     })();
   </script>
